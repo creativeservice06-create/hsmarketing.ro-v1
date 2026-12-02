@@ -7,7 +7,7 @@
 import type {Metadata} from 'next';
 import {SITE} from '@/lib/site';
 
-export const LOCALES = ['ro', 'en', 'es', 'it'] as const;
+export const LOCALES = ['ro', 'en', 'es', 'it', 'ru'] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = 'ro';
 
@@ -16,6 +16,7 @@ export const LOCALE_META: Record<Locale, {label: string; name: string; og: strin
   en: {label: 'EN', name: 'English', og: 'en_GB', schema: 'en'},
   es: {label: 'ES', name: 'Español', og: 'es_ES', schema: 'es'},
   it: {label: 'IT', name: 'Italiano', og: 'it_IT', schema: 'it'},
+  ru: {label: 'RU', name: 'Русский', og: 'ru_RU', schema: 'ru'},
 };
 
 export function isLocale(value: string): value is Locale {
@@ -71,6 +72,15 @@ export const SERVICE_SLUGS: Record<Locale, Record<ServiceId, string>> = {
     'tracking-conversii': 'tracciamento-conversioni',
     'seo-tehnic': 'seo-tecnico',
   },
+  ru: {
+    'google-ads': 'google-ads',
+    'facebook-instagram-ads': 'facebook-instagram-ads',
+    'tiktok-ads': 'tiktok-ads',
+    'creare-site': 'sozdanie-saytov',
+    'magazin-online': 'internet-magazin',
+    'tracking-conversii': 'otslezhivanie-konversiy',
+    'seo-tehnic': 'tehnicheskoe-seo',
+  },
 };
 
 export type PageKey = 'home' | 'contact' | 'privacy' | 'cookies';
@@ -81,6 +91,7 @@ export const PAGE_SLUGS: Record<Locale, Record<StaticPageKey, string>> = {
   en: {contact: 'contact', privacy: 'privacy-policy', cookies: 'cookie-policy'},
   es: {contact: 'contacto', privacy: 'politica-de-privacidad', cookies: 'politica-de-cookies'},
   it: {contact: 'contatti', privacy: 'informativa-privacy', cookies: 'informativa-cookie'},
+  ru: {contact: 'kontakty', privacy: 'politika-konfidencialnosti', cookies: 'politika-cookie'},
 };
 
 export type RouteRef = {kind: 'page'; key: PageKey} | {kind: 'service'; id: ServiceId};

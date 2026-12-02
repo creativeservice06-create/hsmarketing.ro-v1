@@ -12,9 +12,10 @@ const MESSAGES={
   en:{consent:'You must accept the privacy policy.',fields:'Please fill in all fields and a message of at least 10 characters.',email:'The email address is not valid.',unavailable:'The form is not available right now. Please call us directly.',failed:'Sending failed. Please try again or call us.'},
   es:{consent:'Debes aceptar la política de privacidad.',fields:'Completa todos los campos y un mensaje de al menos 10 caracteres.',email:'El correo electrónico no es válido.',unavailable:'El formulario no está disponible en este momento. Por favor, llámanos directamente.',failed:'No se ha podido enviar. Inténtalo de nuevo o llámanos.'},
   it:{consent:'Devi accettare l’informativa sulla privacy.',fields:'Compila tutti i campi e un messaggio di almeno 10 caratteri.',email:'L’indirizzo email non è valido.',unavailable:'Il modulo non è disponibile al momento. Ti preghiamo di chiamarci direttamente.',failed:'Invio non riuscito. Riprova o chiamaci.'},
+  ru:{consent:'Необходимо принять политику конфиденциальности.',fields:'Заполните все поля и напишите сообщение не короче 10 символов.',email:'Адрес электронной почты указан неверно.',unavailable:'Форма сейчас недоступна. Пожалуйста, позвоните нам.',failed:'Не удалось отправить. Попробуйте ещё раз или позвоните нам.'},
 } as const;
 type Lang=keyof typeof MESSAGES;
-const LANG_NAMES:Record<Lang,string>={ro:'română',en:'engleză',es:'spaniolă',it:'italiană'};
+const LANG_NAMES:Record<Lang,string>={ro:'română',en:'engleză',es:'spaniolă',it:'italiană',ru:'rusă'};
 function escapeHtml(s:string){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]??c));}
 export async function POST(req:Request){
   let key='';

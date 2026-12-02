@@ -9,6 +9,7 @@ export function Flag({locale, size = 22}: {locale: Locale; size?: number}) {
   const common = {width: size, height: Math.round(size * 2 / 3), className: 'hs-flag', 'aria-hidden': true} as const;
   if (locale === 'ro') return <svg {...common} viewBox="0 0 3 2"><rect width="1" height="2" fill="#002B7F"/><rect x="1" width="1" height="2" fill="#FCD116"/><rect x="2" width="1" height="2" fill="#CE1126"/></svg>;
   if (locale === 'it') return <svg {...common} viewBox="0 0 3 2"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE2B37"/></svg>;
+  if (locale === 'ru') return <svg {...common} viewBox="0 0 3 2"><rect width="3" height="2" fill="#fff"/><rect y=".667" width="3" height=".667" fill="#0039A6"/><rect y="1.333" width="3" height=".667" fill="#D52B1E"/></svg>;
   if (locale === 'es') return <svg {...common} viewBox="0 0 3 2"><rect width="3" height="2" fill="#AA151B"/><rect y=".5" width="3" height="1" fill="#F1BF00"/></svg>;
   return <svg {...common} viewBox="0 0 60 40" preserveAspectRatio="none">
     <clipPath id="hs-uk-clip"><path d="M0,0 v40 h60 v-40 z"/></clipPath>

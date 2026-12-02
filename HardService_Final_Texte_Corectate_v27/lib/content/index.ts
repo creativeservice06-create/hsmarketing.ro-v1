@@ -12,6 +12,7 @@ import {SERVICE_SEO} from '@/lib/serviceSeo';
 import {EN_CONTENT} from './en';
 import {ES_CONTENT} from './es';
 import {IT_CONTENT} from './it';
+import {RU_CONTENT} from './ru';
 
 export type Package = {name: string; price: string; intro: string; featured: boolean; items: string[]};
 export type QA = {question: string; answer: string};
@@ -36,7 +37,7 @@ const RO_CONTENT: Content = {
   seo: SERVICE_SEO,
 };
 
-const CONTENT: Record<Locale, Content> = {ro: RO_CONTENT, en: EN_CONTENT, es: ES_CONTENT, it: IT_CONTENT};
+const CONTENT: Record<Locale, Content> = {ro: RO_CONTENT, en: EN_CONTENT, es: ES_CONTENT, it: IT_CONTENT, ru: RU_CONTENT};
 
 export function getContent(locale: Locale): Content {
   return CONTENT[locale];

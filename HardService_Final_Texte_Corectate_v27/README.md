@@ -54,9 +54,9 @@ Păstrează URL-urile paginilor indexate; la migrare folosește redirecturi 301 
 - FAQPage nu garantează rezultate extinse în Google pentru site-urile obișnuite de agenție.
 - Detalii și verificări în `SEO-LANSARE.md`.
 
-## Versiuni în limbi străine (EN · ES · IT)
+## Versiuni în limbi străine (EN · ES · IT · RU)
 
-Site-ul este disponibil în română (limba principală, URL-urile existente rămân neschimbate), engleză, spaniolă și italiană:
+Site-ul este disponibil în română (limba principală, URL-urile existente rămân neschimbate), engleză, spaniolă, italiană și rusă:
 
 | Limbă | Acasă | Exemplu serviciu | Contact |
 |---|---|---|---|
@@ -64,12 +64,13 @@ Site-ul este disponibil în română (limba principală, URL-urile existente ră
 | Engleză | `/en/` | `/en/website-design/` | `/en/contact/` |
 | Spaniolă | `/es/` | `/es/diseno-web/` | `/es/contacto/` |
 | Italiană | `/it/` | `/it/realizzazione-siti-web/` | `/it/contatti/` |
+| Rusă | `/ru/` | `/ru/sozdanie-saytov/` | `/ru/kontakty/` |
 
-- Comutatorul de limbă (RO · EN · ES · IT) este în antet; pe mobil apare în meniul deschis. Duce la aceeași pagină în limba aleasă.
+- Selectorul de limbă cu steaguri este în antet (și pe mobil, în afara meniului); se deschide o listă cu toate limbile. Duce la aceeași pagină în limba aleasă.
 - Fiecare pagină are `hreflang` pentru toate cele patru limbi (+ `x-default` = română), iar `sitemap.xml` include toate versiunile.
 - Unde se editează textele:
-  - interfața și pagina principală: `lib/ui/{ro,en,es,it}.ts`
-  - serviciile, pachetele și FAQ: română în `lib/site.ts`, `lib/serviceDetails.ts`, `lib/serviceGuides.ts`, `lib/servicePlaybook.ts`, `lib/serviceSeo.ts`; traducerile în `lib/content/{en,es,it}/`
+  - interfața și pagina principală: `lib/ui/{ro,en,es,it,ru}.ts`
+  - serviciile, pachetele și FAQ: română în `lib/site.ts`, `lib/serviceDetails.ts`, `lib/serviceGuides.ts`, `lib/servicePlaybook.ts`, `lib/serviceSeo.ts`; traducerile în `lib/content/{en,es,it,ru}/`
   - politicile traduse: `components/legal/` (versiunea în română rămâne cea de referință)
   - URL-urile traduse: `lib/i18n.ts`; numele serviciilor din meniu și formular: `lib/serviceNames.ts`
 - Formularul trimite și limba site-ului; emailul primit indică limba (ex. „Solicitare nouă (engleză)”).

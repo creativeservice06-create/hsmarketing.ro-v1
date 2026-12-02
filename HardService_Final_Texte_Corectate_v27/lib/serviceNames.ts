@@ -12,6 +12,7 @@ const NAMES: Record<Locale, Record<ServiceId, string>> = {
   ro,
   en: {'google-ads': 'Google Ads', 'facebook-instagram-ads': 'Facebook & Instagram Ads', 'tiktok-ads': 'TikTok Ads', 'creare-site': 'Website design', 'magazin-online': 'Online stores', 'tracking-conversii': 'Conversion tracking', 'seo-tehnic': 'Technical SEO'},
   es: {'google-ads': 'Google Ads', 'facebook-instagram-ads': 'Facebook & Instagram Ads', 'tiktok-ads': 'TikTok Ads', 'creare-site': 'Diseño web', 'magazin-online': 'Tiendas online', 'tracking-conversii': 'Seguimiento de conversiones', 'seo-tehnic': 'SEO técnico'},
+  ru: {'google-ads': 'Google Ads', 'facebook-instagram-ads': 'Реклама в Facebook и Instagram', 'tiktok-ads': 'TikTok Ads', 'creare-site': 'Создание сайтов', 'magazin-online': 'Интернет-магазины', 'tracking-conversii': 'Отслеживание конверсий', 'seo-tehnic': 'Техническое SEO'},
   it: {'google-ads': 'Google Ads', 'facebook-instagram-ads': 'Facebook & Instagram Ads', 'tiktok-ads': 'TikTok Ads', 'creare-site': 'Realizzazione siti web', 'magazin-online': 'Negozi online', 'tracking-conversii': 'Tracciamento conversioni', 'seo-tehnic': 'SEO tecnica'},
 };
 
