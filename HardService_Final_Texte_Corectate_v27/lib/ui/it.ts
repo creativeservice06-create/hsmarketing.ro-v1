@@ -3,7 +3,8 @@ import type {UI} from './ro';
 export const IT_UI: UI = {
   common: {
     phoneDisplay: '+40 740 231 358',
-    currency: 'RON',
+    currency: '€',
+    currencyBefore: false,
     perWeek: '/ settimana',
     countryServed: 'Romania',
   },
@@ -123,7 +124,7 @@ export const IT_UI: UI = {
     heroLead: 'Gestiamo annunci su Google, Facebook, Instagram e TikTok per aziende e negozi online. Realizziamo le pagine su cui arrivano i clienti, configuriamo le conversioni e spieghiamo con trasparenza cosa miglioriamo.',
     heroCta: 'Richiedi preventivo',
     heroPortfolio: 'Vedi il portfolio',
-    heroDetails: ['Gestione di campagne e sito web', 'Tracciamento, report e assistenza', 'Abbonamenti da 200 RON / settimana'],
+    heroDetails: ['Gestione di campagne e sito web', 'Tracciamento, report e assistenza', 'Abbonamenti da 39 € / settimana'],
     problemsOverline: 'QUANDO TI SERVIAMO',
     problemsTitle: 'Quando i clic non si trasformano in clienti.',
     problemsIntro: 'Non basta portare visitatori sul sito. Individuiamo dove si perdono le opportunità e cosa conviene cambiare per ricevere richieste più pertinenti.',
@@ -192,7 +193,7 @@ export const IT_UI: UI = {
     customPrice: 'Prezzo in base alle esigenze',
     customItems: ['Piano adattato agli obiettivi', 'Sito, Ads e tracciamento nello stesso progetto', 'Attività e costi stabiliti in anticipo'],
     customCta: 'Richiedi un preventivo personalizzato',
-    pricingNote: 'L’offerta finale specifica le attività incluse ed eventuali implementazioni aggiuntive. I risultati dipendono dal settore, dall’offerta e dal budget.',
+    pricingNote: 'L’offerta finale specifica le attività incluse ed eventuali implementazioni aggiuntive. I risultati dipendono dal settore, dall’offerta e dal budget. I prezzi in euro sono indicativi, convertiti dai lei rumeni (RON).',
     faqOverline: 'DOMANDE FREQUENTI',
     faqTitle: 'Cosa è utile sapere prima di iniziare?',
     faqIntro: 'Risposte su costi, budget delle piattaforme, misurazione e collaborazione.',

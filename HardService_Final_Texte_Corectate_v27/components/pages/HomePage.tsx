@@ -86,7 +86,7 @@ export default function HomePage({locale}:{locale:Locale}){
   <section className="hs-section hs-pricing-section" id="preturi"><div className="container"><div className="hs-section-heading hs-section-heading-v23"><span className="hs-overline">{h.pricingOverline}</span><h2>{h.pricingTitle}</h2><p>{h.pricingIntro}</p></div>
   <div className="hs-pricing-grid hs-pricing-grid-v23">{c.packages.map(pkg=><article className={`hs-price-card hs-price-card-v23 ${pkg.featured?'is-featured':''}`} key={pkg.name}>
     <div className="hs-price-v23-head"><h3>{pkg.name}</h3>{pkg.featured&&<span className="hs-recommended">{h.recommended}</span>}</div>
-    <div className="hs-price-v23-cost"><span className="hs-price-amount">{pkg.price} <small>{t.common.currency}</small></span><span className="hs-price-period">{t.common.perWeek}</span></div>
+    <div className="hs-price-v23-cost"><span className="hs-price-amount">{t.common.currencyBefore?<><small>{t.common.currency}</small>{pkg.price}</>:<>{pkg.price} <small>{t.common.currency}</small></>}</span><span className="hs-price-period">{t.common.perWeek}</span></div>
     <p className="hs-price-v23-intro">{pkg.intro}</p>
     <div className="hs-price-v23-contents"><span>{h.includes}</span><ul>{pkg.items.map(item=><li key={item}><CheckCircle2 size={17}/><span>{item}</span></li>)}</ul></div>
     <Link href={contact} className={`hs-btn ${pkg.featured?'hs-btn-primary':'hs-btn-outline'}`}>{h.requestOffer} <ArrowRight size={17}/></Link>

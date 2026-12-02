@@ -3,7 +3,8 @@ import type {UI} from './ro';
 export const ES_UI: UI = {
   common: {
     phoneDisplay: '+40 740 231 358',
-    currency: 'RON',
+    currency: '€',
+    currencyBefore: false,
     perWeek: '/ semana',
     countryServed: 'Rumanía',
   },
@@ -123,7 +124,7 @@ export const ES_UI: UI = {
     heroLead: 'Gestionamos anuncios en Google, Facebook, Instagram y TikTok para empresas y tiendas online. Creamos las páginas a las que llegan tus clientes, configuramos las conversiones y te explicamos con transparencia qué mejoramos.',
     heroCta: 'Pedir presupuesto',
     heroPortfolio: 'Ver el portfolio',
-    heroDetails: ['Gestión de campañas y sitio web', 'Medición, informes y soporte', 'Planes desde 200 RON / semana'],
+    heroDetails: ['Gestión de campañas y sitio web', 'Medición, informes y soporte', 'Planes desde 39 € / semana'],
     problemsOverline: 'CUÁNDO NOS NECESITAS',
     problemsTitle: 'Cuando los clics no se convierten en clientes.',
     problemsIntro: 'No basta con atraer visitantes a tu web. Detectamos dónde se pierden las oportunidades y qué conviene cambiar para recibir solicitudes más relevantes.',
@@ -192,7 +193,7 @@ export const ES_UI: UI = {
     customPrice: 'Precio según las necesidades',
     customItems: ['Plan adaptado a tus objetivos', 'Web, Ads y medición en un mismo proyecto', 'Entregables y costes acordados de antemano'],
     customCta: 'Solicitar presupuesto personalizado',
-    pricingNote: 'La oferta final detalla las actividades incluidas y las posibles implementaciones adicionales. Los resultados dependen del sector, la oferta y el presupuesto.',
+    pricingNote: 'La oferta final detalla las actividades incluidas y las posibles implementaciones adicionales. Los resultados dependen del sector, la oferta y el presupuesto. Los precios en euros son orientativos, convertidos desde leus rumanos (RON).',
     faqOverline: 'PREGUNTAS FRECUENTES',
     faqTitle: '¿Qué conviene saber antes de empezar?',
     faqIntro: 'Respuestas sobre costes, presupuesto de las plataformas, medición y colaboración.',

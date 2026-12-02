@@ -8,7 +8,7 @@ export const SERVICES: Service[] = [
     description: 'We help businesses reach people who are actively searching for their products or services. We build and optimise campaigns, landing pages and enquiry tracking.',
     points: ['Search, Performance Max or other suitable campaign types', 'Reviewed keywords and search terms', 'Budget monitoring and ongoing optimisation', 'Tracking of forms, calls and orders'],
     deliverables: ['Analysis of your goals and the services promoted', 'Campaign and ad structure', 'Conversion setup and verification', 'Regular optimisation and reporting'],
-    priceNote: 'Management can start from 200 RON / week with the START package; the ad budget is paid separately.',
+    priceNote: 'Management can start from £32 / week with the START package; the ad budget is paid separately.',
     brand: 'google',
     faq: [
       {question: 'Is the Google Ads budget included in the plan?', answer: 'No. The Hard Service fee covers management, while the ad budget is paid directly to Google.'},
@@ -88,9 +88,9 @@ export const SERVICES: Service[] = [
 ];
 
 export const PACKAGES = [
-  {name: 'START', price: '200', intro: 'For an online presence and your first campaigns', featured: false, items: ['Google Ads or Facebook Ads management', 'Campaign structure and audience setup', 'Weekly optimisation and monitoring', 'Monthly report with clear explanations', 'Support for small page or message adjustments']},
-  {name: 'SILVER', price: '350', intro: 'For businesses that want more leads', featured: true, items: ['Google Ads and/or Facebook Ads management', 'Website updates and maintenance', 'Conversion tracking and checks in GA4 / GTM', 'Landing page and form optimisation', 'Monthly recommendations for campaigns and content']},
-  {name: 'PROFESSIONAL', price: '400', intro: 'For extended management and ongoing support', featured: false, items: ['Google Ads + Facebook Ads management', 'Website changes and optimisation', 'Advanced tracking and conversion checks', 'Strategy, phone support and new ideas', 'Reports and work priorities prepared for you']},
+  {name: 'START', price: '32', intro: 'For an online presence and your first campaigns', featured: false, items: ['Google Ads or Facebook Ads management', 'Campaign structure and audience setup', 'Weekly optimisation and monitoring', 'Monthly report with clear explanations', 'Support for small page or message adjustments']},
+  {name: 'SILVER', price: '55', intro: 'For businesses that want more leads', featured: true, items: ['Google Ads and/or Facebook Ads management', 'Website updates and maintenance', 'Conversion tracking and checks in GA4 / GTM', 'Landing page and form optimisation', 'Monthly recommendations for campaigns and content']},
+  {name: 'PROFESSIONAL', price: '63', intro: 'For extended management and ongoing support', featured: false, items: ['Google Ads + Facebook Ads management', 'Website changes and optimisation', 'Advanced tracking and conversion checks', 'Strategy, phone support and new ideas', 'Reports and work priorities prepared for you']},
 ];
 
 export const FAQ = [

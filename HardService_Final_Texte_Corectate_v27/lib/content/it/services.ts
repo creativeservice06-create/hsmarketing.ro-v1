@@ -8,7 +8,7 @@ export const SERVICES: Service[] = [
     description: 'Aiutiamo le aziende a raggiungere le persone che cercano attivamente i loro prodotti o servizi. Creiamo e ottimizziamo campagne, landing page e la misurazione delle richieste.',
     points: ['Campagne sulla rete di ricerca, Performance Max o altri formati adatti', 'Parole chiave e termini di ricerca verificati', 'Monitoraggio del budget e ottimizzazione continua', 'Misurazione di moduli, chiamate e ordini'],
     deliverables: ['Analisi degli obiettivi e dei servizi promossi', 'Struttura delle campagne e degli annunci', 'Configurazione e verifica delle conversioni', 'Ottimizzazione e report periodici'],
-    priceNote: 'La gestione può partire da 200 RON / settimana con il pacchetto START; il budget pubblicitario si paga a parte.',
+    priceNote: 'La gestione può partire da 39 € / settimana con il pacchetto START; il budget pubblicitario si paga a parte.',
     brand: 'google',
     faq: [
       {question: 'Il budget di Google Ads è incluso nell’abbonamento?', answer: 'No. La tariffa di Hard Service riguarda la gestione, mentre il budget degli annunci si paga direttamente a Google.'},
@@ -88,9 +88,9 @@ export const SERVICES: Service[] = [
 ];
 
 export const PACKAGES = [
-  {name: 'START', price: '200', intro: 'Per la presenza online e le prime campagne', featured: false, items: ['Gestione di Google Ads o Facebook Ads', 'Configurazione della struttura di campagna e dei pubblici', 'Ottimizzazione settimanale e monitoraggio', 'Report mensile con spiegazioni chiare', 'Supporto per piccole modifiche a pagine o messaggi']},
-  {name: 'SILVER', price: '350', intro: 'Per le aziende che vogliono più contatti', featured: true, items: ['Gestione di Google Ads e/o Facebook Ads', 'Aggiornamenti e manutenzione del sito', 'Tracciamento conversioni e verifiche in GA4 / GTM', 'Ottimizzazione di landing page e moduli', 'Consigli mensili per campagne e contenuti']},
-  {name: 'PROFESSIONAL', price: '400', intro: 'Per una gestione estesa e un supporto continuo', featured: false, items: ['Gestione di Google Ads + Facebook Ads', 'Modifiche e ottimizzazione del sito', 'Tracciamento avanzato e verifica delle conversioni', 'Strategia, assistenza telefonica e nuove idee', 'Preparazione di report e priorità di lavoro']},
+  {name: 'START', price: '39', intro: 'Per la presenza online e le prime campagne', featured: false, items: ['Gestione di Google Ads o Facebook Ads', 'Configurazione della struttura di campagna e dei pubblici', 'Ottimizzazione settimanale e monitoraggio', 'Report mensile con spiegazioni chiare', 'Supporto per piccole modifiche a pagine o messaggi']},
+  {name: 'SILVER', price: '65', intro: 'Per le aziende che vogliono più contatti', featured: true, items: ['Gestione di Google Ads e/o Facebook Ads', 'Aggiornamenti e manutenzione del sito', 'Tracciamento conversioni e verifiche in GA4 / GTM', 'Ottimizzazione di landing page e moduli', 'Consigli mensili per campagne e contenuti']},
+  {name: 'PROFESSIONAL', price: '75', intro: 'Per una gestione estesa e un supporto continuo', featured: false, items: ['Gestione di Google Ads + Facebook Ads', 'Modifiche e ottimizzazione del sito', 'Tracciamento avanzato e verifica delle conversioni', 'Strategia, assistenza telefonica e nuove idee', 'Preparazione di report e priorità di lavoro']},
 ];
 
 export const FAQ = [

@@ -8,7 +8,7 @@ export const SERVICES: Service[] = [
     description: 'Ayudamos a las empresas a llegar a personas que buscan activamente sus productos o servicios. Creamos y optimizamos campañas, páginas de destino y la medición de las solicitudes.',
     points: ['Campañas de búsqueda, Performance Max u otros formatos adecuados', 'Palabras clave y términos de búsqueda revisados', 'Control del presupuesto y optimización continua', 'Medición de formularios, llamadas y pedidos'],
     deliverables: ['Análisis de los objetivos y de los servicios promocionados', 'Estructura de campañas y anuncios', 'Configuración y verificación de conversiones', 'Optimización e informes periódicos'],
-    priceNote: 'La gestión puede empezar desde 200 RON / semana con el paquete START; el presupuesto publicitario se paga aparte.',
+    priceNote: 'La gestión puede empezar desde 39 € / semana con el paquete START; el presupuesto publicitario se paga aparte.',
     brand: 'google',
     faq: [
       {question: '¿El presupuesto de Google Ads está incluido en la tarifa?', answer: 'No. La tarifa de Hard Service cubre la gestión; el presupuesto de los anuncios se paga directamente a Google.'},
@@ -88,9 +88,9 @@ export const SERVICES: Service[] = [
 ];
 
 export const PACKAGES = [
-  {name: 'START', price: '200', intro: 'Para tener presencia online y lanzar las primeras campañas', featured: false, items: ['Gestión de Google Ads o Facebook Ads', 'Configuración de la estructura de campaña y las audiencias', 'Optimización semanal y seguimiento', 'Informe mensual con explicaciones claras', 'Soporte para pequeños ajustes de página o mensaje']},
-  {name: 'SILVER', price: '350', intro: 'Para empresas que quieren más contactos', featured: true, items: ['Gestión de Google Ads y/o Facebook Ads', 'Actualizaciones y mantenimiento de la web', 'Seguimiento de conversiones y revisiones en GA4 / GTM', 'Optimización de páginas de destino y formularios', 'Recomendaciones mensuales para campañas y contenido']},
-  {name: 'PROFESIONAL', price: '400', intro: 'Para una gestión amplia y soporte continuo', featured: false, items: ['Gestión de Google Ads + Facebook Ads', 'Cambios y optimización de la web', 'Medición avanzada y verificación de conversiones', 'Estrategia, soporte telefónico e ideas nuevas', 'Preparación de informes y prioridades de trabajo']},
+  {name: 'START', price: '39', intro: 'Para tener presencia online y lanzar las primeras campañas', featured: false, items: ['Gestión de Google Ads o Facebook Ads', 'Configuración de la estructura de campaña y las audiencias', 'Optimización semanal y seguimiento', 'Informe mensual con explicaciones claras', 'Soporte para pequeños ajustes de página o mensaje']},
+  {name: 'SILVER', price: '65', intro: 'Para empresas que quieren más contactos', featured: true, items: ['Gestión de Google Ads y/o Facebook Ads', 'Actualizaciones y mantenimiento de la web', 'Seguimiento de conversiones y revisiones en GA4 / GTM', 'Optimización de páginas de destino y formularios', 'Recomendaciones mensuales para campañas y contenido']},
+  {name: 'PROFESIONAL', price: '75', intro: 'Para una gestión amplia y soporte continuo', featured: false, items: ['Gestión de Google Ads + Facebook Ads', 'Cambios y optimización de la web', 'Medición avanzada y verificación de conversiones', 'Estrategia, soporte telefónico e ideas nuevas', 'Preparación de informes y prioridades de trabajo']},
 ];
 
 export const FAQ = [

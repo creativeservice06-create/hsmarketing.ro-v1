@@ -3,7 +3,8 @@ import type {UI} from './ro';
 export const EN_UI: UI = {
   common: {
     phoneDisplay: '+40 740 231 358',
-    currency: 'RON',
+    currency: '£',
+    currencyBefore: true,
     perWeek: '/ week',
     countryServed: 'Romania',
   },
@@ -123,7 +124,7 @@ export const EN_UI: UI = {
     heroLead: 'We manage ads on Google, Facebook, Instagram and TikTok for companies and online stores. We build the pages your customers land on, set up conversion tracking and explain openly what we are improving.',
     heroCta: 'Get a quote',
     heroPortfolio: 'See our portfolio',
-    heroDetails: ['Campaign and website management', 'Tracking, reports and support', 'Plans from 200 RON / week'],
+    heroDetails: ['Campaign and website management', 'Tracking, reports and support', 'Plans from £32 / week'],
     problemsOverline: 'WHEN YOU NEED US',
     problemsTitle: 'When clicks don’t turn into customers.',
     problemsIntro: 'Bringing visitors to your site is not enough. We find where opportunities are being lost and what is worth changing to get more relevant enquiries.',
@@ -192,7 +193,7 @@ export const EN_UI: UI = {
     customPrice: 'Price based on requirements',
     customItems: ['Plan tailored to your goals', 'Website, Ads and tracking in a single project', 'Deliverables and costs agreed in advance'],
     customCta: 'Request a custom quote',
-    pricingNote: 'The final offer specifies the activities included and any additional implementation work. Results depend on the industry, the offer and the budget.',
+    pricingNote: 'The final offer specifies the activities included and any additional implementation work. Results depend on the industry, the offer and the budget. Prices in pounds are indicative, converted from Romanian lei (RON).',
     faqOverline: 'FREQUENTLY ASKED QUESTIONS',
     faqTitle: 'What should you know before we start?',
     faqIntro: 'Answers about costs, platform budgets, measurement and working together.',

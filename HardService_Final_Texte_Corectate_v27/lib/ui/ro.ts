@@ -6,6 +6,7 @@ export const RO_UI = {
   common: {
     phoneDisplay: '0740 231 358',
     currency: 'lei',
+    currencyBefore: false,
     perWeek: '/ săptămână',
     countryServed: 'România',
   },
