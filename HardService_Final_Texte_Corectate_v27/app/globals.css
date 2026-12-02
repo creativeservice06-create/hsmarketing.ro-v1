@@ -788,17 +788,19 @@ body.hs-cookie-consent-visible .hs24-mobile-actions {
 .hs-logo-strip-fallback{font-size:16px;font-weight:800;letter-spacing:-.03em;color:#2f578a;white-space:nowrap}
 @media(max-width:900px){.hs-logo-strip{padding:14px 0}.hs-logo-strip-item{height:46px;padding:0 16px}.hs-logo-strip-item img{max-height:42px;max-width:100px}.hs-logo-strip-item img[src$=".svg"]{width:96px}.hs-logo-strip-item img.is-favicon{width:40px;height:40px}}
 
-/* ===== Comutator de limbă (RO · EN · ES · IT) ===== */
-.hs-lang-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid #e0e8f2;border-radius:10px;background:#f7faff}
-.hs-lang-switch a{display:inline-flex;align-items:center;justify-content:center;min-width:31px;height:28px;padding:0 6px;border-radius:7px;font-size:12px;font-weight:800;letter-spacing:.04em;color:#5b6e85;transition:background .18s,color .18s}
-.hs-lang-switch a:hover{color:var(--blue);background:#fff}
-.hs-lang-switch a.is-active{background:#fff;color:var(--blue);box-shadow:0 1px 3px rgba(20,44,77,.12)}
-.hs-lang-switch-mobile{display:none}
-@media(max-width:1160px){.hs-lang-switch a{min-width:28px;padding:0 4px;font-size:11.5px}}
-@media(max-width:990px){
-  .hs-lang-switch-desktop{display:none}
-  .hs-header .hs-nav .hs-lang-switch-mobile{display:inline-flex;align-self:flex-start;margin-top:12px}
-  .hs-header .hs-nav .hs-lang-switch-mobile a{min-width:44px;height:36px;font-size:13px}
-}
+/* ===== Selector de limbă cu steaguri (RO · EN · ES · IT) ===== */
+.hs-lang{position:relative;flex-shrink:0}
+.hs-lang-button{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 10px;border:1px solid #e0e8f2;border-radius:10px;background:#fff;color:#273b59;font-size:13px;font-weight:800;letter-spacing:.03em;cursor:pointer;transition:border-color .18s,box-shadow .18s}
+.hs-lang-button:hover,.hs-lang.is-open .hs-lang-button{border-color:#b9cfee;box-shadow:0 2px 8px rgba(20,44,77,.08)}
+.hs-flag{display:block;flex-shrink:0;border-radius:3px;box-shadow:0 0 0 1px rgba(17,36,63,.12)}
+.hs-lang-chevron{color:#5b6e85;transition:transform .18s}
+.hs-lang.is-open .hs-lang-chevron{transform:rotate(180deg)}
+.hs-lang-menu{position:absolute;top:calc(100% + 8px);right:0;z-index:60;display:grid;gap:2px;min-width:180px;margin:0;padding:6px;list-style:none;border:1px solid #e0e8f2;border-radius:12px;background:#fff;box-shadow:0 16px 40px rgba(20,44,77,.14)}
+.hs-lang-menu a{display:flex;align-items:center;gap:11px;padding:10px 11px;border-radius:8px;font-size:14px;font-weight:650;color:#273b59;white-space:nowrap}
+.hs-lang-menu a:hover{background:var(--blue-light);color:var(--blue)}
+.hs-lang-menu a.is-active{color:var(--blue);font-weight:800}
+.hs-lang-check{margin-left:auto;color:var(--blue)}
+@media(max-width:730px){.hs-lang-button{height:38px;padding:0 8px;gap:5px}.hs-lang-code{display:none}}
+@media(max-width:420px){.hs-lang-button{height:36px;padding:0 6px;gap:3px}.hs-lang-button .hs-flag{width:20px;height:13px}.hs-lang-chevron{width:13px;height:13px}.hs-lang-menu{right:-60px}}
 /* Spațiu pentru comutatorul de limbă pe ecrane medii: numărul rămâne accesibil prin pictogramă. */
 @media(min-width:991px) and (max-width:1280px){.hs-header .hs-header-call span{display:none}.hs-header .hs-header-call svg{width:19px;height:19px}}

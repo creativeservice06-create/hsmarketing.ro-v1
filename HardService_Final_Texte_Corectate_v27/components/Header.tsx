@@ -1,17 +1,16 @@
 'use client';
 import {useState} from 'react';
 import Link from 'next/link';
-import {usePathname} from 'next/navigation';
 import {ArrowUpRight, Menu, Phone, X, ChevronDown} from 'lucide-react';
 import {SITE} from '@/lib/site';
 import {serviceList} from '@/lib/serviceNames';
 import {getUI} from '@/lib/ui';
-import {LOCALES, LOCALE_META, homePath, pagePath, servicePath, switchLocalePath, type Locale} from '@/lib/i18n';
+import {homePath, pagePath, servicePath, type Locale} from '@/lib/i18n';
+import LanguageSwitcher from '@/components/LanguageSwitcher';
 
 export default function Header({locale='ro'}:{locale?:Locale}){
   const [menuOpen,setMenuOpen]=useState(false);
   const [servicesOpen,setServicesOpen]=useState(false);
-  const pathname=usePathname();
   const t=getUI(locale);
   const services=serviceList(locale);
   const close=()=>{setMenuOpen(false);setServicesOpen(false)};
@@ -32,14 +31,9 @@ export default function Header({locale='ro'}:{locale?:Locale}){
         <Link href={homePath(locale,'#preturi')} onClick={close}>{t.header.pricing}</Link>
         <Link href={homePath(locale,'#mod-de-lucru')} onClick={close}>{t.header.process}</Link>
         <Link href={homePath(locale,'#faq')} onClick={close}>{t.header.faq}</Link>
-        <div className="hs-lang-switch hs-lang-switch-mobile" role="group" aria-label={t.header.languageAria}>
-          {LOCALES.map(l=><a key={l} href={switchLocalePath(pathname,l)} hrefLang={l} lang={l} title={LOCALE_META[l].name} aria-current={l===locale?'true':undefined} className={l===locale?'is-active':undefined}>{LOCALE_META[l].label}</a>)}
-        </div>
       </nav>
       <div className="hs-header-actions">
-        <div className="hs-lang-switch hs-lang-switch-desktop" role="group" aria-label={t.header.languageAria}>
-          {LOCALES.map(l=><a key={l} href={switchLocalePath(pathname,l)} hrefLang={l} lang={l} title={LOCALE_META[l].name} aria-current={l===locale?'true':undefined} className={l===locale?'is-active':undefined}>{LOCALE_META[l].label}</a>)}
-        </div>
+        <LanguageSwitcher locale={locale} label={t.header.languageAria}/>
         <a href={SITE.phoneHref} className="hs-header-call" aria-label={`${t.header.callAria} ${t.common.phoneDisplay}`}><Phone size={17}/><span>{t.common.phoneDisplay}</span></a>
         <Link href={pagePath(locale,'contact')} className="hs-btn hs-btn-primary hs-btn-small" onClick={close}>{t.header.offer} <ArrowUpRight size={17}/></Link>
       </div>
