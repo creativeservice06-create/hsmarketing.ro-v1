@@ -2,8 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Analytics } from '@vercel/analytics/next';
 import styles from './CookieConsent.module.css';
+import { getUI } from '@/lib/ui';
+import { localeFromPath, pagePath } from '@/lib/i18n';
 
 /**
  * Hard Service cookie consent — GTM is NOT downloaded before analytics or
@@ -109,6 +112,8 @@ export default function CookieConsent({ gtmId = '' }: { gtmId?: string }) {
   const [showSettings, setShowSettings] = useState(false);
   const [draft, setDraft] = useState<Draft>({ analytics: false, marketing: false });
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const locale = localeFromPath(usePathname());
+  const t = getUI(locale).cookie;
 
   useEffect(() => {
     const value = readPreferences();
@@ -181,20 +186,19 @@ export default function CookieConsent({ gtmId = '' }: { gtmId?: string }) {
     {!saved && !showSettings && (
       <section
         className={styles.banner}
-        aria-label="Preferințe pentru cookie-uri"
+        aria-label={t.bannerAria}
         aria-describedby="hs-cookie-description"
       >
         <div className={styles.bannerText}>
           <p id="hs-cookie-description">
-            Folosim cookie-uri esențiale pentru funcționarea site-ului. Doar cu acordul tău
-            activăm statisticile și măsurarea reclamelor.{' '}
-            <Link href="/politica-cookie-uri/" className={styles.policyLink}>Află mai multe.</Link>{' '}
+            {t.bannerText}{' '}
+            <Link href={pagePath(locale, 'cookies')} className={styles.policyLink}>{t.learnMore}</Link>{' '}
             <button
               type="button"
               className={styles.settingsInline}
               onClick={() => setShowSettings(true)}
             >
-              Personalizează.
+              {t.customize}
             </button>
           </p>
         </div>
@@ -204,14 +208,14 @@ export default function CookieConsent({ gtmId = '' }: { gtmId?: string }) {
             className={styles.secondary}
             onClick={() => save({ analytics: false, marketing: false })}
           >
-            Doar esențiale
+            {t.essentialOnly}
           </button>
           <button
             type="button"
             className={styles.primary}
             onClick={() => save({ analytics: true, marketing: true })}
           >
-            Accept toate
+            {t.acceptAll}
           </button>
         </div>
       </section>
@@ -221,39 +225,40 @@ export default function CookieConsent({ gtmId = '' }: { gtmId?: string }) {
       <section className={styles.dialog} role="dialog" aria-modal="true" aria-labelledby="hs-cookie-settings-title" aria-describedby="hs-cookie-settings-desc">
         <div className={styles.dialogTop}>
           <div>
-            <div className={styles.eyebrow}>PREFERINȚE DE CONFIDENȚIALITATE</div>
-            <h2 id="hs-cookie-settings-title">Setări cookie-uri</h2>
+            <div className={styles.eyebrow}>{t.eyebrow}</div>
+            <h2 id="hs-cookie-settings-title">{t.title}</h2>
           </div>
-          <button ref={closeButtonRef} type="button" className={styles.close} aria-label="Închide setările" onClick={() => setShowSettings(false)}>×</button>
+          <button ref={closeButtonRef} type="button" className={styles.close} aria-label={t.close} onClick={() => setShowSettings(false)}>×</button>
         </div>
-        <p id="hs-cookie-settings-desc">Alege ce categorii opționale permiți. Cookie-urile necesare nu pot fi dezactivate de aici.</p>
+        <p id="hs-cookie-settings-desc">{t.intro}</p>
         <div className={styles.category}>
-          <div><strong>Necesare</strong><p>Elemente esențiale pentru funcționarea site-ului și păstrarea alegerii tale.</p></div>
-          <span className={styles.always}>Mereu active</span>
+          <div><strong>{t.necessary}</strong><p>{t.necessaryText}</p></div>
+          <span className={styles.always}>{t.alwaysActive}</span>
         </div>
         <label className={styles.category}>
-          <span><strong>Statistici</strong><p>Măsurarea vizitelor și a interacțiunilor prin instrumentele de analiză configurate.</p></span>
+          <span><strong>{t.statistics}</strong><p>{t.statisticsText}</p></span>
           <input type="checkbox" checked={draft.analytics} onChange={event => setDraft(old => ({ ...old, analytics: event.target.checked }))}/>
         </label>
         <label className={styles.category}>
-          <span><strong>Marketing</strong><p>Măsurarea și optimizarea reclamelor, inclusiv prin platformele conectate în GTM.</p></span>
+          <span><strong>{t.marketing}</strong><p>{t.marketingText}</p></span>
           <input type="checkbox" checked={draft.marketing} onChange={event => setDraft(old => ({ ...old, marketing: event.target.checked }))}/>
         </label>
         <div className={styles.dialogActions}>
-          <button type="button" className={styles.secondary} onClick={() => save({ analytics: false, marketing: false })}>Respinge toate</button>
-          <button type="button" className={styles.primary} onClick={() => save(draft)}>Salvează preferințele</button>
+          <button type="button" className={styles.secondary} onClick={() => save({ analytics: false, marketing: false })}>{t.rejectAll}</button>
+          <button type="button" className={styles.primary} onClick={() => save(draft)}>{t.save}</button>
         </div>
-        <p className={styles.footnote}>Poți schimba ulterior alegerea din subsolul site-ului: „Setări cookie-uri”.</p>
+        <p className={styles.footnote}>{t.footnote}</p>
       </section>
     </div>}
   </>;
 }
 
 /** Insert <CookiePreferencesButton /> in your existing Footer.tsx. */
-export function CookiePreferencesButton() {
+export function CookiePreferencesButton({ label }: { label?: string }) {
+  const fallback = getUI(localeFromPath(usePathname())).cookie.settingsButton;
   return <button
     className={styles.footerButton}
     type="button"
     onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}
-  >Setări cookie-uri</button>;
+  >{label ?? fallback}</button>;
 }

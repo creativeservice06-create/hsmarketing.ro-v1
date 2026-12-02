@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { SITE } from '@/lib/site';
 import MobileActionDock from '@/components/MobileActionDock';
 import CookieConsent from '@/components/CookieConsent';
+import HtmlLang from '@/components/HtmlLang';
 
 import './globals.css';
 
@@ -78,7 +79,7 @@ const org = {
     '@type': 'ContactPoint',
     telephone: '+40740231358',
     contactType: 'sales',
-    availableLanguage: ['ro'],
+    availableLanguage: ['ro', 'en', 'es', 'it'],
   },
 };
 
@@ -118,6 +119,8 @@ export default function RootLayout({
       </head>
 
       <body>
+        <HtmlLang />
+
         {children}
 
         <MobileActionDock />

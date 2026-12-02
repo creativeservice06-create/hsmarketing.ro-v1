@@ -2,6 +2,8 @@
 import Link from 'next/link';
 import {useEffect,useRef,useState,type PointerEvent as RPointerEvent,type MouseEvent as RMouseEvent} from 'react';
 import {PROJECTS} from '@/lib/projects';
+import {getUI} from '@/lib/ui';
+import {homePath, type Locale} from '@/lib/i18n';
 
 // Bandă sub Hero cu toate proiectele din portofoliu.
 // - rulează automat, pe un singur rând
@@ -11,7 +13,9 @@ const COPIES=3;          // lista se repetă; poziția se ține în copia din mi
 const SPEED=40;          // pixeli pe secundă
 const DRAG_THRESHOLD=6;  // de la câți pixeli mișcarea e tragere, nu click
 
-export default function ProjectLogoStrip(){
+export default function ProjectLogoStrip({locale='ro'}:{locale?:Locale}){
+ const t=getUI(locale).projects;
+ const portfolioHref=homePath(locale,'#proiecte');
  const [errors,setErrors]=useState<Record<string,number>>({});
  const viewport=useRef<HTMLDivElement>(null);
  const track=useRef<HTMLDivElement>(null);
@@ -61,14 +65,14 @@ export default function ProjectLogoStrip(){
   if(suppressClick.current){e.preventDefault();e.stopPropagation();suppressClick.current=false;}
  };
 
- return <section className="hs-logo-strip" aria-label="Proiecte realizate"><div className="container">
+ return <section className="hs-logo-strip" aria-label={t.stripAria}><div className="container">
   <div ref={viewport} className="hs-logo-strip-viewport" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerEnd} onPointerCancel={onPointerEnd} onClickCapture={onClickCapture} onDragStart={e=>e.preventDefault()}>
    <div ref={track} className="hs-logo-strip-track">
     {Array.from({length:COPIES}).flatMap((_,c)=>PROJECTS.map(p=>{
      const attempt=errors[p.domain]||0;
      const logo=p.logo || (attempt===0?`https://www.google.com/s2/favicons?domain=${encodeURIComponent(p.domain)}&sz=256`:attempt===1?`https://${p.domain}/favicon.ico`:null);
      const hidden=c!==1; // copia din mijloc e cea „reală” pentru cititoare de ecran și tastatură
-     return <Link key={`${c}-${p.domain}`} href="/#proiecte" className="hs-logo-strip-item" title={`${p.name} — vezi portofoliul`} draggable={false} aria-hidden={hidden?true:undefined} tabIndex={hidden?-1:undefined} aria-label={hidden?undefined:`${p.name} — vezi portofoliul`}>
+     return <Link key={`${c}-${p.domain}`} href={portfolioHref} className="hs-logo-strip-item" title={`${p.name} — ${t.stripTitle}`} draggable={false} aria-hidden={hidden?true:undefined} tabIndex={hidden?-1:undefined} aria-label={hidden?undefined:`${p.name} — ${t.stripTitle}`}>
       {logo?<img src={logo} alt="" draggable={false} decoding="async" className={p.logo?undefined:'is-favicon'} onError={()=>setErrors(prev=>({...prev,[p.domain]:attempt+1}))}/>:<strong className="hs-logo-strip-fallback">{p.name}</strong>}
      </Link>;
     }))}

@@ -1,4 +1,24 @@
 import type {MetadataRoute} from 'next';
-import {SERVICES,SITE} from '@/lib/site';
-const routes=['','contact','politica-confidentialitate','politica-cookie-uri',...SERVICES.map(s=>s.slug)];
-export default function sitemap():MetadataRoute.Sitemap{return routes.map(slug=>({url:`${SITE.url}/${slug?slug+'/':''}`,changeFrequency:slug?'monthly':'weekly',priority:slug?0.7:1}));}
+import {SITE} from '@/lib/site';
+import {LOCALES,SERVICE_IDS,languageAlternates,routePath,type RouteRef} from '@/lib/i18n';
+
+const refs:RouteRef[]=[
+  {kind:'page',key:'home'},
+  {kind:'page',key:'contact'},
+  {kind:'page',key:'privacy'},
+  {kind:'page',key:'cookies'},
+  ...SERVICE_IDS.map(id=>({kind:'service',id}) as RouteRef),
+];
+
+export default function sitemap():MetadataRoute.Sitemap{
+  return refs.flatMap(ref=>{
+    const isHome=ref.kind==='page'&&ref.key==='home';
+    const languages=languageAlternates(ref);
+    return LOCALES.map(locale=>({
+      url:`${SITE.url}${routePath(locale,ref)}`,
+      changeFrequency:isHome?'weekly' as const:'monthly' as const,
+      priority:isHome?(locale==='ro'?1:0.8):0.7,
+      alternates:{languages},
+    }));
+  });
+}

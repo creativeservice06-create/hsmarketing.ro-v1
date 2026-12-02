@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { SITE } from '@/lib/site';
+import { languageAlternates } from '@/lib/i18n';
 
 export const metadata: Metadata = {
   title: 'Politica de confidențialitate',
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
     'Află cum Hard Service colectează, utilizează și protejează datele personale transmise prin site-ul hsmarketing.ro.',
   alternates: {
     canonical: '/politica-confidentialitate/',
+    languages: languageAlternates({ kind: 'page', key: 'privacy' }),
   },
 };
 

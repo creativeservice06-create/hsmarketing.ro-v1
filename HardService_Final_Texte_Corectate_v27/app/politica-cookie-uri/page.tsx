@@ -5,6 +5,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { SITE } from '@/lib/site';
 import { CookiePreferencesButton } from '@/components/CookieConsent';
+import { languageAlternates } from '@/lib/i18n';
 
 export const metadata: Metadata = {
   title: 'Politica de cookie-uri',
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     'Informații despre cookie-urile utilizate pe hsmarketing.ro și despre gestionarea preferințelor pentru statistici și marketing.',
   alternates: {
     canonical: '/politica-cookie-uri/',
+    languages: languageAlternates({ kind: 'page', key: 'cookies' }),
   },
 };
 

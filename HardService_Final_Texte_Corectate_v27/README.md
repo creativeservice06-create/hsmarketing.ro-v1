@@ -53,3 +53,23 @@ Păstrează URL-urile paginilor indexate; la migrare folosește redirecturi 301 
 - Deployment-urile Vercel Preview sunt `noindex`/robots disallow; producția folosește domeniul specificat prin `NEXT_PUBLIC_SITE_URL`.
 - FAQPage nu garantează rezultate extinse în Google pentru site-urile obișnuite de agenție.
 - Detalii și verificări în `SEO-LANSARE.md`.
+
+## Versiuni în limbi străine (EN · ES · IT)
+
+Site-ul este disponibil în română (limba principală, URL-urile existente rămân neschimbate), engleză, spaniolă și italiană:
+
+| Limbă | Acasă | Exemplu serviciu | Contact |
+|---|---|---|---|
+| Română | `/` | `/creare-site/` | `/contact/` |
+| Engleză | `/en/` | `/en/website-design/` | `/en/contact/` |
+| Spaniolă | `/es/` | `/es/diseno-web/` | `/es/contacto/` |
+| Italiană | `/it/` | `/it/realizzazione-siti-web/` | `/it/contatti/` |
+
+- Comutatorul de limbă (RO · EN · ES · IT) este în antet; pe mobil apare în meniul deschis. Duce la aceeași pagină în limba aleasă.
+- Fiecare pagină are `hreflang` pentru toate cele patru limbi (+ `x-default` = română), iar `sitemap.xml` include toate versiunile.
+- Unde se editează textele:
+  - interfața și pagina principală: `lib/ui/{ro,en,es,it}.ts`
+  - serviciile, pachetele și FAQ: română în `lib/site.ts`, `lib/serviceDetails.ts`, `lib/serviceGuides.ts`, `lib/servicePlaybook.ts`, `lib/serviceSeo.ts`; traducerile în `lib/content/{en,es,it}/`
+  - politicile traduse: `components/legal/` (versiunea în română rămâne cea de referință)
+  - URL-urile traduse: `lib/i18n.ts`; numele serviciilor din meniu și formular: `lib/serviceNames.ts`
+- Formularul trimite și limba site-ului; emailul primit indică limba (ex. „Solicitare nouă (engleză)”).
