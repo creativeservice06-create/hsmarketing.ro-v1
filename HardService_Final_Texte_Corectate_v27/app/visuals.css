@@ -1,140 +1,42 @@
-/* ===== Ilustrații (machete) – prima pagină și pagini de servicii ===== */
-.hv-card{background:#fff;border:1px solid #e1e8f1;border-radius:16px;box-shadow:0 24px 50px -24px rgba(16,40,80,.28),0 4px 12px rgba(16,40,80,.05)}
-.hv-logo{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#1b62df,#4c8dff);color:#fff;font-weight:800;font-size:14px;flex-shrink:0}
-.hv-caption{display:block;margin-top:14px;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:#8b9bb0;text-align:center}
-.hv-results-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
-.hv-results-head b{font-size:14px;color:var(--heading)}
-.hv-results-head small{font-size:11px;font-weight:700;color:#8b9bb0}
-.hv-flow-check{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#e7f7ee;color:#139254;flex-shrink:0}
+/* Capturi din platforme: prima pagină și paginile de servicii */
+.hv2{margin:0;width:100%;max-width:600px}
+.hv2-stage{position:relative;padding:0 0 34px}
+.hv2-stage.has-phone{padding:0 0 48px 0}
+.hv2-frame{position:relative;z-index:1;background:#fff;border:1px solid #d9e2ec;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -22px rgba(16,40,76,.32),0 8px 22px rgba(16,40,76,.08)}
+.hv2-bar{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;background:#f3f6fa;border-bottom:1px solid #e2e8f0}
+.hv2-bar i{width:9px;height:9px;border-radius:50%;background:#d6dde6}
+.hv2-bar i:nth-child(1){background:#ff6058}.hv2-bar i:nth-child(2){background:#ffbd2e}.hv2-bar i:nth-child(3){background:#28c941}
+.hv2-bar span{margin-left:10px;flex:1;max-width:320px;height:20px;border-radius:6px;background:#fff;border:1px solid #e2e8f0;font-size:11px;line-height:18px;color:#6b7a8d;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:inherit}
+.hv2-frame img{display:block;width:100%;height:auto}
+.hv2-float{position:absolute;z-index:3;background:#fff;border:1px solid #d9e2ec;border-radius:12px;overflow:hidden;box-shadow:0 24px 48px -18px rgba(16,40,76,.4),0 6px 16px rgba(16,40,76,.1)}
+.hv2-float img{display:block;width:100%;height:auto}
+.hv2-float-card{right:-18px;bottom:0;width:48%}
+.hv2-float-wide{left:8%;right:-14px;bottom:0}
+.hv2-stage.has-card{padding-bottom:28%}
+.hv2-stage.has-wide{padding-bottom:12%}
+.hv2-tracking-conversii .hv2-float-card{width:62%}
+.hv2-seo-tehnic .hv2-float-wide{left:auto;right:-14px;width:62%}
+.hv2-phone{position:absolute;z-index:4;left:-14px;bottom:0;width:27%;border-radius:22px;padding:6px;background:#0f1724;box-shadow:0 28px 50px -16px rgba(10,25,50,.5)}
+.hv2-phone img{display:block;width:100%;height:auto;border-radius:17px}
+.hv2-stage.has-phone .hv2-frame{margin-left:12%}
+.hv2 figcaption{margin-top:14px;display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:12.5px;line-height:1.45;color:#6b7a8d}
+.hv2-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:#eef2f7;color:#4a5b70;font-weight:700;font-size:11px;letter-spacing:.02em}
+.hv2-badge.is-real{background:#e7f6ee;color:#127a45}
+.hv2-badge.is-real:before{content:"";width:6px;height:6px;border-radius:50%;background:#1fae5b}
 
-/* Căutare Google */
-.hv-search{padding:16px}
-.hv-searchbar{display:flex;align-items:center;gap:10px;height:40px;padding:0 15px;border-radius:999px;border:1px solid #e1e8f1;box-shadow:0 2px 6px rgba(16,40,80,.06);color:#5b6e85;font-size:13.5px;font-weight:600}
-.hv-searchbar svg{color:#1b62df}
-.hv-ad{margin-top:14px;padding:14px;border-radius:12px;background:#f8fbff;border:1px solid #e6eefa}
-.hv-ad-top{display:flex;align-items:center;gap:10px}
-.hv-ad-top b{display:block;font-size:12.5px;color:#1e2b3c}
-.hv-ad-top small{display:block;font-size:11px;color:#6b7c90}
-.hv-ad-top em{margin-left:auto;font-style:normal;font-size:10.5px;font-weight:800;color:#1e2b3c;background:#fff;border:1px solid #dfe6ef;border-radius:5px;padding:2px 7px}
-.hv-ad-title{margin:10px 0 4px;font-size:15.5px;line-height:1.3;font-weight:700;color:#1a3fbf;letter-spacing:-.01em}
-.hv-ad-text{margin:0;font-size:12.5px;line-height:1.5;color:#4e5d70}
-.hv-ad-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.hv-ad-links span{font-size:11.5px;font-weight:700;color:#1a3fbf;background:#fff;border:1px solid #dde6f5;border-radius:999px;padding:4px 10px}
-.hv-organic{display:grid;gap:8px;margin-top:14px;padding:0 4px}
-.hv-organic i{display:block;height:8px;border-radius:5px;background:#eef2f7}
-.hv-organic i:nth-child(1){width:60%}.hv-organic i:nth-child(2){width:88%}.hv-organic i:nth-child(3){width:72%}
+/* Prima pagină: browser + grafic + telefon */
+.hv2-hero{max-width:620px;margin-left:auto}
+.hv2-hero .hv2-stage{padding:0 0 30% 0}
+.hv2-hero .hv2-frame{margin-left:10%}
+.hv2-hero .hv2-float-card{width:46%;right:-10px;bottom:0}
+.hv2-hero .hv2-phone{width:26%;left:0;bottom:0}
 
-/* Reclamă Facebook / Instagram */
-.hv-social{padding:14px;width:100%}
-.hv-social-head{display:flex;align-items:center;gap:10px}
-.hv-social-head b{display:block;font-size:13px;color:#1e2b3c}
-.hv-social-head small{display:block;font-size:11px;color:#6b7c90}
-.hv-dots{margin-left:auto;color:#a3afbe;letter-spacing:2px;font-size:12px}
-.hv-social-text{margin:10px 0 0;font-size:12.5px;line-height:1.5;color:#3d4c60}
-.hv-social-media{position:relative;margin:12px -14px 0;height:190px;background:linear-gradient(135deg,#ffe9d6 0%,#ffd3e2 45%,#e3dcff 100%);overflow:hidden}
-.is-compact .hv-social-media{height:120px}
-.hv-product{position:absolute;left:24%;bottom:-18px;width:34%;aspect-ratio:3/4;border-radius:22px 22px 12px 12px;background:linear-gradient(160deg,#fff 0%,#f3f0ff 100%);box-shadow:0 14px 26px rgba(80,50,140,.22)}
-.hv-product::after{content:"";position:absolute;left:50%;top:22%;width:40%;aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:linear-gradient(135deg,#ff8a5b,#ff5e8a)}
-.hv-product-2{left:56%;width:24%;bottom:-10px;transform:rotate(8deg);opacity:.92}
-.hv-product-2::after{background:linear-gradient(135deg,#6c8dff,#a46bff)}
-.hv-social-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -14px;padding:10px 14px;background:#f4f6f9;border-bottom:1px solid #e9eef4}
-.hv-social-cta span{font-size:11px;color:#6b7c90;font-weight:600}
-.hv-social-cta b{font-size:12px;color:#fff;background:#1b62df;border-radius:7px;padding:6px 11px;white-space:nowrap}
-.hv-social-foot{display:flex;align-items:center;gap:8px;padding-top:10px;font-size:11.5px;font-weight:700;color:#5b6e85}
-.hv-heart{color:#f0386b;display:inline-flex}
-
-/* Grafic rezultate */
-.hv-results{padding:16px}
-.hv-bars{display:flex;align-items:flex-end;gap:6px;height:92px;padding-bottom:2px;border-bottom:1px solid #edf1f6}
-.hv-bars span{flex:1;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#4c8dff,#1b62df)}
-.hv-bars span:nth-child(3n){background:linear-gradient(180deg,#5ee0a0,#18a865)}
-.hv-bars span:nth-child(4n){background:linear-gradient(180deg,#b79bff,#7b5cf0)}
-.hv-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:11px}
-.hv-legend span{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:#5b6e85}
-.hv-legend i{width:9px;height:9px;border-radius:3px;background:#1b62df}
-.hv-legend i.c2{background:#18a865}.hv-legend i.c3{background:#7b5cf0}
-
-/* Compoziția de pe prima pagină */
-.hv-hero{position:relative;width:100%;max-width:520px;margin-left:auto;padding:0 0 26px}
-.hv-hero-search{position:relative;z-index:2;width:86%}
-.hv-hero-social{position:absolute;z-index:3;right:0;top:40%;width:42%}
-.hv-hero-results{position:relative;z-index:1;width:55%;margin:-14px 0 0 0}
-.hv-hero .hv-caption{text-align:left;margin-left:0}
-
-/* Ilustrațiile din paginile de servicii */
-.hv-service{width:100%}
-.hv-stack{position:relative;padding-bottom:60px}
-.hv-stack>.hv-card:first-child,.hv-stack>.hv-tiktok{width:88%}
-.hv-float-results{position:absolute;right:0;bottom:0;width:58%;z-index:2}
-.hv-stack-social>.hv-card:first-child{width:72%}
-.hv-stack-tiktok{display:flex;justify-content:flex-start;padding-bottom:30px}
-.hv-stack-tiktok .hv-float-results{bottom:30px}
-
-.hv-tiktok{width:220px!important;max-width:62%;border:8px solid #0f1828;border-radius:32px;background:#0f1828;box-shadow:0 28px 50px -20px rgba(16,36,68,.45)}
-.hv-tiktok-screen{position:relative;aspect-ratio:9/17;border-radius:24px;overflow:hidden;background:linear-gradient(170deg,#1d2b4a 0%,#3b2c6e 45%,#d94f87 100%)}
-.hv-tiktok-product{position:absolute;left:50%;top:22%;width:46%;aspect-ratio:3/4;transform:translateX(-50%) rotate(-6deg);border-radius:20px;background:linear-gradient(160deg,#fff,#f0eaff);box-shadow:0 16px 30px rgba(0,0,0,.35)}
-.hv-tiktok-product::after{content:"";position:absolute;left:50%;top:24%;width:44%;aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:linear-gradient(135deg,#25f4ee,#fe2c55)}
-.hv-tiktok-side{position:absolute;right:8px;bottom:34%;display:grid;gap:12px;color:#fff}
-.hv-tiktok-side span{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.16)}
-.hv-tiktok-bottom{position:absolute;left:12px;right:50px;bottom:14px;color:#fff}
-.hv-tiktok-bottom b{font-size:12px}
-.hv-tiktok-bottom p{margin:4px 0 10px;font-size:11px;line-height:1.4;color:rgba(255,255,255,.88)}
-.hv-tiktok-cta{display:inline-block;font-size:11px;font-weight:800;background:#fe2c55;border-radius:6px;padding:6px 10px}
-
-.hv-site{position:relative;padding:0 46px 40px 0}
-.hv-browser-bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:#f3f6fa;border:1px solid #e1e8f1;border-bottom:0;border-radius:14px 14px 0 0}
-.hv-browser-bar i{width:9px;height:9px;border-radius:50%;background:#ff6058}.hv-browser-bar i:nth-child(2){background:#ffbd2e}.hv-browser-bar i:nth-child(3){background:#28c941}
-.hv-browser-bar span{margin:0 auto;font-size:10.5px;color:#7b8ba0;background:#fff;border:1px solid #e3e9f1;border-radius:6px;padding:2px 12px}
-.hv-site-body{background:#fff;border:1px solid #e1e8f1;border-radius:0 0 14px 14px;padding:14px;box-shadow:0 24px 50px -24px rgba(16,40,80,.28)}
-.hv-site-nav{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #eef2f7}
-.hv-site-nav span{width:38px;height:7px;border-radius:4px;background:#e6ebf2}
-.hv-site-nav b{margin-left:auto;font-size:10.5px;color:#fff;background:#1b62df;border-radius:6px;padding:5px 9px}
-.hv-site-hero{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center;padding:16px 0}
-.hv-site-hero p{margin:0 0 10px;font-size:17px;line-height:1.2;font-weight:800;color:var(--heading);letter-spacing:-.02em}
-.hv-site-hero i{display:block;height:7px;border-radius:4px;background:#e6ebf2;margin-bottom:7px}
-.hv-site-hero i.short{width:70%}
-.hv-site-hero b{display:inline-block;margin-top:6px;font-size:10.5px;color:#fff;background:#1b62df;border-radius:6px;padding:6px 10px}
-.hv-site-img{display:block;height:100%;min-height:96px;border-radius:12px;background:linear-gradient(135deg,#d9e8ff,#eef4ff 50%,#dff5ea)}
-.hv-site-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.hv-site-cards div{border:1px solid #eef2f7;border-radius:10px;padding:10px}
-.hv-site-cards span{display:block;width:22px;height:22px;border-radius:7px;background:#ecf3ff;margin-bottom:8px}
-.hv-site-cards b{display:block;font-size:11px;color:#1e2b3c;margin-bottom:6px}
-.hv-site-cards i{display:block;height:6px;border-radius:4px;background:#eef2f7}
-.hv-site-phone{position:absolute;right:0;bottom:0;width:128px;border:6px solid #0f1828;border-radius:24px;background:#0f1828;box-shadow:0 20px 40px -14px rgba(16,36,68,.45)}
-.hv-site-phone-screen{aspect-ratio:9/17;border-radius:18px;background:#fff;padding:12px 10px;overflow:hidden;overflow-wrap:anywhere;hyphens:auto}
-.hv-site-phone-screen span{display:block;height:54px;border-radius:9px;background:linear-gradient(135deg,#d9e8ff,#dff5ea);margin-bottom:9px}
-.hv-site-phone-screen p{margin:0 0 8px;font-size:10.5px;line-height:1.25;font-weight:800;color:var(--heading)}
-.hv-site-phone-screen b{display:block;text-align:center;font-size:9px;color:#fff;background:#1b62df;border-radius:5px;padding:5px;margin-bottom:9px}
-.hv-site-phone-screen i{display:block;height:5px;border-radius:3px;background:#eef2f7;margin-bottom:5px}
-
-.hv-store{position:relative;display:flex;align-items:center;gap:18px;justify-content:center}
-.hv-store-phone{width:190px;flex-shrink:0;padding:5px;border:4px solid #0f1828;border-radius:30px;background:#0f1828;box-shadow:0 28px 50px -20px rgba(16,36,68,.45)}
-.hv-store-phone img{display:block;width:100%;height:auto;border-radius:24px}
-.hv-store-flow{display:grid;gap:12px}
-.hv-flow-item{display:flex;align-items:center;gap:10px;padding:13px 16px;border-radius:13px}
-.hv-flow-item b{font-size:13.5px;color:var(--heading);white-space:nowrap}
-
-.hv-tracking,.hv-seo{padding:18px}
-.hv-line{display:block;width:100%;height:110px;overflow:visible}
-.hv-line-fill{fill:rgba(27,98,223,.08)}
-.hv-line-stroke{fill:none;stroke:#1b62df;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.hv-line-purple{stroke:#7b5cf0}
-.hv-events,.hv-checks{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
-.hv-events li,.hv-checks li{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #eef2f7;border-radius:10px;font-size:13px;font-weight:700;color:#2b3b50}
-.hv-events em{margin-left:auto;font-style:normal;font-size:10.5px;font-weight:800;color:#139254;background:#e7f7ee;border-radius:999px;padding:3px 8px}
-.hv-score{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:3px solid #18a865;font-size:12px;color:#139254}
-
-@media(max-width:990px){.hv-hero{margin:0 auto}}
+@media(max-width:990px){.hv2,.hv2-hero{margin:0 auto}}
 @media(max-width:530px){
-  .hv-hero{max-width:400px;padding-bottom:20px}
-  .hv-hero-search{width:92%}
-  .hv-hero-social{width:44%;top:44%}
-  .hv-hero-results{width:54%;margin-left:0}
-  .hv-hero .hv-caption{margin-left:0}
-  .hv-ad-title{font-size:14px}
-  .hv-site{padding-right:30px}
-  .hv-site-phone{width:104px}
-  .hv-site-hero p{font-size:14px}
-  .hv-store-phone{width:150px}
-  .hv-flow-item{padding:10px 12px}.hv-flow-item b{font-size:12px;white-space:normal}
+  .hv2-bar{height:26px}.hv2-bar span{font-size:10px;height:17px;line-height:15px}
+  .hv2-float-card{right:-6px}
+  .hv2-float-wide{right:-6px}
+  .hv2-seo-tehnic .hv2-float-wide{right:-6px}
+  .hv2-phone{left:-4px;border-radius:16px;padding:4px}.hv2-phone img{border-radius:12px}
+  .hv2 figcaption{font-size:11.5px}
 }

@@ -11,7 +11,7 @@
 
 /* ---------- Service hero visual ---------- */
 .hs-service-visual{min-width:0;display:flex;align-items:center;justify-content:center;padding:6px 0}
-.hs-service-visual>*{width:100%;max-width:500px}
+.hs-service-visual>*{width:100%;max-width:590px}
 .hs-service-deliverables{margin:22px 0 4px;padding:16px 18px;border:1px solid #dfe7f0;border-radius:12px;background:#fff;max-width:560px}
 .hs-service-deliverables>span{display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#2f6fd6;margin-bottom:8px}
 .hs-service-deliverables ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
@@ -100,7 +100,4 @@
 @media(max-width:530px){
   .hs24-hero-actions{display:grid!important;grid-template-columns:1fr;gap:10px;width:100%}
   .hs24-hero-actions .hs-btn{width:100%;justify-content:center}
-}
-@media(max-width:530px){
-  .hv-hero .hv-results-head span{display:none}
 }
