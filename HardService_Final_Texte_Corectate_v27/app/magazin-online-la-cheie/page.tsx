@@ -51,6 +51,21 @@ const FAQ = [
   {q: 'Pot să adaug singur produse după lansare?', a: 'Da. Din panoul de administrare adaugi și modifici produse, poze, prețuri, stoc, oferte de pachet și recenzii, fără ajutor tehnic.'},
 ];
 
+const SHOTS = [
+  {src: '/chimag/mobil-acasa.webp', alt: 'Prima pagină chimag.ro pe telefon', title: 'Prima pagină', text: 'Produsele vedetă, reducerile și avantajele, chiar de la intrare.'},
+  {src: '/chimag/mobil-produs.webp', alt: 'Pagină de produs chimag.ro pe telefon', title: 'Pagina de produs', text: 'Galerie, preț tăiat, recenzii și beneficii, ca o pagină de vânzare.'},
+  {src: '/chimag/mobil-oferte-pachet.webp', alt: 'Oferte de pachet pe pagina de produs chimag.ro', title: 'Oferte de pachet', text: '1, 2 sau 3 bucăți cu reducere: coșul mediu crește singur.'},
+  {src: '/chimag/mobil-cos.webp', alt: 'Coșul de cumpărături chimag.ro pe telefon', title: 'Coș și finalizare', text: 'Bară pentru transport gratuit, coduri de reducere, comandă fără cont.'},
+];
+
+function Browser({url, src, alt, priority = false}: {url: string; src: string; alt: string; priority?: boolean}) {
+  return <div className="hs-browser"><div className="hs-browser-bar" aria-hidden="true"><i/><i/><i/><span>{url}</span></div><img src={src} alt={alt} width={1600} height={1000} loading={priority ? 'eager' : 'lazy'} decoding="async"/></div>;
+}
+
+function PhoneFrame({src, alt, className = ''}: {src: string; alt: string; className?: string}) {
+  return <div className={`hs-phone ${className}`}><img src={src} alt={alt} width={720} height={1477} loading="lazy" decoding="async"/></div>;
+}
+
 export default function TurnkeyStorePage() {
   const schema = {
     '@context': 'https://schema.org', '@type': 'Service', name: 'Magazin online la cheie, automatizat', description: DESCRIPTION, url: `${SITE.url}${URL}`,
@@ -74,19 +89,42 @@ export default function TurnkeyStorePage() {
           </div>
           <span className="hs-service-note">De la <strong>2.000 lei</strong>, plată unică. Bugetul reclamelor și domeniul se plătesc separat.</span>
         </div>
-        <aside className="hs-service-hero-panel hs-turnkey-case">
-          <div className="hs-aside-caption">EXEMPLU REAL, ÎN FUNCȚIUNE</div>
-          <a href="https://www.chimag.ro/" target="_blank" rel="noopener" className="hs-turnkey-logo"><img src="/portfolio/chimag-logo.png" alt="Siglă Chimag" width={180} height={60}/></a>
-          <p>Magazin cu produse pentru casă și outdoor, construit și administrat de noi, cu comenzi reale.</p>
-          <ul>
-            <li><CheckCircle2 size={17}/>Ramburs + card prin Stripe</li>
-            <li><CheckCircle2 size={17}/>Comenzi trimise automat la depozit, cu AWB</li>
-            <li><CheckCircle2 size={17}/>Facturi automate + export SAGA</li>
-            <li><CheckCircle2 size={17}/>Reclame Facebook și TikTok cu pixel</li>
-          </ul>
-          <a href="https://www.chimag.ro/" target="_blank" rel="noopener" className="hs-inline-link">chimag.ro <ArrowUpRight size={16}/></a>
-        </aside>
+        <div className="hs-turnkey-hero-visual" aria-label="Capturi din magazinul chimag.ro">
+          <Browser url="chimag.ro" src="/chimag/magazin-desktop.webp" alt="Prima pagină a magazinului chimag.ro pe calculator" priority/>
+          <PhoneFrame src="/chimag/mobil-produs.webp" alt="Pagina de produs chimag.ro pe telefon" className="hs-turnkey-hero-phone"/>
+        </div>
       </div>
+      <div className="hs-turnkey-case-strip">
+        <a href="https://www.chimag.ro/" target="_blank" rel="noopener" className="hs-turnkey-case-logo"><img src="/portfolio/chimag-logo.png" alt="Siglă Chimag" width={150} height={50}/></a>
+        <div><strong>Exemplu real, în funcțiune: chimag.ro</strong><span>Magazin construit și administrat de noi, cu comenzi reale, plăți ramburs și card, depozit de fulfillment și facturi automate.</span></div>
+        <a href="https://www.chimag.ro/" target="_blank" rel="noopener" className="hs-inline-link">Deschide chimag.ro <ArrowUpRight size={16}/></a>
+      </div>
+    </div></section>
+
+    <section className="hs-section hs-turnkey-showcase" aria-labelledby="clienti"><div className="container">
+      <div className="hs-section-heading"><span className="hs-overline">CE VĂD CLIENȚII TĂI</span><h2 id="clienti">Un magazin gândit pentru telefon, unde vin clienții din reclame.</h2><p>Capturi din chimag.ro: de la prima pagină până la coș, fiecare ecran e făcut ca vizitatorul să comande repede.</p></div>
+      <div className="hs-turnkey-phones">
+        {SHOTS.map(shot => <figure key={shot.src}><PhoneFrame src={shot.src} alt={shot.alt}/><figcaption><strong>{shot.title}</strong><span>{shot.text}</span></figcaption></figure>)}
+      </div>
+    </div></section>
+
+    <section className="hs-section hs-turnkey-admin" aria-labelledby="panou"><div className="container">
+      <div className="hs-section-heading hs-heading-row"><div><span className="hs-overline">CE VEZI TU</span><h2 id="panou">Panoul de administrare: toată afacerea, pe un singur ecran.</h2></div><p>Vânzări, profit estimat, rata de livrare și comenzile de confirmat. Dintr-un click confirmi comenzile, generezi AWB-uri și descarci facturile.</p></div>
+      <div className="hs-turnkey-admin-grid">
+        <figure className="hs-turnkey-admin-main"><Browser url="chimag.ro/admin" src="/chimag/panou-administrare.webp" alt="Panoul de administrare chimag: vânzări, profit estimat, rata de livrare"/>
+          <figcaption><ul>
+            <li><CheckCircle2 size={17}/>Vânzări, cost de achiziție și profit estimat, pe orice perioadă</li>
+            <li><CheckCircle2 size={17}/>Rata de livrare: câte colete ramburs ajung și câte sunt refuzate</li>
+            <li><CheckCircle2 size={17}/>Grafic pe zile și sursa vânzărilor (Facebook, TikTok, Google)</li>
+          </ul></figcaption></figure>
+        <figure className="hs-turnkey-admin-main"><Browser url="chimag.ro/admin/comenzi" src="/chimag/comenzi.webp" alt="Lista de comenzi din panoul chimag, cu status, plată, sursă și AWB"/>
+          <figcaption><ul>
+            <li><CheckCircle2 size={17}/>Comenzile cu status, plată, reclama din care au venit și AWB</li>
+            <li><CheckCircle2 size={17}/>Acțiuni în masă: confirmă, generează AWB, marchează livrate</li>
+            <li><CheckCircle2 size={17}/>Comenzile trimise automat la depozit, cu verificare de stoc</li>
+          </ul></figcaption></figure>
+      </div>
+      <p className="hs-turnkey-disclaimer">Capturile panoului de administrare folosesc date demonstrative (nume, telefoane și sume), pentru protecția clienților reali.</p>
     </div></section>
 
     <section className="hs-section hs-service-steps" aria-labelledby="flux"><div className="container">

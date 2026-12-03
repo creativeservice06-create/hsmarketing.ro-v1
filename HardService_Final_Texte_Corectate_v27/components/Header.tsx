@@ -27,6 +27,7 @@ export default function Header({locale='ro'}:{locale?:Locale}){
             {services.map(s=><Link key={s.slug} href={servicePath(locale,s.slug)} onClick={close}>{s.name}</Link>)}
           </div>
         </div>
+        {locale==='ro'&&<Link href="/magazin-online-la-cheie/" onClick={close}>Exemplu magazin</Link>}
         <Link href={homePath(locale,'#proiecte')} onClick={close}>{t.header.projects}</Link>
         <Link href={homePath(locale,'#preturi')} onClick={close}>{t.header.pricing}</Link>
         <Link href={homePath(locale,'#mod-de-lucru')} onClick={close}>{t.header.process}</Link>
