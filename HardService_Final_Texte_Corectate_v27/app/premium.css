@@ -161,3 +161,17 @@ h1,h2,h3,h4,p,li,a,span{-webkit-hyphens:manual;hyphens:manual}
   .hs-tk-t1{top:4%;left:0}.hs-tk-t2{right:0;top:46%}.hs-tk-t3{left:0;bottom:12%}
   .hs-tk-badge{right:50%;transform:translateX(50%);bottom:0;font-size:11px;white-space:nowrap}
 }
+
+/* Același fundal ca pe prima pagină, pe toate paginile */
+.hs-service-hero,.legal-page,.notfound{position:relative;overflow:hidden;background:
+  radial-gradient(900px 480px at 85% -8%,rgba(64,122,255,.14),transparent 62%),
+  radial-gradient(700px 420px at -5% 10%,rgba(120,90,255,.08),transparent 60%),
+  linear-gradient(180deg,#fbfcff,#fff 70%)}
+.hs-service-hero:before,.legal-page:before,.notfound:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(15,27,45,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(15,27,45,.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);pointer-events:none}
+.hs-service-hero>*,.legal-page>*,.notfound>*{position:relative}
+.legal-page{background-size:auto;background-repeat:no-repeat}
+/* pagina de contact (fundal închis): aceeași grilă, în variantă deschisă */
+.hs-contact-page{position:relative;overflow:hidden}
+.hs-contact-page:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);pointer-events:none}
+.hs-contact-page>*{position:relative}
+@media(max-width:730px){.hs-service-hero:before,.legal-page:before,.notfound:before,.hs-contact-page:before{background-size:40px 40px}}
