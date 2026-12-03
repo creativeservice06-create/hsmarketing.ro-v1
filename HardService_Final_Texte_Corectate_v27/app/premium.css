@@ -185,3 +185,13 @@ main .hs-section:nth-of-type(even):not(.hs-contact-section){background:rgba(244,
   radial-gradient(700px 420px at -5% 10%,rgba(120,90,255,.08),transparent 60%) !important}
 .hs24-hero:before,.hs-service-hero:before,.legal-page:before,.notfound:before{display:none}
 @media(max-width:730px){body{background-size:40px 40px}}
+
+/* Telefon: banda cu portofoliu urcă între butoane și panoul de rezultate */
+.hs-hero-logos-m{display:none}
+@media(max-width:730px){
+  .hs-hero-logos-m{display:block;margin:22px -17px 0}
+  .hs-hero-logos-m .hs-logo-strip{background:transparent;border:0;padding:6px 0}
+  .hs-logos-desktop{display:none}
+  .hs-hero-top{gap:6px!important}
+  .hv3-stage{padding-top:44px}
+}

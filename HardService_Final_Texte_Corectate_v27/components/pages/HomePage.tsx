@@ -43,11 +43,12 @@ export default function HomePage({locale}:{locale:Locale}){
       <h1 id="hero-title">{h.heroTitle} <span>{h.heroTitleAccent}</span></h1>
       <p className="hs24-lead">{h.heroLead}</p>
       <div className="hs24-hero-actions"><Link href={`${contact}#formular`} className="hs-btn hs-btn-primary">{h.heroCta} <ArrowUpRight size={20}/></Link><Link href={homePath(locale,'#proiecte')} className="hs-btn hs-btn-outline">{h.heroPortfolio} <ArrowRight size={18}/></Link></div>
+      <div className="hs-hero-logos-m"><ProjectLogoStrip locale={locale}/></div>
     </div>
     <div className="hs-hero-visual-wrap" aria-hidden="true"><HeroVisual locale={locale}/></div></div>
     <TrustMetrics locale={locale}/>
   </div></section>
-  <ProjectLogoStrip locale={locale}/>
+  <div className="hs-logos-desktop"><ProjectLogoStrip locale={locale}/></div>
 
   <section id="probleme" className="hs-section hs-problem-section"><div className="container">
     <div className="hs-section-heading hs-heading-row"><div><span className="hs-overline">{h.problemsOverline}</span><h2>{h.problemsTitle}</h2></div><p>{h.problemsIntro}</p></div>
