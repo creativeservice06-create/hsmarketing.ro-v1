@@ -101,3 +101,18 @@
   .hs24-hero-actions{display:grid!important;grid-template-columns:1fr;gap:10px;width:100%}
   .hs24-hero-actions .hs-btn{width:100%;justify-content:center}
 }
+
+/* Antet pe telefoane înguste (360–400px): totul încape fără derulare laterală */
+@media(max-width:400px){
+  .hs-header .container.hs-header-inner{width:min(100% - 24px,1290px);gap:8px}
+  .hs-header-actions{gap:6px}
+  .hs-header .hs-btn-small{padding:8px 9px;font-size:11.5px}
+  .hs-wordmark{font-size:15.5px}
+  .hs-lang-btn{padding-left:6px;padding-right:6px}
+}
+@media(max-width:400px){
+  .hs-header .hs-btn-small{max-width:118px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hs-header .hs-btn-small svg{display:none}
+}
+main{overflow-x:clip}
+.hs-service-intro h1,.hs24-hero-copy h1{overflow-wrap:break-word;hyphens:auto}

@@ -1,8 +1,8 @@
 /**
  * Imaginile de lângă titlu (prima pagină și paginile de servicii).
- * Meta Ads, Events Manager, PageSpeed și magazinul sunt capturi reale din proiectul chimag.ro
- * (numele contului și ID-urile sunt estompate). Google Ads și TikTok Ads sunt reprezentări
- * orientative, cu date demonstrative, și sunt marcate ca atare.
+ * Platformele de reclame și analiză sunt reprezentări orientative (marcate ca atare).
+ * Site-ul și magazinul sunt capturi reale din proiectele noastre (vilabusteni.ro, chimag.ro);
+ * scorurile PageSpeed sunt reale, pentru chimag.ro.
  */
 import {getVisualText} from '@/lib/ui/visuals';
 import type {Locale} from '@/lib/i18n';
@@ -21,13 +21,13 @@ const I = (src: string, w: number, h: number): Img => ({src: `/platforme/${src}`
 const C = (src: string, w: number, h: number): Img => ({src: `/chimag/${src}`, w, h});
 
 const SHOTS: Record<string, Shot> = {
-  'google-ads': {url: 'ads.google.com', main: I('google-ads.webp', 1500, 825), float: {...I('google-ads-tabel.webp', 1794, 556), kind: 'wide'}, real: false, label: () => 'Google Ads'},
-  'facebook-instagram-ads': {url: 'adsmanager.facebook.com', main: I('meta-ads-campanii.webp', 1030, 400), float: {...I('meta-grafic.webp', 404, 282), kind: 'card'}, real: true, label: () => 'Meta Ads Manager · chimag.ro'},
-  'tiktok-ads': {url: 'ads.tiktok.com', main: I('tiktok-ads.webp', 1500, 825), float: {...I('tiktok-video.webp', 880, 550), kind: 'card'}, real: false, label: () => 'TikTok Ads Manager'},
-  'creare-site': {url: 'www.chimag.ro', main: C('magazin-desktop.webp', 1600, 1000), phone: C('mobil-acasa.webp', 660, 1354), real: true, label: (_a, s) => `chimag.ro · ${s}`},
+  'google-ads': {url: 'ads.google.com', main: I('google-ads.webp', 1500, 825), float: {...I('google-ads-tabel.webp', 1400, 431), kind: 'wide'}, real: false, label: () => 'Google Ads'},
+  'facebook-instagram-ads': {url: 'adsmanager.facebook.com', main: I('meta-ads.webp', 1300, 777), float: {...I('meta-grafic.webp', 660, 860), kind: 'card'}, real: false, label: () => 'Meta Ads Manager'},
+  'tiktok-ads': {url: 'ads.tiktok.com', main: I('tiktok-ads.webp', 1500, 825), float: {...I('tiktok-video.webp', 880, 650), kind: 'card'}, real: false, label: () => 'TikTok Ads Manager'},
+  'creare-site': {url: 'www.vilabusteni.ro', main: I('vila-desktop.webp', 1600, 1000), phone: I('vila-mobil-rezervare.webp', 660, 1354), real: true, label: (_a, s) => `vilabusteni.ro · ${s}`},
   'magazin-online': {url: 'www.chimag.ro/admin', main: C('admin-panou.webp', 1600, 1000), phone: C('mobil-produs.webp', 660, 1354), real: true, label: (a) => `${a} · chimag.ro`},
-  'tracking-conversii': {url: 'business.facebook.com/events_manager', main: I('meta-evenimente.webp', 817, 252), float: {...I('meta-evenimente-lista.webp', 604, 322), kind: 'card'}, real: true, label: () => 'Meta Events Manager · chimag.ro'},
-  'seo-tehnic': {url: 'pagespeed.web.dev', main: I('pagespeed.webp', 784, 630), float: {...I('pagespeed-scor.webp', 372, 80), kind: 'wide'}, real: true, label: () => 'PageSpeed Insights · chimag.ro'},
+  'tracking-conversii': {url: 'analytics.google.com', main: I('ga4.webp', 1500, 800), float: {...I('ga4-evenimente.webp', 900, 319), kind: 'wide'}, real: false, label: () => 'Google Analytics 4'},
+  'seo-tehnic': {url: 'search.google.com/search-console', main: I('search-console.webp', 1500, 775), float: {...I('pagespeed-scor.webp', 372, 80), kind: 'wide'}, real: false, label: () => 'Search Console · PageSpeed Insights'},
 };
 
 function Frame({url, img, eager}: {url: string; img: Img; eager?: boolean}) {
@@ -45,11 +45,11 @@ export function HeroVisual({locale}: {locale: Locale}) {
   const t = getVisualText(locale);
   return <figure className="hv2 hv2-hero">
     <div className="hv2-stage">
-      <Frame url="adsmanager.facebook.com" img={I('meta-ads-campanii.webp', 1030, 400)} eager/>
-      <div className="hv2-float hv2-float-card"><img src="/platforme/meta-grafic.webp" width={404} height={282} alt="" decoding="async"/></div>
-      <Phone img={C('mobil-produs.webp', 660, 1354)}/>
+      <Frame url="adsmanager.facebook.com" img={I('meta-ads.webp', 1300, 777)} eager/>
+      <div className="hv2-float hv2-float-card"><img src="/platforme/meta-grafic.webp" width={660} height={860} alt="" decoding="async"/></div>
+      <Phone img={I('vila-mobil.webp', 660, 1354)}/>
     </div>
-    <figcaption><span className="hv2-badge is-real">{t.real}</span>{t.heroCaption}</figcaption>
+    <figcaption><span className="hv2-badge">{t.demo}</span>{t.heroCaption}</figcaption>
   </figure>;
 }
 

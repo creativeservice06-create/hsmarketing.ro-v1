@@ -14,8 +14,9 @@
 .hv2-float-wide{left:8%;right:-14px;bottom:0}
 .hv2-stage.has-card{padding-bottom:28%}
 .hv2-stage.has-wide{padding-bottom:12%}
-.hv2-tracking-conversii .hv2-float-card{width:62%}
-.hv2-seo-tehnic .hv2-float-wide{left:auto;right:-14px;width:62%}
+.hv2-facebook-instagram-ads .hv2-float-card{width:32%}
+.hv2-tracking-conversii .hv2-float-wide{left:16%}
+.hv2-seo-tehnic .hv2-float-wide{left:auto;right:-14px;width:58%}
 .hv2-phone{position:absolute;z-index:4;left:-14px;bottom:0;width:27%;border-radius:22px;padding:6px;background:#0f1724;box-shadow:0 28px 50px -16px rgba(10,25,50,.5)}
 .hv2-phone img{display:block;width:100%;height:auto;border-radius:17px}
 .hv2-stage.has-phone .hv2-frame{margin-left:12%}
@@ -27,9 +28,9 @@
 /* Prima pagină: browser + grafic + telefon */
 .hv2-hero{max-width:620px;margin-left:auto}
 .hv2-hero .hv2-stage{padding:0 0 30% 0}
-.hv2-hero .hv2-frame{margin-left:10%}
-.hv2-hero .hv2-float-card{width:46%;right:-10px;bottom:0}
-.hv2-hero .hv2-phone{width:26%;left:0;bottom:0}
+.hv2-hero .hv2-frame{margin-left:17%}
+.hv2-hero .hv2-float-card{width:32%;right:-10px;bottom:0}
+.hv2-hero .hv2-phone{width:25%;left:0;bottom:0}
 
 @media(max-width:990px){.hv2,.hv2-hero{margin:0 auto}}
 @media(max-width:530px){
