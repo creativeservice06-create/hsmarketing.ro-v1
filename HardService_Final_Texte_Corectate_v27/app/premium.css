@@ -175,3 +175,13 @@ h1,h2,h3,h4,p,li,a,span{-webkit-hyphens:manual;hyphens:manual}
 .hs-contact-page:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);pointer-events:none}
 .hs-contact-page>*{position:relative}
 @media(max-width:730px){.hs-service-hero:before,.legal-page:before,.notfound:before,.hs-contact-page:before{background-size:40px 40px}}
+
+/* Grila cu pătrățele în spatele întregului site (nu doar sus) */
+body{background-color:#fff;background-image:linear-gradient(rgba(15,27,45,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(15,27,45,.04) 1px,transparent 1px);background-size:56px 56px;background-position:center top}
+main .hs-section:not(.hs-contact-section),.hs-problem-section,.hs-services-section,.hs-portfolio-section,.hs-faq-section,.hs-related-section,.hs-work-section,.hs-pricing-section,.hs-clarity-section,.hs-audience-section,.hs-more-section{background:transparent!important}
+main .hs-section:nth-of-type(even):not(.hs-contact-section){background:rgba(244,247,251,.55)!important}
+.hs24-hero,.hs-service-hero,.legal-page,.notfound{background:
+  radial-gradient(900px 480px at 85% -8%,rgba(64,122,255,.14),transparent 62%),
+  radial-gradient(700px 420px at -5% 10%,rgba(120,90,255,.08),transparent 60%) !important}
+.hs24-hero:before,.hs-service-hero:before,.legal-page:before,.notfound:before{display:none}
+@media(max-width:730px){body{background-size:40px 40px}}
