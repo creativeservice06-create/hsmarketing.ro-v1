@@ -84,13 +84,14 @@ export default function TurnkeyStorePage() {
       <div className="hs-service-hero-grid">
         <div className="hs-service-intro">
           <span className="hs-overline">MAGAZIN ONLINE LA CHEIE · AUTOMATIZAT</span>
-          <h1>Magazinul tău online, gata de vânzare. Comenzile, AWB-urile și facturile se fac singure.</h1>
-          <p>Construim magazine online complete, la fel ca <strong>chimag.ro</strong>: clientul comandă de pe telefon, tu confirmi cu un click, iar curierul sau depozitul, emailurile și facturile merg automat. Tu te ocupi de produse și de vânzări.</p>
+          <h1>Magazinul tău online, <span className="hs-accent">gata de vânzare.</span></h1>
+          <p className="hs-turnkey-lead">Comenzile, AWB-urile și facturile se fac singure. Exemplu real: <strong>chimag.ro</strong>.</p>
+          <ul className="hs-turnkey-chips"><li><CheckCircle2 size={16}/>Plată cu cardul și ramburs</li><li><CheckCircle2 size={16}/>AWB automat</li><li><CheckCircle2 size={16}/>Facturi automate</li></ul>
           <div className="hs-service-cta">
             <Link href="#cerere-oferta" className="hs-btn hs-btn-primary">Cere ofertă <ArrowUpRight size={18}/></Link>
             <a href="https://www.chimag.ro/" target="_blank" rel="noopener" className="hs-btn hs-btn-outline">Vezi magazinul real <ArrowRight size={17}/></a>
           </div>
-          <span className="hs-service-note">De la <strong>2.000 lei</strong>, plată unică. Bugetul reclamelor și domeniul se plătesc separat.</span>
+          <span className="hs-service-note">De la <strong>2.000 lei</strong>, plată unică.</span>
         </div>
         <div className="hs-turnkey-hero-visual" aria-label="Capturi din magazinul chimag.ro">
           <Browser url="chimag.ro" src="/chimag/magazin-desktop.webp" alt="Prima pagină a magazinului chimag.ro pe calculator" priority/>

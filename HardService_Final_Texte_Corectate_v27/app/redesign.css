@@ -115,7 +115,7 @@
   .hs-header .hs-btn-small svg{display:none}
 }
 main{overflow-x:clip}
-.hs-service-intro h1,.hs24-hero-copy h1{overflow-wrap:break-word;hyphens:auto}
+.hs-service-intro h1,.hs24-hero-copy h1{overflow-wrap:break-word;hyphens:manual}
 /* Antet desktop îngust (991–1120px): meniul încape fără derulare laterală */
 @media(min-width:991px) and (max-width:1120px){
   .hs-header .container.hs-header-inner{width:min(100% - 32px,1290px);gap:14px}
