@@ -93,9 +93,15 @@ export default function TurnkeyStorePage() {
           </div>
           <span className="hs-service-note">De la <strong>2.000 lei</strong>, plată unică.</span>
         </div>
-        <div className="hs-turnkey-hero-visual" aria-label="Capturi din magazinul chimag.ro">
-          <Browser url="chimag.ro" src="/chimag/magazin-desktop.webp" alt="Prima pagină a magazinului chimag.ro pe calculator" priority/>
-          <PhoneFrame src="/chimag/mobil-produs.webp" alt="Pagina de produs chimag.ro pe telefon" className="hs-turnkey-hero-phone"/>
+        <div className="hs-tk-stage" aria-label="Capturi din magazinul chimag.ro pe telefon">
+          <div className="hs-tk-glow" aria-hidden="true"/>
+          <div className="hs-tk-phone hs-tk-left"><img src="/chimag/mobil-acasa.webp" alt="Prima pagină chimag.ro pe telefon" width={660} height={1354} decoding="async"/></div>
+          <div className="hs-tk-phone hs-tk-right"><img src="/chimag/mobil-plata-card.webp" alt="Plata cu cardul pe chimag.ro" width={660} height={1354} decoding="async"/></div>
+          <div className="hs-tk-phone hs-tk-center"><img src="/chimag/mobil-produs.webp" alt="Pagina de produs chimag.ro" width={660} height={1354} decoding="async" fetchPriority="high"/></div>
+          <div className="hs-tk-toast hs-tk-t1"><span className="is-green"><ShoppingCart size={16}/></span><div><b>Comandă nouă</b><small>Plată cu cardul confirmată</small></div></div>
+          <div className="hs-tk-toast hs-tk-t2"><span className="is-blue"><Truck size={16}/></span><div><b>AWB generat automat</b><small>Coletul pleacă din depozit</small></div></div>
+          <div className="hs-tk-toast hs-tk-t3"><span className="is-violet"><FileText size={16}/></span><div><b>Factură emisă</b><small>Trimisă clientului pe email</small></div></div>
+          <a className="hs-tk-badge" href="https://www.chimag.ro/" target="_blank" rel="noopener"><i/>chimag.ro · magazin real, în funcțiune</a>
         </div>
       </div>
       <div className="hs-turnkey-case-strip">

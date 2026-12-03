@@ -35,7 +35,6 @@ export default function HomePage({locale}:{locale:Locale}){
   const problems=h.problems.map((p,i)=>({...p,...problemMeta[i]}));
   const cards=h.cards.map((card,i)=>({...card,...cardMeta[i]}));
   const process=h.process.map((p,i)=>({...p,n:String(i+1).padStart(2,'0')}));
-  const detailIcons=[CheckCircle2,CheckCircle2,CheckCircle2];
   const contactIcons=[SearchCheck,ClipboardList,Settings2];
   return <><Header locale={locale}/><main id="top">
   <section className="hs24-hero" aria-labelledby="hero-title"><div className="container hs24-hero-inner">
@@ -44,7 +43,6 @@ export default function HomePage({locale}:{locale:Locale}){
       <h1 id="hero-title">{h.heroTitle} <span>{h.heroTitleAccent}</span></h1>
       <p className="hs24-lead">{h.heroLead}</p>
       <div className="hs24-hero-actions"><Link href={`${contact}#formular`} className="hs-btn hs-btn-primary">{h.heroCta} <ArrowUpRight size={20}/></Link><Link href={homePath(locale,'#proiecte')} className="hs-btn hs-btn-outline">{h.heroPortfolio} <ArrowRight size={18}/></Link></div>
-      <div className="hs24-hero-details">{h.heroDetails.map((d,i)=>{const Icon=detailIcons[i]||CheckCircle2;return <span key={d}><Icon size={18}/> {d}</span>})}</div>
     </div>
     <div className="hs-hero-visual-wrap" aria-hidden="true"><HeroVisual locale={locale}/></div></div>
     <TrustMetrics locale={locale}/>
