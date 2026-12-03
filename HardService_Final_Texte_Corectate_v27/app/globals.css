@@ -870,4 +870,30 @@ body.hs-cookie-consent-visible .hs24-mobile-actions {
 @media(min-width:991px){.hs-nav>a,.hs-nav-drop>button{white-space:nowrap}}
 @media(min-width:991px) and (max-width:1360px){.hs-header .hs-header-call span{display:none}.hs-header-inner{gap:18px}.hs-nav{gap:15px}}
 @media(min-width:991px) and (max-width:1120px){.hs-nav>a,.hs-nav-drop>button{font-size:12.5px}.hs-nav{gap:11px}.hs-lang-code{display:none}}
-.hs-turnkey-phones .hs-phone img{aspect-ratio:720/1477;object-fit:cover;object-position:top}
+
+/* Galeria de telefoane: 3 pe rând, ecrane întregi, fără tăieturi */
+.hs-turnkey-phones{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 44px;max-width:1000px;margin:0 auto}
+.hs-turnkey-phones figure{display:flex;flex-direction:column;align-items:center;text-align:center}
+.hs-turnkey-phones .hs-phone{width:100%;max-width:270px;padding:7px;border-width:4px;border-radius:40px;background:#0f1828}
+.hs-turnkey-phones .hs-phone img{aspect-ratio:660/1354;border-radius:31px}
+.hs-turnkey-phones figcaption{max-width:280px}
+.hs-turnkey-hero-phone{padding:5px;border-width:4px;border-radius:30px}
+.hs-turnkey-hero-phone img{border-radius:24px}
+@media(max-width:990px){.hs-turnkey-phones{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 26px}}
+@media(max-width:530px){.hs-turnkey-phones{gap:32px 14px}.hs-turnkey-phones .hs-phone{padding:4px;border-width:3px;border-radius:26px}.hs-turnkey-phones .hs-phone img{border-radius:21px}.hs-turnkey-phones figcaption strong{font-size:15px}.hs-turnkey-phones figcaption span{font-size:13px}}
+/* Turul panoului de administrare */
+.hs-tour-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.hs-tour-tabs button{padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px;font-weight:750;color:#3c4b5f;transition:all .18s}
+.hs-tour-tabs button:hover{border-color:#b9cfee;color:var(--blue)}
+.hs-tour-tabs button.is-active{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(16,85,202,.18)}
+.hs-tour-panel{display:grid;grid-template-columns:1.75fr 1fr;gap:40px;align-items:center}
+.hs-tour-count{font-size:12px;font-weight:800;letter-spacing:.08em;color:#8a9ab0}
+.hs-tour-text h3{font-size:26px;line-height:1.25;margin:10px 0 18px}
+.hs-tour-text ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.hs-tour-text li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.55;color:#40546b}
+.hs-tour-text li svg{color:var(--blue);flex-shrink:0;margin-top:3px}
+.hs-tour-nav{display:flex;gap:10px;margin-top:26px}
+.hs-tour-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;color:var(--heading)}
+.hs-tour-nav button:hover{border-color:var(--blue);color:var(--blue)}
+@media(max-width:990px){.hs-tour-panel{grid-template-columns:1fr;gap:26px}}
+@media(max-width:730px){.hs-tour-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-right:-17px;scrollbar-width:none}.hs-tour-tabs button{flex-shrink:0}}

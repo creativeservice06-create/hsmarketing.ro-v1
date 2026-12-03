@@ -4,6 +4,7 @@ import {ArrowRight, ArrowUpRight, BarChart3, Bell, Box, CheckCircle2, CreditCard
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ContactForm from '@/components/ContactForm';
+import AdminTour from '@/components/AdminTour';
 import {SITE} from '@/lib/site';
 
 const URL = '/magazin-online-la-cheie/';
@@ -53,9 +54,11 @@ const FAQ = [
 
 const SHOTS = [
   {src: '/chimag/mobil-acasa.webp', alt: 'Prima pagină chimag.ro pe telefon', title: 'Prima pagină', text: 'Produsele vedetă, reducerile și avantajele, chiar de la intrare.'},
-  {src: '/chimag/mobil-produs.webp', alt: 'Pagină de produs chimag.ro pe telefon', title: 'Pagina de produs', text: 'Galerie, preț tăiat, recenzii și beneficii, ca o pagină de vânzare.'},
+  {src: '/chimag/mobil-produs.webp', alt: 'Pagină de produs chimag.ro pe telefon', title: 'Pagina de produs', text: 'Galerie de poze, preț tăiat, recenzii și beneficii, ca o pagină de vânzare.'},
   {src: '/chimag/mobil-oferte-pachet.webp', alt: 'Oferte de pachet pe pagina de produs chimag.ro', title: 'Oferte de pachet', text: '1, 2 sau 3 bucăți cu reducere: coșul mediu crește singur.'},
-  {src: '/chimag/mobil-cos.webp', alt: 'Coșul de cumpărături chimag.ro pe telefon', title: 'Coș și finalizare', text: 'Bară pentru transport gratuit, coduri de reducere, comandă fără cont.'},
+  {src: '/chimag/mobil-cos.webp', alt: 'Coșul de cumpărături chimag.ro pe telefon', title: 'Coșul', text: 'Bară pentru transport gratuit, ofertă de pachet și coduri de reducere.'},
+  {src: '/chimag/mobil-plata-card.webp', alt: 'Alegerea plății cu cardul la finalizarea comenzii chimag.ro', title: 'Plata cu cardul sau ramburs', text: 'Card online prin Stripe (Visa, Mastercard, Apple Pay, Google Pay) sau plata la livrare.'},
+  {src: '/chimag/mobil-dupa-comanda.webp', alt: 'Pagina comenzii pentru client, cu status, AWB și factură', title: 'După comandă', text: 'Clientul vede statusul, AWB-ul de urmărire și descarcă factura.'},
 ];
 
 function Browser({url, src, alt, priority = false}: {url: string; src: string; alt: string; priority?: boolean}) {
@@ -63,7 +66,7 @@ function Browser({url, src, alt, priority = false}: {url: string; src: string; a
 }
 
 function PhoneFrame({src, alt, className = ''}: {src: string; alt: string; className?: string}) {
-  return <div className={`hs-phone ${className}`}><img src={src} alt={alt} width={720} height={1477} loading="lazy" decoding="async"/></div>;
+  return <div className={`hs-phone ${className}`}><img src={src} alt={alt} width={660} height={1354} loading="lazy" decoding="async"/></div>;
 }
 
 export default function TurnkeyStorePage() {
@@ -102,29 +105,16 @@ export default function TurnkeyStorePage() {
     </div></section>
 
     <section className="hs-section hs-turnkey-showcase" aria-labelledby="clienti"><div className="container">
-      <div className="hs-section-heading"><span className="hs-overline">CE VĂD CLIENȚII TĂI</span><h2 id="clienti">Un magazin gândit pentru telefon, unde vin clienții din reclame.</h2><p>Capturi din chimag.ro: de la prima pagină până la coș, fiecare ecran e făcut ca vizitatorul să comande repede.</p></div>
+      <div className="hs-section-heading"><span className="hs-overline">CE VĂD CLIENȚII TĂI</span><h2 id="clienti">Un magazin gândit pentru telefon, unde vin clienții din reclame.</h2><p>Capturi din chimag.ro, de la prima pagină până după comandă: fiecare ecran e făcut ca vizitatorul să comande repede și să aibă încredere.</p></div>
       <div className="hs-turnkey-phones">
         {SHOTS.map(shot => <figure key={shot.src}><PhoneFrame src={shot.src} alt={shot.alt}/><figcaption><strong>{shot.title}</strong><span>{shot.text}</span></figcaption></figure>)}
       </div>
     </div></section>
 
     <section className="hs-section hs-turnkey-admin" aria-labelledby="panou"><div className="container">
-      <div className="hs-section-heading hs-heading-row"><div><span className="hs-overline">CE VEZI TU</span><h2 id="panou">Panoul de administrare: toată afacerea, pe un singur ecran.</h2></div><p>Vânzări, profit estimat, rata de livrare și comenzile de confirmat. Dintr-un click confirmi comenzile, generezi AWB-uri și descarci facturile.</p></div>
-      <div className="hs-turnkey-admin-grid">
-        <figure className="hs-turnkey-admin-main"><Browser url="chimag.ro/admin" src="/chimag/panou-administrare.webp" alt="Panoul de administrare chimag: vânzări, profit estimat, rata de livrare"/>
-          <figcaption><ul>
-            <li><CheckCircle2 size={17}/>Vânzări, cost de achiziție și profit estimat, pe orice perioadă</li>
-            <li><CheckCircle2 size={17}/>Rata de livrare: câte colete ramburs ajung și câte sunt refuzate</li>
-            <li><CheckCircle2 size={17}/>Grafic pe zile și sursa vânzărilor (Facebook, TikTok, Google)</li>
-          </ul></figcaption></figure>
-        <figure className="hs-turnkey-admin-main"><Browser url="chimag.ro/admin/comenzi" src="/chimag/comenzi.webp" alt="Lista de comenzi din panoul chimag, cu status, plată, sursă și AWB"/>
-          <figcaption><ul>
-            <li><CheckCircle2 size={17}/>Comenzile cu status, plată, reclama din care au venit și AWB</li>
-            <li><CheckCircle2 size={17}/>Acțiuni în masă: confirmă, generează AWB, marchează livrate</li>
-            <li><CheckCircle2 size={17}/>Comenzile trimise automat la depozit, cu verificare de stoc</li>
-          </ul></figcaption></figure>
-      </div>
-      <p className="hs-turnkey-disclaimer">Capturile panoului de administrare folosesc date demonstrative (nume, telefoane și sume), pentru protecția clienților reali.</p>
+      <div className="hs-section-heading hs-heading-row"><div><span className="hs-overline">CE VEZI TU</span><h2 id="panou">Panoul de administrare: toată afacerea, pe un singur ecran.</h2></div><p>Alege o secțiune și vezi exact ce primești: comenzi, facturi, produse, reduceri și rapoarte. Totul în română, fără cunoștințe tehnice.</p></div>
+      <AdminTour/>
+      <p className="hs-turnkey-disclaimer">Capturile panoului de administrare și ale paginii de comandă folosesc date demonstrative (nume, telefoane, adrese și sume), pentru protecția clienților reali.</p>
     </div></section>
 
     <section className="hs-section hs-service-steps" aria-labelledby="flux"><div className="container">
