@@ -102,3 +102,4 @@ p{color:var(--muted);line-height:1.7}
 @media(min-width:991px){.hs-section{padding-top:108px;padding-bottom:108px}}
 .hs-problem-card svg,.hs-service-card .hs-service-top svg,.hs-audience-symbol{color:var(--blue)}
 .hs-audience-symbol{background:linear-gradient(135deg,#eef4ff,#f1edff);border-radius:12px}
+@media(max-width:380px){.hs-header .hs-btn-small{max-width:108px;padding:8px 8px}}
