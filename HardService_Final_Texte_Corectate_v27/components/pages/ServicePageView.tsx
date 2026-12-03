@@ -1,7 +1,7 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {notFound} from 'next/navigation';
-import {ArrowRight,ArrowUpRight,CheckCircle2,ChevronRight,Phone,ShieldCheck} from 'lucide-react';
+import {ArrowRight,ArrowUpRight,CheckCircle2,ChevronRight,Phone,ShieldCheck,Store} from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PartnerBadges from '@/components/PartnerBadges';
@@ -42,6 +42,7 @@ export default function ServicePageView({locale,slug}:{locale:Locale;slug:string
       <div className="hs-service-hero-grid"><div className="hs-service-intro"><span className="hs-overline">{s.eyebrow}</span><h1>{s.title}</h1><p>{s.description}</p><div className="hs-service-cta"><Link href="#cerere-oferta" className="hs-btn hs-btn-primary">{u.requestOffer} <ArrowUpRight size={18}/></Link><Link href="#ce-facem" className="hs-btn hs-btn-outline">{u.whatIncluded} <ArrowRight size={17}/></Link></div><span className="hs-service-note">{s.priceNote}</span></div>
       <aside className="hs-service-hero-panel"><div className="hs-service-hero-mark"><BrandMark kind={s.brand} size={s.brand==='google'?88:s.brand==='tiktok'?86:75}/></div><div className="hs-aside-caption">{u.whatYouGet}</div><h2>{s.name}</h2><p>{s.short}</p><ul>{s.deliverables.slice(0,3).map(i=><li key={i}><CheckCircle2 size={17}/>{i}</li>)}</ul></aside></div>
       <div className="hs-service-partners"><PartnerBadges small locale={locale}/><span>{u.partnersText}</span></div>
+      {locale==='ro'&&id==='magazin-online'&&<div className="hs-turnkey-banner"><Store size={26}/><div><strong>Vrei un magazin complet, automatizat, ca chimag.ro?</strong><p>AWB automat, depozit, facturi automate și pixeli pentru reclame – de la 2.000 lei.</p></div><Link href="/magazin-online-la-cheie/">Magazin online la cheie <ArrowUpRight size={17}/></Link></div>}
     </div></section>
 
     {extra&&<>

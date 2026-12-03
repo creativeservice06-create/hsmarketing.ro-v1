@@ -57,7 +57,7 @@ export default function HomePage({locale}:{locale:Locale}){
   <section className="hs-section hs-audience-section"><div className="container hs-audience-grid">
     <div className="hs-audience-copy"><span className="hs-overline">{h.audienceOverline}</span><h2>{h.audienceTitle}</h2><p>{h.audienceIntro}</p></div>
     <Link href={servicePath(locale,'google-ads')} className="hs-audience-card"><span className="hs-audience-symbol"><Phone size={25}/></span><strong>{h.audienceServicesTitle}</strong><p>{h.audienceServicesText}</p><span>{h.audienceServicesLink} <ArrowUpRight size={17}/></span></Link>
-    <Link href={servicePath(locale,'magazin-online')} className="hs-audience-card"><span className="hs-audience-symbol"><Wallet size={25}/></span><strong>{h.audienceShopsTitle}</strong><p>{h.audienceShopsText}</p><span>{h.audienceShopsLink} <ArrowUpRight size={17}/></span></Link>
+    <Link href={locale==='ro'?'/magazin-online-la-cheie/':servicePath(locale,'magazin-online')} className="hs-audience-card"><span className="hs-audience-symbol"><Wallet size={25}/></span><strong>{h.audienceShopsTitle}</strong><p>{h.audienceShopsText}</p><span>{h.audienceShopsLink} <ArrowUpRight size={17}/></span></Link>
   </div></section>
 
   <section className="hs-section hs-portfolio-section" id="proiecte"><div className="container"><div className="hs-section-heading hs-section-heading-v23"><span className="hs-overline">{h.portfolioOverline}</span><h2>{h.portfolioTitle}</h2><p>{h.portfolioIntro}</p></div><ProjectLogoGrid locale={locale}/></div></section>

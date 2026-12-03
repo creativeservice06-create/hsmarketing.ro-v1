@@ -11,7 +11,8 @@ const refs:RouteRef[]=[
 ];
 
 export default function sitemap():MetadataRoute.Sitemap{
-  return refs.flatMap(ref=>{
+  const extra:MetadataRoute.Sitemap=[{url:`${SITE.url}/magazin-online-la-cheie/`,changeFrequency:'monthly',priority:0.9}];
+  return [...extra,...refs.flatMap(ref=>{
     const isHome=ref.kind==='page'&&ref.key==='home';
     const languages=languageAlternates(ref);
     return LOCALES.map(locale=>({
@@ -20,5 +21,5 @@ export default function sitemap():MetadataRoute.Sitemap{
       priority:isHome?(locale==='ro'?1:0.8):0.7,
       alternates:{languages},
     }));
-  });
+  })];
 }
