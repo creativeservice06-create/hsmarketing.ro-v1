@@ -7,6 +7,7 @@ import ContactForm from '@/components/ContactForm';
 import ProjectLogoGrid from '@/components/ProjectLogoGrid';
 import ProjectLogoStrip from '@/components/ProjectLogoStrip';
 import TrustMetrics from '@/components/TrustMetrics';
+import {HeroVisual} from '@/components/Visuals';
 import {SITE} from '@/lib/site';
 import {getContent} from '@/lib/content';
 import {getUI} from '@/lib/ui';
@@ -38,13 +39,14 @@ export default function HomePage({locale}:{locale:Locale}){
   const contactIcons=[SearchCheck,ClipboardList,Settings2];
   return <><Header locale={locale}/><main id="top">
   <section className="hs24-hero" aria-labelledby="hero-title"><div className="container hs24-hero-inner">
-    <div className="hs24-hero-copy">
+    <div className="hs-hero-top"><div className="hs24-hero-copy">
       <div className="hs24-eyebrow"><span className="hs24-eyebrow-dot"/> {h.eyebrow}</div>
       <h1 id="hero-title">{h.heroTitle} <span>{h.heroTitleAccent}</span></h1>
       <p className="hs24-lead">{h.heroLead}</p>
       <div className="hs24-hero-actions"><Link href={`${contact}#formular`} className="hs-btn hs-btn-primary">{h.heroCta} <ArrowUpRight size={20}/></Link><Link href={homePath(locale,'#proiecte')} className="hs-btn hs-btn-outline">{h.heroPortfolio} <ArrowRight size={18}/></Link></div>
       <div className="hs24-hero-details">{h.heroDetails.map((d,i)=>{const Icon=detailIcons[i]||CheckCircle2;return <span key={d}><Icon size={18}/> {d}</span>})}</div>
     </div>
+    <div className="hs-hero-visual-wrap" aria-hidden="true"><HeroVisual locale={locale}/></div></div>
     <TrustMetrics locale={locale}/>
   </div></section>
   <ProjectLogoStrip locale={locale}/>

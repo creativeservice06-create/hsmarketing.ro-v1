@@ -8,6 +8,8 @@ import CookieConsent from '@/components/CookieConsent';
 import HtmlLang from '@/components/HtmlLang';
 
 import './globals.css';
+import './visuals.css';
+import './redesign.css';
 
 export const viewport: Viewport = {
   width: 'device-width',

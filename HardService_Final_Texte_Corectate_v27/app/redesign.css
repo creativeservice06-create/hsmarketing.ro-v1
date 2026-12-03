@@ -1,0 +1,108 @@
+/* Redesign 2026-12: hero vizual, pagini servicii compacte, mobil, footer. */
+
+/* ---------- Home hero ---------- */
+.hs-hero-top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;width:100%;margin-bottom:38px}
+.hs-hero-top .hs24-hero-copy{min-width:0}
+.hs-hero-visual-wrap{min-width:0;display:flex;justify-content:flex-end}
+@media(max-width:990px){
+  .hs-hero-top{grid-template-columns:1fr;gap:34px;margin-bottom:30px}
+  .hs-hero-visual-wrap{justify-content:center}
+}
+
+/* ---------- Service hero visual ---------- */
+.hs-service-visual{min-width:0;display:flex;align-items:center;justify-content:center;padding:6px 0}
+.hs-service-visual>*{width:100%;max-width:500px}
+.hs-service-deliverables{margin:22px 0 4px;padding:16px 18px;border:1px solid #dfe7f0;border-radius:12px;background:#fff;max-width:560px}
+.hs-service-deliverables>span{display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#2f6fd6;margin-bottom:8px}
+.hs-service-deliverables ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.hs-service-deliverables li{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.5;color:#33465e}
+.hs-service-deliverables li svg{flex:0 0 auto;color:#1f9d63;margin-top:3px}
+
+/* ---------- Collapsible guide ("citește mai mult") ---------- */
+.hs-more-section{padding:8px 0 56px}
+.hs-more>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:22px 24px;border:1px solid #dbe4ef;border-radius:16px;background:linear-gradient(180deg,#fff,#f7faff);box-shadow:0 8px 26px rgba(18,44,80,.05)}
+.hs-more>summary::-webkit-details-marker{display:none}
+.hs-more>summary strong{display:block;font-size:18px;color:#13243b;letter-spacing:-.01em}
+.hs-more>summary small{display:block;font-size:14px;color:#68798e;margin-top:3px;line-height:1.45}
+.hs-more-icon{flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#1f5fd0;color:#fff;font-size:24px;font-weight:500;line-height:1;transition:transform .2s}
+.hs-more[open] .hs-more-icon{transform:rotate(45deg)}
+.hs-more>summary:hover strong{color:#1f5fd0}
+.hs-more[open]>summary{margin-bottom:8px}
+.hs-more-section:has(.hs-more[open]){padding-bottom:0}
+
+/* ---------- Footer v2 ---------- */
+.hs-footer-v2{background:radial-gradient(1200px 400px at 85% -10%,rgba(47,111,214,.22),transparent 60%),#0c1626;border-top:1px solid #1e2f45}
+.hs-footer-cta{display:grid;grid-template-columns:minmax(0,1.1fr) auto;gap:34px;align-items:center;margin-top:0;padding:44px 0 40px;border-bottom:1px solid #22344b}
+.hs-footer-cta h2{color:#fff;font-size:clamp(26px,3vw,34px);letter-spacing:-.025em;margin:0 0 10px;line-height:1.15}
+.hs-footer-cta p{color:#b3c2d4;font-size:16px;line-height:1.6;margin:0 0 14px;max-width:560px}
+.hs-footer-cta-reply{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:#8fd6ad;font-weight:600}
+.hs-footer-cta-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end}
+.hs-fcta{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 20px;border-radius:12px;font-weight:800;font-size:15px;white-space:nowrap;transition:transform .15s,background .15s,border-color .15s}
+.hs-fcta:hover{transform:translateY(-1px)}
+.hs-fcta-offer{background:#2f6fd6;color:#fff}
+.hs-fcta-offer:hover{background:#255fc0}
+.hs-fcta-wa{background:#1fae5b;color:#fff}
+.hs-fcta-wa:hover{background:#1a9a50}
+.hs-fcta-call{border:1px solid #33496a;color:#fff;background:rgba(255,255,255,.04)}
+.hs-fcta-call:hover{border-color:#5f80ad}
+.hs-footer-v2 .hs-footer-main{padding:52px 0 44px;gap:44px}
+.hs-footer-v2 .hs-footer-col h3{font-size:12.5px;text-transform:uppercase;letter-spacing:.1em;color:#7f97b6;margin:4px 0 8px}
+.hs-footer-v2 .hs-footer-col{gap:12px}
+.hs-footer-v2 .hs-footer-col>a{color:#d3deea;font-size:15px;transition:color .15s,transform .15s}
+.hs-footer-v2 .hs-footer-col>a:hover{color:#fff;transform:translateX(2px)}
+.hs-footer-v2 .hs-footer-contact>a{display:flex;align-items:center;gap:9px;font-weight:700}
+.hs-footer-company{display:flex;flex-direction:column;gap:5px;margin-top:8px;padding-top:14px;border-top:1px solid #22344b;font-size:13.5px;color:#93a6bd}
+.hs-footer-company strong{color:#e6edf6;font-size:14px}
+.hs-footer-bottom-wrap{background:rgba(0,0,0,.18);border-top:1px solid #1e2f45}
+.hs-footer-v2 .hs-footer-bottom{border-top:0;padding:18px 0 20px;align-items:center}
+.hs-footer-v2 .hs-footer-bottom button{color:inherit}
+@media(max-width:990px){
+  .hs-footer-cta{grid-template-columns:1fr;gap:22px}
+  .hs-footer-cta-actions{justify-content:flex-start}
+}
+@media(max-width:730px){
+  .hs-footer-cta{padding:36px 0 32px}
+  .hs-footer-cta-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .hs-fcta-offer{grid-column:1/-1}
+  .hs-fcta{padding:0 14px;font-size:14.5px}
+  .hs-footer-v2 .hs-footer-main{padding:38px 0 30px;gap:32px 22px}
+  .hs-footer-v2 .hs-footer-bottom{flex-direction:column;align-items:flex-start;gap:12px;padding-bottom:96px}
+  .hs-footer-v2 .hs-footer-bottom>div{gap:10px 18px}
+}
+
+/* ---------- Mobile: secțiuni compacte, glisare orizontală ---------- */
+@media(max-width:730px){
+  .hs-section{padding:50px 0}
+  .hs-section-heading h2,.hs-faq-grid h2,.hs-contact-lead h2{font-size:28px;line-height:1.18}
+  .hs-heading-row>p,.hs-section-heading>p{font-size:15.5px;line-height:1.6}
+
+  /* carduri glisabile */
+  .hs-problem-grid,.hs-process-grid,.hs-pricing-grid-v23,.hs-outcomes-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -17px;padding:4px 17px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .hs-problem-grid::-webkit-scrollbar,.hs-process-grid::-webkit-scrollbar,.hs-pricing-grid-v23::-webkit-scrollbar,.hs-outcomes-grid::-webkit-scrollbar{display:none}
+  .hs-problem-grid>*,.hs-process-grid>*,.hs-outcomes-grid>*{flex:0 0 78%;scroll-snap-align:start;min-height:0!important}
+  .hs-pricing-grid-v23>*{flex:0 0 86%;scroll-snap-align:start}
+  .hs-problem-grid,.hs-process-grid,.hs-pricing-grid-v23,.hs-outcomes-grid{scroll-padding-left:17px}
+
+  /* servicii: listă compactă */
+  .hs-services-grid{grid-template-columns:1fr!important;gap:10px}
+  .hs-service-card{min-height:0!important;padding:18px!important}
+  .hs-service-card p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:14px!important}
+
+  /* pagini servicii */
+  .hs-service-visual{order:2}
+  .hs-service-deliverables{padding:14px}
+  .hs-more>summary{padding:18px}
+  .hs-more>summary strong{font-size:16.5px}
+  .hs-more-icon{width:36px;height:36px;font-size:22px}
+}
+@media(max-width:530px){
+  .hs-hero-visual-wrap{margin:0 -4px}
+  .hs-problem-grid>*,.hs-process-grid>*,.hs-outcomes-grid>*{flex-basis:84%}
+}
+@media(max-width:530px){
+  .hs24-hero-actions{display:grid!important;grid-template-columns:1fr;gap:10px;width:100%}
+  .hs24-hero-actions .hs-btn{width:100%;justify-content:center}
+}
+@media(max-width:530px){
+  .hv-hero .hv-results-head span{display:none}
+}

@@ -6,6 +6,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PartnerBadges from '@/components/PartnerBadges';
 import BrandMark from '@/components/BrandMark';
+import {ServiceVisual} from '@/components/Visuals';
 import ContactForm from '@/components/ContactForm';
 import {SITE} from '@/lib/site';
 import {getContent} from '@/lib/content';
@@ -39,8 +40,8 @@ export default function ServicePageView({locale,slug}:{locale:Locale;slug:string
     {schemas.map((schema,i)=><script key={i} type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>)}
     <section className="hs-service-hero"><div className="container">
       <nav className="hs-breadcrumbs" aria-label={u.breadcrumbAria}><Link href={homePath(locale)}>{u.home}</Link><ChevronRight size={15}/><Link href={homePath(locale,'#servicii')}>{u.services}</Link><ChevronRight size={15}/><span>{s.name}</span></nav>
-      <div className="hs-service-hero-grid"><div className="hs-service-intro"><span className="hs-overline">{s.eyebrow}</span><h1>{s.title}</h1><p>{s.description}</p><div className="hs-service-cta"><Link href="#cerere-oferta" className="hs-btn hs-btn-primary">{u.requestOffer} <ArrowUpRight size={18}/></Link><Link href="#ce-facem" className="hs-btn hs-btn-outline">{u.whatIncluded} <ArrowRight size={17}/></Link></div><span className="hs-service-note">{s.priceNote}</span></div>
-      <aside className="hs-service-hero-panel"><div className="hs-service-hero-mark"><BrandMark kind={s.brand} size={s.brand==='google'?88:s.brand==='tiktok'?86:75}/></div><div className="hs-aside-caption">{u.whatYouGet}</div><h2>{s.name}</h2><p>{s.short}</p><ul>{s.deliverables.slice(0,3).map(i=><li key={i}><CheckCircle2 size={17}/>{i}</li>)}</ul></aside></div>
+      <div className="hs-service-hero-grid"><div className="hs-service-intro"><span className="hs-overline">{s.eyebrow}</span><h1>{s.title}</h1><p>{s.description}</p><div className="hs-service-cta"><Link href="#cerere-oferta" className="hs-btn hs-btn-primary">{u.requestOffer} <ArrowUpRight size={18}/></Link><Link href="#ce-facem" className="hs-btn hs-btn-outline">{u.whatIncluded} <ArrowRight size={17}/></Link></div><div className="hs-service-deliverables"><span>{u.whatYouGet}</span><ul>{s.deliverables.slice(0,3).map(i=><li key={i}><CheckCircle2 size={17}/>{i}</li>)}</ul></div><span className="hs-service-note">{s.priceNote}</span></div>
+      <aside className="hs-service-visual" aria-hidden="true"><ServiceVisual locale={locale} id={id}/></aside></div>
       <div className="hs-service-partners"><PartnerBadges small locale={locale}/><span>{u.partnersText}</span></div>
       {locale==='ro'&&id==='magazin-online'&&<div className="hs-turnkey-banner"><Store size={26}/><div><strong>Vrei un magazin complet, automatizat, ca chimag.ro?</strong><p>AWB automat, depozit, facturi automate și pixeli pentru reclame – de la 2.000 lei.</p></div><Link href="/magazin-online-la-cheie/">Magazin online la cheie <ArrowUpRight size={17}/></Link></div>}
     </div></section>
@@ -50,18 +51,18 @@ export default function ServicePageView({locale,slug}:{locale:Locale;slug:string
       <section className="hs-section hs-service-steps" id="ce-facem"><div className="container"><div className="hs-section-heading"><span className="hs-overline">{u.stepsOverline}</span><h2>{fill(u.stepsTitle,s.name)}</h2><p>{u.stepsIntro}</p></div><div className="hs-process-grid">{extra.strategy.map((item,i)=><article className="hs-process-card" key={item.title}><span>0{i+1}</span><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></div></section>
     </>}
 
-    {guide&&<section className="hs-section hs-service-details"><div className="container"><div className="hs-section-heading hs-heading-row"><div><span className="hs-overline">{u.detailsOverline}</span><h2>{guide.focusTitle}</h2></div><p>{guide.focusIntro}</p></div><div className="hs-guide-grid">{guide.pillars.map((item,i)=><article key={item.title}><span className="hs-card-index">0{i+1} / 03</span><h3>{item.title}</h3><p>{item.text}</p><ul>{item.points.slice(0,2).map(point=><li key={point}><CheckCircle2 size={17}/>{point}</li>)}</ul></article>)}</div></div></section>}
-
     {extra&&<section className="hs-section hs-service-fit"><div className="container hs-service-fit-grid"><div><span className="hs-overline">{u.fitOverline}</span><h2>{fill(u.fitTitle,s.name)}</h2><p>{extra.audience}</p></div><div><span className="hs-overline">{u.reportOverline}</span><h2>{u.reportTitle}</h2><p>{extra.report}</p></div></div></section>}
 
+    {(guide||playbook)&&<section className="hs-more-section" aria-label={u.moreTitle}><details className="hs-more"><summary className="container"><span className="hs-more-icon" aria-hidden="true">+</span><span><strong>{u.moreTitle}</strong><small>{u.moreText}</small></span></summary>
+    {guide&&<section className="hs-section hs-service-details"><div className="container"><div className="hs-section-heading hs-heading-row"><div><span className="hs-overline">{u.detailsOverline}</span><h2>{guide.focusTitle}</h2></div><p>{guide.focusIntro}</p></div><div className="hs-guide-grid">{guide.pillars.map((item,i)=><article key={item.title}><span className="hs-card-index">0{i+1} / 03</span><h3>{item.title}</h3><p>{item.text}</p><ul>{item.points.slice(0,2).map(point=><li key={point}><CheckCircle2 size={17}/>{point}</li>)}</ul></article>)}</div></div></section>}
     {guide&&<section className="hs-section hs-service-practical"><div className="container hs-practical-grid"><article><span className="hs-overline">{u.exampleOverline}</span><h2>{guide.exampleTitle}</h2><p>{guide.example}</p></article><article><span className="hs-overline">{u.beforeOverline}</span><h2>{u.beforeTitle}</h2><ul>{guide.prerequisites.slice(0,4).map(item=><li key={item}><CheckCircle2 size={18}/>{item}</li>)}</ul></article></div><div className="container hs-transparency"><ShieldCheck size={21}/><p><strong>{guide.caveatTitle}.</strong> {guide.caveat}</p></div></section>}
-
     {playbook&&<section className="hs-section hs-service-playbook" aria-labelledby="service-playbook-title"><div className="container">
       <div className="hs-section-heading hs-heading-row"><div><span className="hs-overline">{u.practiceOverline}</span><h2 id="service-playbook-title">{playbook.heading}</h2></div><p>{playbook.intro}</p></div>
       <div className="hs-playbook-layout"><div className="hs-playbook-actions"><h3>{u.checkTitle}</h3>{playbook.decisions.map((item,i)=><article key={item.title}><span>{String(i+1).padStart(2,'0')}</span><div><h4>{item.title}</h4><p>{item.explanation}</p></div></article>)}</div>
       <aside className="hs-playbook-measure"><span className="hs-overline">{u.evaluateOverline}</span><h3>{u.evaluateTitle}</h3><dl>{playbook.indicators.map(item=><div key={item.name}><dt>{item.name}</dt><dd>{item.meaning}</dd></div>)}</dl></aside></div>
       <p className="hs-playbook-disclaimer"><ShieldCheck size={21}/><span><strong>{u.importantLabel}</strong> {playbook.expectation}</span></p>
     </div></section>}
+    </details></section>}
 
     <section className="hs-section hs-faq-section hs-service-faq" id="intrebari"><div className="container hs-faq-grid"><div><span className="hs-overline">{u.faqOverline}</span><h2>{fill(u.faqTitle,s.name)}</h2><p>{u.faqIntro}</p><Link href="#cerere-oferta" className="hs-text-link">{u.faqLink} <ArrowUpRight size={18}/></Link></div><div className="hs-faq-items">{questions.map((q,i)=><details key={q.question}><summary><span className="hs-faq-num">{String(i+1).padStart(2,'0')}</span>{q.question}<span className="hs-faq-plus">+</span></summary><p>{q.answer}</p></details>)}</div></div></section>
 
