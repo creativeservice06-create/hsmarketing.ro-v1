@@ -48,6 +48,11 @@ export const ES_UI: UI = {
     aria: 'Contacto rápido',
     call: 'Llama ahora:',
     offer: 'Pedir presupuesto',
+    callShort: 'Llamar',
+    whatsapp: 'WhatsApp',
+    offerShort: 'Presupuesto',
+    whatsappAria: 'Escríbenos por WhatsApp',
+    whatsappMessage: '¡Hola! Me gustaría pedir un presupuesto a Hard Service.',
   },
   form: {
     consentRequired: 'Acepta el tratamiento de tus datos para poder enviar la solicitud.',

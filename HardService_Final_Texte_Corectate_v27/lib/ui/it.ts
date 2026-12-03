@@ -48,6 +48,11 @@ export const IT_UI: UI = {
     aria: 'Contatto rapido',
     call: 'Chiama ora:',
     offer: 'Richiedi preventivo',
+    callShort: 'Chiama',
+    whatsapp: 'WhatsApp',
+    offerShort: 'Preventivo',
+    whatsappAria: 'Scrivici su WhatsApp',
+    whatsappMessage: 'Buongiorno! Vorrei un preventivo da Hard Service.',
   },
   form: {
     consentRequired: 'Accetta il trattamento dei dati per poter inviare la richiesta.',

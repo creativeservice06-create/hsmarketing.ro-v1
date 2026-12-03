@@ -4,6 +4,7 @@ export const SITE = {
   url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.hsmarketing.ro').replace(/\/$/, ''),
   phone: '0740 231 358',
   phoneHref: 'tel:+40740231358',
+  whatsapp: '40740231358',
   email: 'chirilasadrian@yahoo.com',
   cui: '5451133',
 };

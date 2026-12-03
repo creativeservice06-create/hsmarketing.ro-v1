@@ -897,3 +897,28 @@ body.hs-cookie-consent-visible .hs24-mobile-actions {
 .hs-tour-nav button:hover{border-color:var(--blue);color:var(--blue)}
 @media(max-width:990px){.hs-tour-panel{grid-template-columns:1fr;gap:26px}}
 @media(max-width:730px){.hs-tour-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-right:-17px;scrollbar-width:none}.hs-tour-tabs button{flex-shrink:0}}
+
+/* ===== Contact rapid: bara de jos pe mobil (3 butoane) + WhatsApp plutitor pe calculator ===== */
+.hs-dock{display:none}
+.hs-wa-float{position:fixed;right:24px;bottom:24px;z-index:90;display:flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 10px 28px rgba(18,140,70,.35),0 2px 6px rgba(0,0,0,.08);transition:transform .2s,box-shadow .2s}
+.hs-wa-float:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 32px rgba(18,140,70,.42)}
+.hs-wa-float-label{position:absolute;right:70px;white-space:nowrap;padding:8px 13px;border-radius:9px;background:#0f1828;color:#fff;font-size:13px;font-weight:700;opacity:0;transform:translateX(6px);pointer-events:none;transition:opacity .18s,transform .18s}
+.hs-wa-float:hover .hs-wa-float-label,.hs-wa-float:focus-visible .hs-wa-float-label{opacity:1;transform:none}
+@media(max-width:730px){
+  .hs-wa-float{display:none}
+  .hs24-mobile-actions{display:none!important}
+  .hs-dock{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:fixed;z-index:100;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));padding:6px;border:1px solid rgba(214,224,236,.9);border-radius:18px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 14px 40px rgba(15,30,55,.18);transform:translateY(calc(100% + 30px));opacity:0;visibility:hidden;transition:transform .26s ease,opacity .26s ease,visibility .26s}
+  .hs-dock.is-visible{transform:none;opacity:1;visibility:visible}
+  .hs-dock-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;border-radius:13px;font-size:12.5px;font-weight:800;letter-spacing:-.01em;color:#16365f;background:#f3f7fc;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+  .hs-dock-item:active{transform:scale(.97)}
+  .hs-dock-icon{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--blue);box-shadow:0 1px 3px rgba(15,30,55,.1)}
+  .hs-dock-wa{background:#e9f9ef;color:#0f6b36}
+  .hs-dock-wa .hs-dock-icon{background:#25d366;color:#fff}
+  .hs-dock-offer{background:var(--blue);color:#fff}
+  .hs-dock-offer .hs-dock-icon{background:rgba(255,255,255,.18);color:#fff;box-shadow:none}
+}
+.hs-footer-contact .hs-footer-wa{color:#4fdc8a}
+.hs-footer-contact .hs-footer-wa svg{color:#25d366}
+.hs-contact-quick{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+.hs-contact-wa{display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border-radius:10px;background:#25d366;color:#fff;font-weight:800;font-size:14.5px;box-shadow:0 8px 20px rgba(18,140,70,.22)}
+.hs-contact-wa:hover{background:#1fbe5b}

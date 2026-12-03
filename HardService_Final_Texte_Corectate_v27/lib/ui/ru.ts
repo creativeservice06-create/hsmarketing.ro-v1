@@ -48,6 +48,11 @@ export const RU_UI: UI = {
     aria: 'Быстрая связь',
     call: 'Позвонить:',
     offer: 'Запросить цену',
+    callShort: 'Позвонить',
+    whatsapp: 'WhatsApp',
+    offerShort: 'Цена',
+    whatsappAria: 'Напишите нам в WhatsApp',
+    whatsappMessage: 'Здравствуйте! Хочу получить предложение от Hard Service.',
   },
   form: {
     consentRequired: 'Пожалуйста, дайте согласие на обработку данных, чтобы отправить заявку.',

@@ -50,6 +50,11 @@ export const RO_UI = {
     aria: 'Contact rapid',
     call: 'Sună direct:',
     offer: 'Cerere ofertă',
+    callShort: 'Sună',
+    whatsapp: 'WhatsApp',
+    offerShort: 'Ofertă',
+    whatsappAria: 'Scrie-ne pe WhatsApp',
+    whatsappMessage: 'Bună ziua! Aș dori o ofertă de la Hard Service.',
   },
   form: {
     consentRequired: 'Te rugăm să accepți prelucrarea datelor pentru a trimite solicitarea.',

@@ -48,6 +48,11 @@ export const EN_UI: UI = {
     aria: 'Quick contact',
     call: 'Call now:',
     offer: 'Get a quote',
+    callShort: 'Call',
+    whatsapp: 'WhatsApp',
+    offerShort: 'Quote',
+    whatsappAria: 'Message us on WhatsApp',
+    whatsappMessage: 'Hello! I would like a quote from Hard Service.',
   },
   form: {
     consentRequired: 'Please accept the processing of your data to send the request.',
