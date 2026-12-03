@@ -10,6 +10,7 @@ import HtmlLang from '@/components/HtmlLang';
 import './globals.css';
 import './visuals.css';
 import './redesign.css';
+import './premium.css';
 
 export const viewport: Viewport = {
   width: 'device-width',
