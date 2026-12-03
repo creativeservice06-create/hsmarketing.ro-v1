@@ -865,3 +865,9 @@ body.hs-cookie-consent-visible .hs24-mobile-actions {
 @media(max-width:530px){.hs-turnkey-phones{gap:24px 14px}.hs-phone{border-width:6px;border-radius:24px}.hs-phone img{border-radius:18px}}
 .hs-turnkey .hs-service-hero-grid{grid-template-columns:1fr 1.05fr;gap:56px}
 @media(max-width:730px){.hs-turnkey .hs-service-hero-grid{grid-template-columns:1fr;gap:40px}}
+/* Antet: mai mult loc, ca meniul să rămână pe un singur rând */
+.hs-header .container.hs-header-inner{width:min(100% - 54px,1290px)}
+@media(min-width:991px){.hs-nav>a,.hs-nav-drop>button{white-space:nowrap}}
+@media(min-width:991px) and (max-width:1360px){.hs-header .hs-header-call span{display:none}.hs-header-inner{gap:18px}.hs-nav{gap:15px}}
+@media(min-width:991px) and (max-width:1120px){.hs-nav>a,.hs-nav-drop>button{font-size:12.5px}.hs-nav{gap:11px}.hs-lang-code{display:none}}
+.hs-turnkey-phones .hs-phone img{aspect-ratio:720/1477;object-fit:cover;object-position:top}
