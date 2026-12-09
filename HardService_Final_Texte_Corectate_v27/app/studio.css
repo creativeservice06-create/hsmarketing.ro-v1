@@ -646,3 +646,4 @@ main:has(.st-contact) ~ .hs-footer .hs-footer-cta{display:none}
 .st-submit{min-height:52px}
 @media(max-width:990px){.st-contact{grid-template-columns:1fr;padding:30px}.st-contact-copy{max-width:none}}
 @media(max-width:730px){.st-contact{padding:24px 16px;gap:24px}.st-form{padding:20px 16px 16px}}
+@media(max-width:530px){.st-portfolio .portfolio-wall-v10{display:grid!important;grid-template-columns:1fr 1fr!important}.st-portfolio .portfolio-wall-v10>a{flex:none;width:auto;max-width:none}}
