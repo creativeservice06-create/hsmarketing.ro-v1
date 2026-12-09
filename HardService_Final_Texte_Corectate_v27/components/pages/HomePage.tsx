@@ -57,12 +57,16 @@ export default function HomePage({locale}:{locale:Locale}){
 
   <section className="st-section" id="rezultate"><div className="container">
     <Head over={st.resultsOverline} title={st.sh.results} text={st.resultsIntro}/>
-    <ol className="st-cases">{st.cases.map((cs,i)=><li key={cs.title}><Link href={locale==='ro'&&cs.id==='magazin-online'?'/magazin-online-la-cheie/':servicePath(locale,cs.id)}>
-      <span className="st-num">{String(i+1).padStart(2,'0')}</span>
-      <span className="st-case-who"><strong>{cs.niche}</strong><em>{cs.tag}</em></span>
-      <span className="st-case-title">{cs.title}</span>
-      <span className="st-case-big"><b>{cs.big}</b><small>{cs.sub}</small></span>
-    </Link></li>)}</ol>
+    <div className="st-cards2">{st.cases2.map((cs,i)=>{const href=locale==='ro'&&cs.id==='magazin-online'?'/magazin-online-la-cheie/':servicePath(locale,cs.id);return <Link key={cs.title} href={href} className={`st-case2 is-${cs.kind} st-reveal`} style={{transitionDelay:`${i*80}ms`}}>
+      <div className="st-case2-top"><span className="st-case2-niche">{cs.niche}</span><span className="st-case2-plat">{cs.platform}</span>{cs.demo&&<span className="st-case2-demo">{st.demoLabel}</span>}</div>
+      <h3>{cs.title}</h3>
+      <div className="st-case2-main"><div className="st-case2-big"><b>{cs.big}</b><small>{cs.bigLabel}</small></div>
+        {cs.img?<img src={cs.img} alt="" width={660} height={1354} loading="lazy" decoding="async"/>:<svg className="st-case2-bars" viewBox="0 0 120 60" aria-hidden="true">{[18,24,22,31,29,38,36,46,44,55].map((h,j)=><rect key={j} x={j*12} y={60-h} width="8" height={h} rx="2"/>)}</svg>}
+      </div>
+      <dl className="st-case2-stats">{cs.stats.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <span className="st-case2-cta">{st.casesCta} <span className="st-arr" aria-hidden="true"><ArrowUpRight size={15}/></span></span>
+    </Link>})}</div>
+    <p className="st-note">{st.casesNote}</p>
   </div></section>
 
   <section className="st-section" id="proiecte"><div className="container"><div className="st-panel st-portfolio">

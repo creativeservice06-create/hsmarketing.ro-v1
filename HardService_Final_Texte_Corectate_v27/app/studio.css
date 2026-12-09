@@ -490,3 +490,58 @@ body{background-image:none!important;background-color:#fff!important}
   .st-chat-pick{padding:14px}
 }
 main:has(.st-contact) ~ .hs-footer .hs-footer-cta{display:none}
+
+/* ===== Rezultate pe nișă: carduri cu date ===== */
+.st-cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.st-case2{position:relative;display:flex;flex-direction:column;border-radius:26px;padding:28px;text-decoration:none;color:var(--st-ink);background:var(--st-panel);overflow:hidden;min-height:360px;transition:transform .25s ease,box-shadow .25s ease}
+.st-case2:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(11,18,32,.45)}
+.st-case2-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.st-case2-niche{font-weight:800;font-size:14px}
+.st-case2-plat,.st-case2-demo{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#fff;color:var(--st-accent)}
+.st-case2-demo{background:transparent;border:1px dashed currentColor;color:var(--st-muted)}
+.st-case2 h3{font-family:var(--st-display);font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.025em;margin:16px 0 0;max-width:30ch}
+.st-case2-main{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:auto;padding-top:22px}
+.st-case2-big b{display:block;font-family:var(--st-display);font-size:clamp(52px,6vw,86px);font-weight:900;letter-spacing:-.055em;line-height:.9}
+.st-case2-big small{display:block;margin-top:8px;font-size:14px;font-weight:600;opacity:.75}
+.st-case2-bars{width:120px;height:60px;flex:0 0 auto}
+.st-case2-bars rect{fill:currentColor;opacity:.35}
+.st-case2-bars rect:last-child{opacity:1}
+.st-case2-main img{width:92px;height:auto;border-radius:16px;border:4px solid #0b1220;flex:0 0 auto;margin-bottom:-60px;transform:rotate(6deg);box-shadow:0 20px 40px -14px rgba(11,18,32,.5)}
+.st-case2-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:22px 0 0;padding:16px 0 0;border-top:1px solid rgba(11,18,32,.1)}
+.st-case2-stats div{min-width:0}
+.st-case2-stats dt{font-size:12px;opacity:.65;font-weight:600}
+.st-case2-stats dd{margin:3px 0 0;font-weight:800;font-size:15px;line-height:1.25}
+.st-case2-cta{position:absolute;top:22px;right:22px;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;opacity:0;transform:translateX(-6px);transition:all .2s}
+.st-case2:hover .st-case2-cta{opacity:1;transform:none}
+.st-case2-cta .st-arr{width:32px;height:32px;background:#fff;color:var(--st-ink)}
+.st-case2.is-dark{background:var(--st-dark);color:#fff}
+.st-case2.is-dark .st-case2-plat{background:rgba(255,255,255,.1);color:#8fb5ff}
+.st-case2.is-dark .st-case2-big b{color:#6fa1ff}
+.st-case2.is-dark .st-case2-stats{border-color:rgba(255,255,255,.12)}
+.st-case2.is-accent{background:var(--st-accent);color:#fff}
+.st-case2.is-accent .st-case2-plat{background:rgba(255,255,255,.18);color:#fff}
+.st-case2.is-accent .st-case2-demo{color:#dbe6ff}
+.st-case2.is-accent .st-case2-stats{border-color:rgba(255,255,255,.2)}
+.st-case2.is-photo .st-case2-stats{margin-right:110px}
+@media(max-width:990px){.st-cards2{grid-template-columns:1fr}}
+@media(max-width:530px){
+  .st-case2{padding:22px 20px;min-height:0;border-radius:22px}
+  .st-case2 h3{font-size:19px}
+  .st-case2-big b{font-size:56px}
+  .st-case2-stats{grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .st-case2-stats dd{font-size:13.5px}
+  .st-case2-main img{width:74px;margin-bottom:-46px}
+  .st-case2.is-photo .st-case2-stats{margin-right:84px;grid-template-columns:1fr 1fr}
+  .st-case2.is-photo .st-case2-stats div:last-child{display:none}
+  .st-case2-bars{width:90px}
+  .st-case2-cta{display:none}
+}
+
+/* ===== Caiet de mate: pătrățele sus pe toate paginile ===== */
+.st-hero,.st-sv .st-sv-hero,.hs-service-hero,.legal-page,.notfound,.hs-contact-page,.st-tk-hero{position:relative}
+.st-hero:before,.st-sv .st-sv-hero:before,.hs-service-hero:before,.legal-page:before,.notfound:before{content:"";position:absolute;inset:0;display:block!important;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(29,95,224,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(29,95,224,.09) 1px,transparent 1px);background-size:28px 28px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.85) 45%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.85) 45%,transparent 100%)}
+.st-hero>*,.st-sv .st-sv-hero>*,.hs-service-hero>*,.legal-page>*,.notfound>*{position:relative;z-index:1}
+@media(max-width:730px){.st-hero:before,.st-sv .st-sv-hero:before,.hs-service-hero:before,.legal-page:before,.notfound:before{background-size:22px 22px}}
+.st-main .st-case2 h3{color:inherit}
