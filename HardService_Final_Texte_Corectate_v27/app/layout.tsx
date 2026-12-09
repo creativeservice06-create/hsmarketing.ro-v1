@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 
 import { SITE } from '@/lib/site';
 import MobileActionDock from '@/components/MobileActionDock';
+import SiteEffects from '@/components/SiteEffects';
 import CookieConsent from '@/components/CookieConsent';
 import HtmlLang from '@/components/HtmlLang';
 
@@ -128,6 +129,7 @@ export default function RootLayout({
         {children}
 
         <MobileActionDock />
+        <SiteEffects />
 
         <CookieConsent
           gtmId={process.env.NEXT_PUBLIC_GTM_ID || ''}

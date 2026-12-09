@@ -18,6 +18,7 @@ export type StudioText = {
   resultsIntro: string;
   cases: {niche: string; tag: string; title: string; big: string; sub: string; id: string}[];
   formFree: string; formServicesLabel: string;
+  faqPick: string; years: string;
 };
 
 const T: Record<Locale, StudioText> = {
@@ -34,6 +35,7 @@ const T: Record<Locale, StudioText> = {
     whyOverline: 'DE CE HARD SERVICE', whyTitle: 'De ce aleg firmele să lucreze cu noi', whyText: 'Lucrăm direct cu tine, fără intermediari, și îți explicăm ce facem cu bugetul.',
     whyCards: [
       {kicker: 'Parteneri oficiali', value: 'Google + Meta', text: 'Google Premier Partner și Meta Business Partner.'},
+      {kicker: 'Experiență', value: '10+', text: 'ani în marketing online, reclame și site-uri.'},
       {kicker: 'Administrare Ads', value: '50+', text: 'conturi de reclame administrate pe Google, Meta și TikTok.'},
       {kicker: 'Portofoliu', value: '20+', text: 'site-uri, magazine și proiecte livrate.'},
       {kicker: 'Transparență', value: '100%', text: 'Conturile, paginile și datele rămân ale firmei tale.'},
@@ -44,6 +46,7 @@ const T: Record<Locale, StudioText> = {
     resultsIntro: "Câteva proiecte din domenii diferite. Alege-l pe cel mai apropiat de afacerea ta.",
     cases: [{"niche": "Transport persoane", "tag": "Servicii", "title": "Campanie Meta Ads pentru apeluri directe", "big": "778", "sub": "apeluri într-o lună", "id": "facebook-instagram-ads"}, {"niche": "Vila Rândunica", "tag": "Turism · Cazare", "title": "Site nou cu rezervări online, direct de la proprietar", "big": "Rezervări", "sub": "directe, fără platforme", "id": "creare-site"}, {"niche": "chimag.ro", "tag": "eCommerce", "title": "Magazin online cu comenzi, AWB și facturi automate", "big": "100%", "sub": "automatizat", "id": "magazin-online"}, {"niche": "Servicii locale", "tag": "Lead generation", "title": "Cost per apel ținut sub control, lună de lună", "big": "16,81 lei", "sub": "cost per apel", "id": "google-ads"}],
     formFree: "Gratuit și fără obligații.", formServicesLabel: "Ce te interesează?",
+    faqPick: 'Alege o întrebare', years: 'ani de experiență în marketing online',
   },
   en: {
     topbar: ['Google Premier Partner', 'Meta Business Partner', '50+ ad accounts managed'],
@@ -58,6 +61,7 @@ const T: Record<Locale, StudioText> = {
     whyOverline: 'WHY HARD SERVICE', whyTitle: 'Why companies choose to work with us', whyText: 'You work directly with us, no middlemen, and we explain what we do with your budget.',
     whyCards: [
       {kicker: 'Official partners', value: 'Google + Meta', text: 'Google Premier Partner and Meta Business Partner.'},
+      {kicker: 'Experience', value: '10+', text: 'years in online marketing, ads and websites.'},
       {kicker: 'Ads management', value: '50+', text: 'ad accounts managed on Google, Meta and TikTok.'},
       {kicker: 'Portfolio', value: '20+', text: 'websites, stores and projects delivered.'},
       {kicker: 'Transparency', value: '100%', text: 'Your accounts, pages and data stay with your company.'},
@@ -68,6 +72,7 @@ const T: Record<Locale, StudioText> = {
     resultsIntro: "A few projects from different industries. Pick the one closest to your business.",
     cases: [{"niche": "Passenger transport", "tag": "Services", "title": "Meta Ads campaign for direct calls", "big": "778", "sub": "calls in one month", "id": "facebook-instagram-ads"}, {"niche": "Vila Rândunica", "tag": "Tourism · Lodging", "title": "New website with online bookings, straight from the owner", "big": "Bookings", "sub": "direct, no platforms", "id": "creare-site"}, {"niche": "chimag.ro", "tag": "eCommerce", "title": "Online store with automatic orders, shipping labels and invoices", "big": "100%", "sub": "automated", "id": "magazin-online"}, {"niche": "Local services", "tag": "Lead generation", "title": "Cost per call kept under control, month after month", "big": "£3", "sub": "cost per call", "id": "google-ads"}],
     formFree: "Free and with no obligation.", formServicesLabel: "What are you interested in?",
+    faqPick: 'Pick a question', years: 'years of online marketing experience',
   },
   es: {
     topbar: ['Google Premier Partner', 'Meta Business Partner', '50+ cuentas publicitarias gestionadas'],
@@ -82,6 +87,7 @@ const T: Record<Locale, StudioText> = {
     whyOverline: 'POR QUÉ HARD SERVICE', whyTitle: 'Por qué las empresas eligen trabajar con nosotros', whyText: 'Trabajas directamente con nosotros, sin intermediarios, y te explicamos qué hacemos con tu presupuesto.',
     whyCards: [
       {kicker: 'Socios oficiales', value: 'Google + Meta', text: 'Google Premier Partner y Meta Business Partner.'},
+      {kicker: 'Experiencia', value: '10+', text: 'años en marketing online, anuncios y webs.'},
       {kicker: 'Gestión de Ads', value: '50+', text: 'cuentas gestionadas en Google, Meta y TikTok.'},
       {kicker: 'Portafolio', value: '20+', text: 'webs, tiendas y proyectos entregados.'},
       {kicker: 'Transparencia', value: '100%', text: 'Las cuentas, páginas y datos siguen siendo de tu empresa.'},
@@ -92,6 +98,7 @@ const T: Record<Locale, StudioText> = {
     resultsIntro: "Algunos proyectos de distintos sectores. Elige el más parecido a tu negocio.",
     cases: [{"niche": "Transporte de pasajeros", "tag": "Servicios", "title": "Campaña de Meta Ads para llamadas directas", "big": "778", "sub": "llamadas en un mes", "id": "facebook-instagram-ads"}, {"niche": "Vila Rândunica", "tag": "Turismo · Alojamiento", "title": "Web nueva con reservas online, directas con el propietario", "big": "Reservas", "sub": "directas, sin plataformas", "id": "creare-site"}, {"niche": "chimag.ro", "tag": "eCommerce", "title": "Tienda online con pedidos, envíos y facturas automáticos", "big": "100%", "sub": "automatizada", "id": "magazin-online"}, {"niche": "Servicios locales", "tag": "Captación de leads", "title": "Coste por llamada bajo control, mes a mes", "big": "3,40 €", "sub": "coste por llamada", "id": "google-ads"}],
     formFree: "Gratis y sin compromiso.", formServicesLabel: "¿Qué te interesa?",
+    faqPick: 'Elige una pregunta', years: 'años de experiencia en marketing online',
   },
   it: {
     topbar: ['Google Premier Partner', 'Meta Business Partner', '50+ account pubblicitari gestiti'],
@@ -106,6 +113,7 @@ const T: Record<Locale, StudioText> = {
     whyOverline: 'PERCHÉ HARD SERVICE', whyTitle: 'Perché le aziende scelgono di lavorare con noi', whyText: 'Lavori direttamente con noi, senza intermediari, e ti spieghiamo cosa facciamo con il budget.',
     whyCards: [
       {kicker: 'Partner ufficiali', value: 'Google + Meta', text: 'Google Premier Partner e Meta Business Partner.'},
+      {kicker: 'Esperienza', value: '10+', text: 'anni di marketing online, annunci e siti.'},
       {kicker: 'Gestione Ads', value: '50+', text: 'account gestiti su Google, Meta e TikTok.'},
       {kicker: 'Portfolio', value: '20+', text: 'siti, negozi e progetti consegnati.'},
       {kicker: 'Trasparenza', value: '100%', text: 'Account, pagine e dati restano della tua azienda.'},
@@ -116,6 +124,7 @@ const T: Record<Locale, StudioText> = {
     resultsIntro: "Alcuni progetti di settori diversi. Scegli quello più vicino alla tua attività.",
     cases: [{"niche": "Trasporto passeggeri", "tag": "Servizi", "title": "Campagna Meta Ads per chiamate dirette", "big": "778", "sub": "chiamate in un mese", "id": "facebook-instagram-ads"}, {"niche": "Vila Rândunica", "tag": "Turismo · Alloggio", "title": "Nuovo sito con prenotazioni online, direttamente dal proprietario", "big": "Prenotazioni", "sub": "dirette, senza portali", "id": "creare-site"}, {"niche": "chimag.ro", "tag": "eCommerce", "title": "Negozio online con ordini, spedizioni e fatture automatici", "big": "100%", "sub": "automatizzato", "id": "magazin-online"}, {"niche": "Servizi locali", "tag": "Lead generation", "title": "Costo per chiamata sotto controllo, mese dopo mese", "big": "3,40 €", "sub": "costo per chiamata", "id": "google-ads"}],
     formFree: "Gratis e senza impegno.", formServicesLabel: "Cosa ti interessa?",
+    faqPick: 'Scegli una domanda', years: 'anni di esperienza nel marketing online',
   },
   ru: {
     topbar: ['Google Premier Partner', 'Meta Business Partner', '50+ рекламных аккаунтов в управлении'],
@@ -130,6 +139,7 @@ const T: Record<Locale, StudioText> = {
     whyOverline: 'ПОЧЕМУ HARD SERVICE', whyTitle: 'Почему компании выбирают нас', whyText: 'Вы работаете напрямую с нами, без посредников, и мы объясняем, что делаем с бюджетом.',
     whyCards: [
       {kicker: 'Официальные партнёры', value: 'Google + Meta', text: 'Google Premier Partner и Meta Business Partner.'},
+      {kicker: 'Опыт', value: '10+', text: 'лет в интернет-маркетинге, рекламе и сайтах.'},
       {kicker: 'Управление рекламой', value: '50+', text: 'аккаунтов в Google, Meta и TikTok.'},
       {kicker: 'Портфолио', value: '20+', text: 'сайтов, магазинов и проектов.'},
       {kicker: 'Прозрачность', value: '100%', text: 'Аккаунты, страницы и данные остаются за вашей компанией.'},
@@ -140,6 +150,7 @@ const T: Record<Locale, StudioText> = {
     resultsIntro: "Несколько проектов из разных сфер. Выберите самый близкий к вашему бизнесу.",
     cases: [{"niche": "Пассажирские перевозки", "tag": "Услуги", "title": "Кампания Meta Ads на прямые звонки", "big": "778", "sub": "звонков за месяц", "id": "facebook-instagram-ads"}, {"niche": "Vila Rândunica", "tag": "Туризм · Жильё", "title": "Новый сайт с онлайн-бронированием напрямую у владельца", "big": "Брони", "sub": "напрямую, без площадок", "id": "creare-site"}, {"niche": "chimag.ro", "tag": "eCommerce", "title": "Интернет-магазин с автоматическими заказами, накладными и счетами", "big": "100%", "sub": "автоматизация", "id": "magazin-online"}, {"niche": "Локальные услуги", "tag": "Лидогенерация", "title": "Цена звонка под контролем, месяц за месяцем", "big": "330 ₽", "sub": "цена звонка", "id": "google-ads"}],
     formFree: "Бесплатно и без обязательств.", formServicesLabel: "Что вас интересует?",
+    faqPick: 'Выберите вопрос', years: 'лет опыта в интернет-маркетинге',
   },
 };
 
