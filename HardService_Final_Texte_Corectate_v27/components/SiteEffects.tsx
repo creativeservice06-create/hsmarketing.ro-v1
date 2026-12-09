@@ -71,7 +71,11 @@ export default function SiteEffects() {
     document.documentElement.classList.add('st-js');
     const els = Array.from(document.querySelectorAll('.st-reveal:not(.is-in)'));
     if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('is-in')); return; }
-    const io = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } }), {rootMargin: '0px 0px -8% 0px'});
+    // întârziere mică doar între elementele care apar în același moment, nu după poziția din listă
+    const io = new IntersectionObserver(entries => {
+      let k = 0;
+      entries.forEach(en => { if (!en.isIntersecting) return; const el = en.target as HTMLElement; el.style.transitionDelay = `${Math.min(k++, 4) * 45}ms`; el.classList.add('is-in'); io.unobserve(el); });
+    }, {rootMargin: '0px 0px 4% 0px'});
     els.forEach(e => io.observe(e));
     return () => io.disconnect();
   }, [path]);
