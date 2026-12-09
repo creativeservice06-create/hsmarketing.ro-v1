@@ -6,7 +6,11 @@ import {usePathname} from 'next/navigation';
 export default function SiteEffects() {
   const path = usePathname();
   useEffect(() => {
-    if (!window.location.hash) window.scrollTo({top: 0, left: 0, behavior: 'instant' as ScrollBehavior});
+    if (!window.location.hash) {
+      const root = document.documentElement, prev = root.style.scrollBehavior;
+      const top = () => { root.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); root.style.scrollBehavior = prev; };
+      top(); requestAnimationFrame(top); window.setTimeout(top, 60);
+    }
     document.documentElement.classList.add('st-js');
     const els = Array.from(document.querySelectorAll('.st-reveal:not(.is-in)'));
     if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('is-in')); return; }
