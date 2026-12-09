@@ -1,5 +1,5 @@
 'use client';
-import {useState} from 'react';
+import {useEffect,useState} from 'react';
 import Link from 'next/link';
 import {ArrowUpRight, Menu, Phone, X, ChevronDown} from 'lucide-react';
 import {SITE} from '@/lib/site';
@@ -9,6 +9,7 @@ import {homePath, pagePath, servicePath, type Locale} from '@/lib/i18n';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import {getStudioText} from '@/lib/ui/studio';
 import OfferLink from '@/components/OfferLink';
+import {WhatsAppIcon, whatsappHref} from '@/components/WhatsApp';
 
 export default function Header({locale='ro'}:{locale?:Locale}){
   const [menuOpen,setMenuOpen]=useState(false);
@@ -17,12 +18,21 @@ export default function Header({locale='ro'}:{locale?:Locale}){
   const services=serviceList(locale);
   const st=getStudioText(locale);
   const close=()=>{setMenuOpen(false);setServicesOpen(false)};
-  return <>  <header className="hs-header" id="site-header">
+  const [top,setTop]=useState(68);
+  useEffect(()=>{
+    const root=document.documentElement;
+    if(!menuOpen){root.classList.remove('hs-menu-lock');return;}
+    const h=document.getElementById('site-header');if(h)setTop(Math.round(h.getBoundingClientRect().bottom));
+    root.classList.add('hs-menu-lock');
+    const onKey=(e:KeyboardEvent)=>{if(e.key==='Escape')close()};window.addEventListener('keydown',onKey);
+    return ()=>{root.classList.remove('hs-menu-lock');window.removeEventListener('keydown',onKey)};
+  },[menuOpen]);
+  return <>  <header className={`hs-header ${menuOpen?'is-menu-open':''}`} id="site-header">
     <div className="container hs-header-inner">
       <Link href={homePath(locale)} className="hs-wordmark" aria-label={t.header.homeAria} onClick={close}>
         <span>HARD <span>SERVICE</span></span><small>{t.header.tagline}</small>
       </Link>
-      <nav id="hs-main-menu" className={`hs-nav ${menuOpen?'hs-nav-open':''}`} aria-label={t.header.navAria}>
+      <nav id="hs-main-menu" className={`hs-nav ${menuOpen?'hs-nav-open':''} ${servicesOpen?'has-sub':''}`} style={{['--hs-menu-top' as string]:`${top}px`}} aria-label={t.header.navAria}>
         <Link href={homePath(locale)} onClick={close}>{t.header.home}</Link>
         <div className="hs-nav-drop">
           <button type="button" onClick={()=>setServicesOpen(!servicesOpen)} aria-expanded={servicesOpen} aria-controls="hs-services-menu">{t.header.services} <ChevronDown size={15}/></button>
@@ -35,6 +45,10 @@ export default function Header({locale='ro'}:{locale?:Locale}){
         <Link href={homePath(locale,'#preturi')} onClick={close}>{t.header.pricing}</Link>
         <Link href={homePath(locale,'#mod-de-lucru')} onClick={close}>{t.header.process}</Link>
         <Link href={homePath(locale,'#faq')} onClick={close}>{t.header.faq}</Link>
+        <div className="hs-nav-extra">
+          <a href={SITE.phoneHref} className="hs-nav-pill"><Phone size={18}/>{t.common.phoneDisplay}</a>
+          <a href={whatsappHref(t.dock.whatsappMessage)} target="_blank" rel="noopener" className="hs-nav-pill is-wa"><WhatsAppIcon size={18}/>WhatsApp</a>
+        </div>
       </nav>
       <div className="hs-header-actions">
         <LanguageSwitcher locale={locale} label={t.header.languageAria}/>

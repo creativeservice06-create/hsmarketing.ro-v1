@@ -711,3 +711,29 @@ main:has(.st-contact) ~ .hs-footer .hs-footer-cta{display:none}
 @media(max-width:990px),(hover:none) and (pointer:coarse){
   input:not([type=checkbox]):not([type=radio]),textarea,select,.st-cform input:not([type=checkbox]):not([type=radio]),.st-cform textarea{font-size:16px!important}
 }
+
+/* ===== Meniu mobil pe tot ecranul (stil listă mare) ===== */
+.hs-nav-extra{display:none}
+@media(max-width:990px){
+  html.hs-menu-lock,html.hs-menu-lock body{overflow:hidden}
+  .hs-header.is-menu-open{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#fff!important}
+  .hs-header .hs-nav{position:fixed!important;top:var(--hs-menu-top,68px)!important;left:0!important;right:0!important;bottom:0!important;height:auto!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;padding:6px 24px calc(28px + env(safe-area-inset-bottom))!important;margin:0!important;background:#fff!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow-y:auto;overscroll-behavior:contain;z-index:60;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s}
+  .hs-header .hs-nav.hs-nav-open{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .2s ease}
+  .hs-header .hs-nav>a,.hs-header .hs-nav-drop>button{display:flex!important;align-items:center;justify-content:space-between;width:100%;padding:20px 0!important;margin:0!important;border:0!important;border-bottom:1.5px solid #e9ebef!important;border-radius:0!important;background:none!important;font-family:var(--st-display);font-size:27px!important;font-weight:700!important;letter-spacing:-.02em;line-height:1.1;color:var(--st-ink)!important;text-align:left;white-space:normal}
+  .hs-header .hs-nav>a:first-child{display:flex!important}
+  .hs-header .hs-nav-drop{display:block!important;width:100%;position:static}
+  .hs-header .hs-nav-drop>button svg{width:24px;height:24px;transform:rotate(-90deg);transition:transform .2s}
+  .hs-header .hs-nav-menu{display:none!important;position:static!important;min-width:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:none!important}
+  /* sub-meniu Servicii */
+  .hs-header .hs-nav.has-sub>a,.hs-header .hs-nav.has-sub>.hs-nav-extra{display:none!important}
+  .hs-header .hs-nav.has-sub .hs-nav-drop>button{flex-direction:row-reverse;justify-content:flex-end;gap:12px;color:var(--st-accent)!important}
+  .hs-header .hs-nav.has-sub .hs-nav-drop>button svg{transform:rotate(90deg)}
+  .hs-header .hs-nav.has-sub .hs-nav-menu{display:flex!important;flex-direction:column}
+  .hs-header .hs-nav.has-sub .hs-nav-menu a{display:block;padding:17px 0!important;border-radius:0!important;border-bottom:1.5px solid #e9ebef;font-family:var(--st-display);font-size:22px!important;font-weight:700!important;letter-spacing:-.02em;color:var(--st-ink)!important;background:none!important}
+  .hs-nav-extra{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+  .hs-nav-pill{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:999px;background:var(--st-panel);color:var(--st-ink);font-weight:700;font-size:17px;text-decoration:none}
+  .hs-nav-pill.is-wa{background:#22c35e;color:#fff}
+  .hs-header .hs-nav-toggle{border-radius:50%!important;background:var(--st-panel)!important;border:0!important;color:var(--st-ink)!important}
+  .hs-header.is-menu-open .hs-nav-toggle{background:var(--st-ink)!important;color:#fff!important}
+  html.hs-menu-lock .st-dock,html.hs-menu-lock .hs-wa-float{opacity:0!important;pointer-events:none!important}
+}
