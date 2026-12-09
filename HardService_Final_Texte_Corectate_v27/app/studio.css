@@ -707,3 +707,7 @@ main:has(.st-contact) ~ .hs-footer .hs-footer-cta{display:none}
 .st-ft-call .st-ft-dot{margin-top:0}
 .st-ft-call .st-ft-line{padding:15px 18px}
 .st-ft-call .st-ft-line span{font-size:17px;color:var(--st-ink);font-weight:700}
+/* iOS mărește pagina la câmpuri sub 16px: pe mobil toate câmpurile au 16px */
+@media(max-width:990px),(hover:none) and (pointer:coarse){
+  input:not([type=checkbox]):not([type=radio]),textarea,select,.st-cform input:not([type=checkbox]):not([type=radio]),.st-cform textarea{font-size:16px!important}
+}
