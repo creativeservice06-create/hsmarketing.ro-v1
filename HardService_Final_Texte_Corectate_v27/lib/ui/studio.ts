@@ -26,7 +26,7 @@ export type StudioText = {
 
 const T: Record<Locale, StudioText> = {
   ro: {
-    topbar: ['Google Premier Partner', 'Meta Business Partner', '50+ conturi de reclame administrate'],
+    topbar: ['Google Premier Partner', 'Meta Business Partner', '80+ conturi de reclame administrate'],
     heroL1: 'Reclame care', heroL2: 'aduc clienți', heroL3: 'nu doar click-uri',
     heroSub: 'Facem reclame pe Google, Facebook, Instagram și TikTok și site-uri care îi fac pe oameni să te sune.',
     proofProjects: 'proiecte livrate', proofAccounts: 'conturi administrate',
@@ -39,8 +39,8 @@ const T: Record<Locale, StudioText> = {
     whyCards: [
       {kicker: 'Parteneri oficiali', value: 'Google + Meta', text: 'Google Premier Partner și Meta Business Partner.'},
       {kicker: 'Experiență', value: '10+', text: 'ani în marketing online, reclame și site-uri.'},
-      {kicker: 'Administrare Ads', value: '50+', text: 'conturi de reclame administrate pe Google, Meta și TikTok.'},
-      {kicker: 'Portofoliu', value: '20+', text: 'site-uri, magazine și proiecte livrate.'},
+      {kicker: 'Administrare Ads', value: '80+', text: 'conturi de reclame administrate pe Google, Meta și TikTok.'},
+      {kicker: 'Portofoliu', value: '50+', text: 'site-uri, magazine și proiecte livrate.'},
       {kicker: 'Transparență', value: '100%', text: 'Conturile, paginile și datele rămân ale firmei tale.'},
     ],
     talkTitle: 'Vorbește direct cu noi', talkText: 'Răspundem în aceeași zi lucrătoare.', talkCall: 'Sună',
@@ -56,7 +56,7 @@ const T: Record<Locale, StudioText> = {
     casesMore: "Vezi tot portofoliul", casesMoreText: "Mai multe proiecte, site-uri și magazine",
   },
   en: {
-    topbar: ['Google Premier Partner', 'Meta Business Partner', '50+ ad accounts managed'],
+    topbar: ['Google Premier Partner', 'Meta Business Partner', '80+ ad accounts managed'],
     heroL1: 'Ads that', heroL2: 'bring customers', heroL3: 'not just clicks',
     heroSub: 'Google Ads, Meta Ads and TikTok Ads, plus the website and tracking that make them work.',
     proofProjects: 'projects delivered', proofAccounts: 'accounts managed',
@@ -69,8 +69,8 @@ const T: Record<Locale, StudioText> = {
     whyCards: [
       {kicker: 'Official partners', value: 'Google + Meta', text: 'Google Premier Partner and Meta Business Partner.'},
       {kicker: 'Experience', value: '10+', text: 'years in online marketing, ads and websites.'},
-      {kicker: 'Ads management', value: '50+', text: 'ad accounts managed on Google, Meta and TikTok.'},
-      {kicker: 'Portfolio', value: '20+', text: 'websites, stores and projects delivered.'},
+      {kicker: 'Ads management', value: '80+', text: 'ad accounts managed on Google, Meta and TikTok.'},
+      {kicker: 'Portfolio', value: '50+', text: 'websites, stores and projects delivered.'},
       {kicker: 'Transparency', value: '100%', text: 'Your accounts, pages and data stay with your company.'},
     ],
     talkTitle: 'Talk to us directly', talkText: 'We reply the same business day.', talkCall: 'Call',
@@ -86,7 +86,7 @@ const T: Record<Locale, StudioText> = {
     casesMore: "See the full portfolio", casesMoreText: "More projects, websites and stores",
   },
   es: {
-    topbar: ['Google Premier Partner', 'Meta Business Partner', '50+ cuentas publicitarias gestionadas'],
+    topbar: ['Google Premier Partner', 'Meta Business Partner', '80+ cuentas publicitarias gestionadas'],
     heroL1: 'Anuncios que', heroL2: 'traen clientes', heroL3: 'no solo clics',
     heroSub: 'Google Ads, Meta Ads y TikTok Ads, además de la web y la medición que los hacen funcionar.',
     proofProjects: 'proyectos entregados', proofAccounts: 'cuentas gestionadas',
@@ -99,8 +99,8 @@ const T: Record<Locale, StudioText> = {
     whyCards: [
       {kicker: 'Socios oficiales', value: 'Google + Meta', text: 'Google Premier Partner y Meta Business Partner.'},
       {kicker: 'Experiencia', value: '10+', text: 'años en marketing online, anuncios y webs.'},
-      {kicker: 'Gestión de Ads', value: '50+', text: 'cuentas gestionadas en Google, Meta y TikTok.'},
-      {kicker: 'Portafolio', value: '20+', text: 'webs, tiendas y proyectos entregados.'},
+      {kicker: 'Gestión de Ads', value: '80+', text: 'cuentas gestionadas en Google, Meta y TikTok.'},
+      {kicker: 'Portafolio', value: '50+', text: 'webs, tiendas y proyectos entregados.'},
       {kicker: 'Transparencia', value: '100%', text: 'Las cuentas, páginas y datos siguen siendo de tu empresa.'},
     ],
     talkTitle: 'Habla directamente con nosotros', talkText: 'Respondemos el mismo día laborable.', talkCall: 'Llamar',
@@ -116,7 +116,7 @@ const T: Record<Locale, StudioText> = {
     casesMore: "Ver todo el portafolio", casesMoreText: "Más proyectos, webs y tiendas",
   },
   it: {
-    topbar: ['Google Premier Partner', 'Meta Business Partner', '50+ account pubblicitari gestiti'],
+    topbar: ['Google Premier Partner', 'Meta Business Partner', '80+ account pubblicitari gestiti'],
     heroL1: 'Annunci che', heroL2: 'portano clienti', heroL3: 'non solo clic',
     heroSub: 'Google Ads, Meta Ads e TikTok Ads, più il sito e il tracciamento che li fanno funzionare.',
     proofProjects: 'progetti consegnati', proofAccounts: 'account gestiti',
@@ -129,8 +129,8 @@ const T: Record<Locale, StudioText> = {
     whyCards: [
       {kicker: 'Partner ufficiali', value: 'Google + Meta', text: 'Google Premier Partner e Meta Business Partner.'},
       {kicker: 'Esperienza', value: '10+', text: 'anni di marketing online, annunci e siti.'},
-      {kicker: 'Gestione Ads', value: '50+', text: 'account gestiti su Google, Meta e TikTok.'},
-      {kicker: 'Portfolio', value: '20+', text: 'siti, negozi e progetti consegnati.'},
+      {kicker: 'Gestione Ads', value: '80+', text: 'account gestiti su Google, Meta e TikTok.'},
+      {kicker: 'Portfolio', value: '50+', text: 'siti, negozi e progetti consegnati.'},
       {kicker: 'Trasparenza', value: '100%', text: 'Account, pagine e dati restano della tua azienda.'},
     ],
     talkTitle: 'Parla direttamente con noi', talkText: 'Rispondiamo nello stesso giorno lavorativo.', talkCall: 'Chiama',
@@ -146,7 +146,7 @@ const T: Record<Locale, StudioText> = {
     casesMore: "Vedi tutto il portfolio", casesMoreText: "Altri progetti, siti e negozi",
   },
   ru: {
-    topbar: ['Google Premier Partner', 'Meta Business Partner', '50+ рекламных аккаунтов в управлении'],
+    topbar: ['Google Premier Partner', 'Meta Business Partner', '80+ рекламных аккаунтов в управлении'],
     heroL1: 'Реклама,', heroL2: 'которая продаёт', heroL3: 'а не только клики',
     heroSub: 'Google Ads, Meta Ads и TikTok Ads, а также сайт и аналитика, благодаря которым всё работает.',
     proofProjects: 'реализованных проектов', proofAccounts: 'аккаунтов в управлении',
@@ -159,8 +159,8 @@ const T: Record<Locale, StudioText> = {
     whyCards: [
       {kicker: 'Официальные партнёры', value: 'Google + Meta', text: 'Google Premier Partner и Meta Business Partner.'},
       {kicker: 'Опыт', value: '10+', text: 'лет в интернет-маркетинге, рекламе и сайтах.'},
-      {kicker: 'Управление рекламой', value: '50+', text: 'аккаунтов в Google, Meta и TikTok.'},
-      {kicker: 'Портфолио', value: '20+', text: 'сайтов, магазинов и проектов.'},
+      {kicker: 'Управление рекламой', value: '80+', text: 'аккаунтов в Google, Meta и TikTok.'},
+      {kicker: 'Портфолио', value: '50+', text: 'сайтов, магазинов и проектов.'},
       {kicker: 'Прозрачность', value: '100%', text: 'Аккаунты, страницы и данные остаются за вашей компанией.'},
     ],
     talkTitle: 'Свяжитесь с нами напрямую', talkText: 'Отвечаем в тот же рабочий день.', talkCall: 'Позвонить',

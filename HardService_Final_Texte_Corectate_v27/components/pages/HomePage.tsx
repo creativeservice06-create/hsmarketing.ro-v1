@@ -48,8 +48,8 @@ export default function HomePage({locale}:{locale:Locale}){
     <div className="st-proof">
       <div><img src="/badges/google-premier-partner-2026.png" width="138" height="74" alt="Google Premier Partner 2026"/><span>Google Premier Partner</span></div>
       <div><img src="/badges/meta-business-partner.png" width="160" height="74" alt="Meta Business Partner"/><span>Meta Business Partner</span></div>
-      <div><strong>50+</strong><span>{st.proofAccounts}</span></div>
-      <div><strong>20+</strong><span>{st.proofProjects}</span></div>
+      <div><strong>80+</strong><span>{st.proofAccounts}</span></div>
+      <div><strong>50+</strong><span>{st.proofProjects}</span></div>
     </div>
   </div></section>
   <ProjectLogoStrip locale={locale}/>
