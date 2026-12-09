@@ -27,7 +27,7 @@ export async function POST(req:Request){
     if(clean(data.website))return NextResponse.json({ok:true}); // honeypot
     if(data.consent!=='on')return NextResponse.json({error:m.consent},{status:400});
     const nume=clean(data.nume,100),prenume=clean(data.prenume,100),email=clean(data.email,200),telefon=clean(data.telefon,50),mesaj=clean(data.mesaj,5000),serviciu=clean(data.serviciu,140);
-    if(!nume||!prenume||!email||!telefon||mesaj.length<10)return NextResponse.json({error:m.fields},{status:400});
+    if(!nume||!email||!telefon||mesaj.length<10)return NextResponse.json({error:m.fields},{status:400});
     if(!/^\S+@\S+\.\S+$/.test(email))return NextResponse.json({error:m.email},{status:400});
     key=createHash('sha256').update([email.toLowerCase(),telefon,mesaj].join('|')).digest('hex');
     const now=Date.now();for(const [k,t] of recent){if(now-t>MAX_AGE)recent.delete(k)}
@@ -47,7 +47,7 @@ await transporter.sendMail({
   subject: lang==='ro'?'Solicitare nouă - Hard Service':`Solicitare nouă (${LANG_NAMES[lang]}) - Hard Service`,
   text: `Solicitare de pe hsmarketing.ro
 
-Nume: ${nume} ${prenume}
+Nume: ${[nume,prenume].filter(Boolean).join(' ')}
 Email: ${email}
 Telefon: ${telefon}
 Serviciu: ${serviciu || 'Neselectat'}

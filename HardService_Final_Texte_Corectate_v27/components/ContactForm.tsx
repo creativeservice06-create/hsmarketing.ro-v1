@@ -31,7 +31,7 @@ export default function ContactForm({initialService='',locale='ro'}:{initialServ
     finally{setBusy(false);}
   }
   return <form className="contact-form st-cform" onSubmit={send} noValidate={false}>
-    <div className="form-grid"><label>{sr(t.lastName)}<input name="nume" required maxLength={100} autoComplete="family-name" placeholder={t.lastName}/></label><label>{sr(t.firstName)}<input name="prenume" required maxLength={100} autoComplete="given-name" placeholder={t.firstName}/></label></div>
+    <label>{sr(st.formName)}<input name="nume" required maxLength={100} autoComplete="name" placeholder={st.formName}/></label>
     <label>{sr(t.phone)}<input name="telefon" required type="tel" maxLength={50} autoComplete="tel" placeholder={`${t.phone} (${t.phonePlaceholder})`}/></label>
     <label>{sr(t.email)}<input name="email" required type="email" maxLength={200} autoComplete="email" placeholder={`${t.email} (${t.emailPlaceholder})`}/></label>
     <fieldset className="st-chips"><legend>{st.formServicesLabel}</legend>{services.map(s=><label key={s.slug} className="st-chip"><input type="radio" name="serviciu" value={s.name} defaultChecked={initialService===s.name}/><span>{s.name}</span></label>)}<label className="st-chip"><input type="radio" name="serviciu" value={t.multipleServices} defaultChecked={initialService===t.multipleServices}/><span>{t.multipleServices}</span></label></fieldset>
