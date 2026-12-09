@@ -1,13 +1,13 @@
 import Link from 'next/link';
+import type {ReactNode} from 'react';
 import {ArrowRight,ArrowUpRight,BarChart3,CheckCircle2,ClipboardList,Globe2,MousePointer2,Phone,SearchCheck,Settings2,ShieldCheck,UsersRound,Wallet} from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import BrandMark from '@/components/BrandMark';
 import ContactForm from '@/components/ContactForm';
 import ProjectLogoGrid from '@/components/ProjectLogoGrid';
 import ProjectLogoStrip from '@/components/ProjectLogoStrip';
-import TrustMetrics from '@/components/TrustMetrics';
-import {HeroVisual} from '@/components/Visuals';
+import {getStudioText} from '@/lib/ui/studio';
+import {WhatsAppIcon, whatsappHref} from '@/components/WhatsApp';
 import {SITE} from '@/lib/site';
 import {getContent} from '@/lib/content';
 import {getUI} from '@/lib/ui';
@@ -36,68 +36,89 @@ export default function HomePage({locale}:{locale:Locale}){
   const cards=h.cards.map((card,i)=>({...card,...cardMeta[i]}));
   const process=h.process.map((p,i)=>({...p,n:String(i+1).padStart(2,'0')}));
   const contactIcons=[SearchCheck,ClipboardList,Settings2];
-  return <><Header locale={locale}/><main id="top">
-  <section className="hs24-hero" aria-labelledby="hero-title"><div className="container hs24-hero-inner">
-    <div className="hs-hero-top"><div className="hs24-hero-copy">
-      <div className="hs24-eyebrow"><span className="hs24-eyebrow-dot"/> {h.eyebrow}</div>
-      <h1 id="hero-title">{h.heroTitle} <span>{h.heroTitleAccent}</span></h1>
-      <p className="hs24-lead">{h.heroLead}</p>
-      <div className="hs24-hero-actions"><Link href={`${contact}#formular`} className="hs-btn hs-btn-primary">{h.heroCta} <ArrowUpRight size={20}/></Link><Link href={homePath(locale,'#proiecte')} className="hs-btn hs-btn-outline">{h.heroPortfolio} <ArrowRight size={18}/></Link></div>
-      <div className="hs-hero-logos-m"><ProjectLogoStrip locale={locale}/></div>
-    </div>
-    <div className="hs-hero-visual-wrap" aria-hidden="true"><HeroVisual locale={locale}/></div></div>
-    <TrustMetrics locale={locale}/>
-  </div></section>
-  <div className="hs-logos-desktop"><ProjectLogoStrip locale={locale}/></div>
-
-  <section id="probleme" className="hs-section hs-problem-section"><div className="container">
-    <div className="hs-section-heading hs-heading-row"><div><span className="hs-overline">{h.problemsOverline}</span><h2>{h.problemsTitle}</h2></div><p>{h.problemsIntro}</p></div>
-    <div className="hs-problem-grid">{problems.map((item,i)=>{const Icon=item.icon;return <Link className="hs-problem-card" href={servicePath(locale,item.link)} key={item.title}><span className="hs-card-index">0{i+1} / 04</span><Icon size={27} strokeWidth={1.8}/><h3>{item.title}</h3><p>{item.text}</p><span className="hs-inline-link">{h.howWeHelp} <ArrowUpRight size={17}/></span></Link>})}</div>
-  </div></section>
-
-  <section className="hs-section hs-audience-section"><div className="container hs-audience-grid">
-    <div className="hs-audience-copy"><span className="hs-overline">{h.audienceOverline}</span><h2>{h.audienceTitle}</h2><p>{h.audienceIntro}</p></div>
-    <Link href={servicePath(locale,'google-ads')} className="hs-audience-card"><span className="hs-audience-symbol"><Phone size={25}/></span><strong>{h.audienceServicesTitle}</strong><p>{h.audienceServicesText}</p><span>{h.audienceServicesLink} <ArrowUpRight size={17}/></span></Link>
-    <Link href={locale==='ro'?'/magazin-online-la-cheie/':servicePath(locale,'magazin-online')} className="hs-audience-card"><span className="hs-audience-symbol"><Wallet size={25}/></span><strong>{h.audienceShopsTitle}</strong><p>{h.audienceShopsText}</p><span>{h.audienceShopsLink} <ArrowUpRight size={17}/></span></Link>
-  </div></section>
-
-  <section className="hs-section hs-portfolio-section" id="proiecte"><div className="container"><div className="hs-section-heading hs-section-heading-v23"><span className="hs-overline">{h.portfolioOverline}</span><h2>{h.portfolioTitle}</h2><p>{h.portfolioIntro}</p></div><ProjectLogoGrid locale={locale}/></div></section>
-
-  <section id="servicii" className="hs-section hs-services-section"><div className="container">
-    <div className="hs-section-heading hs-heading-row"><div><span className="hs-overline">{h.servicesOverline}</span><h2>{h.servicesTitle}</h2></div><p>{h.servicesIntro}</p></div>
-    <div className="hs-services-grid">{cards.map((card,i)=><Link href={servicePath(locale,card.link)} className="hs-service-card" key={card.link}><div className="hs-service-top"><span className="hs-card-index">0{i+1} / 06</span><BrandMark kind={card.brand} size={card.brand==='google'?56:card.brand==='tiktok'?55:46}/></div><span className="hs-service-tag">{card.tag}</span><h3>{card.label}</h3><p>{card.summary}</p><div className="hs-service-bottom"><small>{card.features}</small><ArrowUpRight size={20}/></div></Link>)}</div>
-    <div className="hs-service-footnote hs25-service-note">
-      <span className="hs25-note-icon"><CheckCircle2 size={21}/></span>
-      <div><strong>{h.serviceNoteTitle}</strong><p>{h.serviceNoteText}</p></div>
-      <Link href={`${contact}#formular`} className="hs25-note-cta">{h.serviceNoteCta} <ArrowUpRight size={19}/></Link>
+  const st=getStudioText(locale);
+  const wa=whatsappHref(t.dock.whatsappMessage);
+  const shopHref=locale==='ro'?'/magazin-online-la-cheie/':servicePath(locale,'magazin-online');
+  const Arrow=({size=16}:{size?:number})=><span className="st-arr" aria-hidden="true"><ArrowUpRight size={size}/></span>;
+  const Head=({over,title,text,children}:{over:string;title:string;text?:string;children?:ReactNode})=><div className="st-head"><div><span className="st-mark" aria-hidden="true"/><span className="st-over">{over}</span><h2>{title}</h2></div>{(text||children)&&<div className="st-head-side">{text&&<p>{text}</p>}{children}</div>}</div>;
+  return <><Header locale={locale}/><main id="top" className="st-main">
+  <section className="st-hero" aria-labelledby="hero-title"><div className="container">
+    <h1 id="hero-title" className="st-hero-title"><span>{st.heroL1}</span> <span className="st-accent">{st.heroL2}</span> <em>{st.heroL3}</em></h1>
+    <p className="st-hero-sub">{st.heroSub}</p>
+    <div className="st-hero-cta"><Link href={`${contact}#formular`} className="st-btn st-btn-primary">{h.heroCta} <Arrow/></Link><Link href={homePath(locale,'#proiecte')} className="st-btn st-btn-ghost">{h.heroPortfolio} <Arrow/></Link></div>
+    <div className="st-proof">
+      <div><img src="/badges/google-premier-partner-2026.png" width="138" height="74" alt="Google Premier Partner 2026"/><span>Google Premier Partner</span></div>
+      <div><img src="/badges/meta-business-partner.png" width="160" height="74" alt="Meta Business Partner"/><span>Meta Business Partner</span></div>
+      <div><strong>50+</strong><span>{st.proofAccounts}</span></div>
+      <div><strong>20+</strong><span>{st.proofProjects}</span></div>
     </div>
   </div></section>
+  <ProjectLogoStrip locale={locale}/>
 
-  <section className="hs-section hs-clarity-section" aria-labelledby="hs-clarity-title"><div className="container hs-clarity-grid">
-    <div className="hs-clarity-intro"><span className="hs-overline">{h.clarityOverline}</span><h2 id="hs-clarity-title">{h.clarityTitle}</h2><p>{h.clarityIntro}</p><Link href={contact} className="hs-text-link">{h.clarityLink} <ArrowUpRight size={18}/></Link></div>
-    <div className="hs-clarity-list">{h.clarityItems.map((item,i)=><article key={item.title}><span>{String(i+1).padStart(2,'0')}</span><div><h3>{item.title}</h3><p>{item.text}</p></div></article>)}</div>
+  <section className="st-section"><div className="container"><div className="st-dark">
+    <div className="st-dark-copy"><span className="st-over st-over-light">{st.resultsOverline}</span><h2>{st.resultsTitle}</h2><p>{st.resultsText}</p>
+      <ul className="st-dark-rows">{st.resultsRows.map(([a,b])=><li key={a}><span>{a}</span><small>{b}</small></li>)}</ul>
+      <Link href={`${contact}#formular`} className="st-btn st-btn-primary">{h.heroCta} <Arrow/></Link>
+    </div>
+    <figure className="st-chart" aria-label={st.resultsNote}>
+      <div className="st-chart-top"><span>{st.resultsKpi}</span><small>{st.resultsPeriod}</small></div>
+      <div className="st-chart-big"><b>1.773</b><em>+46%</em></div>
+      <svg viewBox="0 0 460 150" preserveAspectRatio="none" aria-hidden="true"><path className="st-chart-area" d="M0 128 C60 124 90 114 140 108 S230 92 280 76 380 42 460 26 L460 150 L0 150Z"/><path className="st-chart-line" d="M0 128 C60 124 90 114 140 108 S230 92 280 76 380 42 460 26"/></svg>
+      <div className="st-chart-kpis"><div><small>{st.resultsCost}</small><b>{st.resultsCostValue}</b></div><div><small>{st.resultsRoas}</small><b>5,8x</b></div><div><small>{st.resultsConv}</small><b>8,8%</b></div></div>
+      <figcaption>{st.resultsNote}</figcaption>
+    </figure>
+  </div></div></section>
+
+  <section className="st-section" id="proiecte"><div className="container"><div className="st-panel st-portfolio">
+    <div className="st-portfolio-card"><span className="st-mark st-mark-light" aria-hidden="true"/><h2>{st.portfolioCard}</h2><p>{h.portfolioIntro}</p></div>
+    <ProjectLogoGrid locale={locale}/>
+  </div></div></section>
+
+  <section id="servicii" className="st-section"><div className="container">
+    <Head over={h.servicesOverline} title={h.servicesTitle} text={h.servicesIntro}/>
+    <div className="st-services">
+      <ol className="st-service-list">{c.services.map((sv,i)=><li key={sv.slug}><Link href={servicePath(locale,sv.slug)}><span className="st-num">{String(i+1).padStart(2,'0')}</span><strong>{sv.name}</strong><small>{sv.short}</small><Arrow/></Link></li>)}</ol>
+      <Link href={shopHref} className="st-side-card"><span className="st-side-label">{st.servicesSideLabel}</span><strong>{st.servicesSideTitle}</strong><img src="/chimag/mobil-produs.webp" width={660} height={1354} alt="chimag.ro" loading="lazy" decoding="async"/><span className="st-side-cta">{st.servicesSideCta} <Arrow/></span></Link>
+    </div>
   </div></section>
 
-  <section className="hs-section hs-work-section" id="mod-de-lucru"><div className="container">
-    <div className="hs-section-heading"><span className="hs-overline">{h.processOverline}</span><h2>{h.processTitle}</h2><p>{h.processIntro}</p></div>
-    <div className="hs-process-grid">{process.map(p=><article className="hs-process-card" key={p.n}><span>{p.n}</span><h3>{p.title}</h3><p>{p.text}</p></article>)}</div>
-    <div className="hs-work-statement"><ShieldCheck size={22}/><span>{h.workStatement}</span></div>
+  <section className="st-section"><div className="container">
+    <Head over={st.whyOverline} title={st.whyTitle} text={st.whyText}/>
+    <div className="st-panel st-bento">{st.whyCards.map((w,i)=><article key={w.kicker} className={`st-bento-card ${i===0?'is-accent':''}`}><small>{w.kicker}</small><b>{w.value}</b><p>{w.text}</p></article>)}</div>
   </div></section>
 
-  <section className="hs-section hs-pricing-section" id="preturi"><div className="container"><div className="hs-section-heading hs-section-heading-v23"><span className="hs-overline">{h.pricingOverline}</span><h2>{h.pricingTitle}</h2><p>{h.pricingIntro}</p></div>
-  <div className="hs-pricing-grid hs-pricing-grid-v23">{c.packages.map(pkg=><article className={`hs-price-card hs-price-card-v23 ${pkg.featured?'is-featured':''}`} key={pkg.name}>
-    <div className="hs-price-v23-head"><h3>{pkg.name}</h3>{pkg.featured&&<span className="hs-recommended">{h.recommended}</span>}</div>
-    <div className="hs-price-v23-cost"><span className="hs-price-amount">{t.common.currencyBefore?<><small>{t.common.currency}</small>{pkg.price}</>:<>{pkg.price} <small>{t.common.currency}</small></>}</span><span className="hs-price-period">{t.common.perWeek}</span></div>
-    <p className="hs-price-v23-intro">{pkg.intro}</p>
-    <div className="hs-price-v23-contents"><span>{h.includes}</span><ul>{pkg.items.map(item=><li key={item}><CheckCircle2 size={17}/><span>{item}</span></li>)}</ul></div>
-    <Link href={contact} className={`hs-btn ${pkg.featured?'hs-btn-primary':'hs-btn-outline'}`}>{h.requestOffer} <ArrowRight size={17}/></Link>
-  </article>)}</div>
-  <article className="hs-custom-package-v23"><div><span className="hs-custom-eyebrow">{h.customEyebrow}</span><h3>{h.customTitleLine1}<br/>{h.customTitleLine2}</h3><p>{h.customText}</p></div><div className="hs-custom-package-details"><strong>{h.customPrice}</strong><ul>{h.customItems.map(item=><li key={item}><CheckCircle2 size={17}/> {item}</li>)}</ul><Link href={contact} className="hs-btn hs-btn-primary">{h.customCta} <ArrowUpRight size={17}/></Link></div></article>
-  <p className="hs-pricing-note">{h.pricingNote}</p>
+  <section id="probleme" className="st-section"><div className="container">
+    <Head over={h.problemsOverline} title={h.problemsTitle} text={h.problemsIntro}/>
+    <div className="st-problems">{problems.map((item,i)=>{const Icon=item.icon;return <Link className="st-problem" href={servicePath(locale,item.link)} key={item.title}><span className="st-problem-icon"><Icon size={22} strokeWidth={1.9}/></span><h3>{item.title}</h3><p>{item.text}</p><span className="st-link">{h.howWeHelp} <ArrowUpRight size={16}/></span></Link>})}</div>
   </div></section>
 
-  <section className="hs-section hs-faq-section" id="faq"><div className="container hs-faq-grid"><div><span className="hs-overline">{h.faqOverline}</span><h2>{h.faqTitle}</h2><p>{h.faqIntro}</p><Link href={contact} className="hs-text-link">{h.faqLink} <ArrowUpRight size={18}/></Link></div><div className="hs-faq-items">{c.faq.map((item,i)=><details key={item.question}><summary><span className="hs-faq-num">{String(i+1).padStart(2,'0')}</span>{item.question}<span className="hs-faq-plus">+</span></summary><p>{item.answer}</p></details>)}</div></div></section>
+  <section className="st-section" id="mod-de-lucru"><div className="container">
+    <Head over={h.processOverline} title={h.processTitle} text={h.processIntro}/>
+    <div className="st-steps">{process.map(p=><article key={p.n}><span>{p.n}</span><h3>{p.title}</h3><p>{p.text}</p></article>)}</div>
+    <div className="st-talk"><div><strong>{st.talkTitle}</strong><span>{st.talkText}</span></div><div className="st-talk-actions"><a href={wa} target="_blank" rel="noopener" className="st-btn st-btn-wa"><WhatsAppIcon size={18}/> WhatsApp <Arrow/></a><a href={SITE.phoneHref} className="st-btn st-btn-light">{st.talkCall}: {t.common.phoneDisplay} <Arrow/></a></div></div>
+  </div></section>
 
-  <section className="hs-contact-section" id="contact"><div className="container hs-contact-grid"><div className="hs-contact-lead"><span className="hs-overline">{h.contactOverline}</span><h2>{h.contactTitle}</h2><p>{h.contactText}</p><div className="hs-contact-points">{h.contactPoints.map((point,i)=>{const Icon=contactIcons[i]||CheckCircle2;return <span key={point}><Icon size={19}/> {point}</span>})}</div><a className="hs-contact-phone" href={SITE.phoneHref}><Phone size={19}/> {t.common.phoneDisplay}</a></div><div className="hs-contact-form-wrap"><div className="hs-form-heading"><span>{h.formOverline}</span><h3>{h.formTitle}</h3><p>{h.formText}</p></div><ContactForm locale={locale}/></div></div></section>
+  <section className="st-section" id="preturi"><div className="container">
+    <Head over={h.pricingOverline} title={h.pricingTitle} text={h.pricingIntro}/>
+    <div className="st-prices">{c.packages.map(pkg=><article className={`st-price ${pkg.featured?'is-featured':''}`} key={pkg.name}>
+      <div className="st-price-head"><h3>{pkg.name}</h3>{pkg.featured&&<span>{h.recommended}</span>}</div>
+      <div className="st-price-cost"><b>{t.common.currencyBefore?<>{t.common.currency}{pkg.price}</>:<>{pkg.price} <small>{t.common.currency}</small></>}</b><small>{t.common.perWeek}</small></div>
+      <p>{pkg.intro}</p>
+      <ul>{pkg.items.map(item=><li key={item}><CheckCircle2 size={17}/><span>{item}</span></li>)}</ul>
+      <Link href={contact} className={`st-btn ${pkg.featured?'st-btn-primary':'st-btn-ghost'}`}>{h.requestOffer} <Arrow/></Link>
+    </article>)}</div>
+    <article className="st-custom"><div><span className="st-over st-over-light">{h.customEyebrow}</span><h3>{h.customTitleLine1} {h.customTitleLine2}</h3><p>{h.customText}</p></div><div><strong>{h.customPrice}</strong><ul>{h.customItems.map(item=><li key={item}><CheckCircle2 size={17}/> {item}</li>)}</ul><Link href={contact} className="st-btn st-btn-light">{h.customCta} <Arrow/></Link></div></article>
+    <p className="st-note">{h.pricingNote}</p>
+  </div></section>
+
+  <section className="st-section" id="faq"><div className="container st-faq"><div><span className="st-mark" aria-hidden="true"/><span className="st-over">{h.faqOverline}</span><h2>{h.faqTitle}</h2><p>{h.faqIntro}</p><Link href={contact} className="st-btn st-btn-ghost">{h.faqLink} <Arrow/></Link></div><div className="st-faq-items">{c.faq.map((item,i)=><details key={item.question}><summary><span>{String(i+1).padStart(2,'0')}</span>{item.question}<i aria-hidden="true">+</i></summary><p>{item.answer}</p></details>)}</div></div></section>
+
+  <section className="st-section st-section-last" id="contact"><div className="container"><div className="st-contact">
+    <div className="st-contact-copy"><span className="st-mark st-mark-light" aria-hidden="true"/><h2>{h.contactTitle}</h2><p>{h.contactText}</p>
+      <ul>{h.contactPoints.map(point=><li key={point}><CheckCircle2 size={18}/> {point}</li>)}</ul>
+      <div className="st-contact-actions"><a href={wa} target="_blank" rel="noopener" className="st-btn st-btn-wa"><WhatsAppIcon size={18}/> WhatsApp <Arrow/></a><a href={SITE.phoneHref} className="st-btn st-btn-light"><Phone size={17}/> {t.common.phoneDisplay}</a></div>
+    </div>
+    <div className="st-form" id="formular"><span className="st-over">{h.formOverline}</span><h3>{h.formTitle}</h3><p>{h.formText}</p><ContactForm locale={locale}/></div>
+  </div></div></section>
 </main><Footer locale={locale}/></>;
 }

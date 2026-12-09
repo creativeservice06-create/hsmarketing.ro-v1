@@ -7,14 +7,17 @@ import {serviceList} from '@/lib/serviceNames';
 import {getUI} from '@/lib/ui';
 import {homePath, pagePath, servicePath, type Locale} from '@/lib/i18n';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
+import {getStudioText} from '@/lib/ui/studio';
 
 export default function Header({locale='ro'}:{locale?:Locale}){
   const [menuOpen,setMenuOpen]=useState(false);
   const [servicesOpen,setServicesOpen]=useState(false);
   const t=getUI(locale);
   const services=serviceList(locale);
+  const st=getStudioText(locale);
   const close=()=>{setMenuOpen(false);setServicesOpen(false)};
-  return <header className="hs-header" id="site-header">
+  return <><div className="st-topbar"><div className="container">{st.topbar.map((x,i)=><span key={x} className={i===2?'st-topbar-strong':''}>{i<2?<i aria-hidden="true">✓</i>:null}{x}</span>)}</div></div>
+  <header className="hs-header" id="site-header">
     <div className="container hs-header-inner">
       <Link href={homePath(locale)} className="hs-wordmark" aria-label={t.header.homeAria} onClick={close}>
         <span>HARD <span>SERVICE</span></span><small>{t.header.tagline}</small>
@@ -36,9 +39,10 @@ export default function Header({locale='ro'}:{locale?:Locale}){
       <div className="hs-header-actions">
         <LanguageSwitcher locale={locale} label={t.header.languageAria}/>
         <a href={SITE.phoneHref} className="hs-header-call" aria-label={`${t.header.callAria} ${t.common.phoneDisplay}`}><Phone size={17}/><span>{t.common.phoneDisplay}</span></a>
-        <Link href={pagePath(locale,'contact')} className="hs-btn hs-btn-primary hs-btn-small" onClick={close}>{t.header.offer} <ArrowUpRight size={17}/></Link>
+        <Link href={pagePath(locale,'contact')} className="st-btn st-btn-primary st-btn-sm" onClick={close}>{t.header.offer} <span className="st-arr" aria-hidden="true"><ArrowUpRight size={15}/></span></Link>
       </div>
       <button type="button" className="hs-nav-toggle" aria-label={menuOpen?t.header.menuClose:t.header.menuOpen} aria-expanded={menuOpen} aria-controls="hs-main-menu" onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X size={23}/>:<Menu size={23}/>}</button>
     </div>
-  </header>;
+    <div className="container st-servbar-wrap"><nav className="st-servbar" aria-label={st.servicesBar}><span className="st-servbar-label"><i aria-hidden="true">//</i>{st.servicesBar}</span>{services.map(s=><Link key={s.slug} href={servicePath(locale,s.slug)}>{s.name}</Link>)}</nav></div>
+  </header></>;
 }

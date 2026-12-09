@@ -11,6 +11,7 @@ import './globals.css';
 import './visuals.css';
 import './redesign.css';
 import './premium.css';
+import './studio.css';
 
 export const viewport: Viewport = {
   width: 'device-width',
