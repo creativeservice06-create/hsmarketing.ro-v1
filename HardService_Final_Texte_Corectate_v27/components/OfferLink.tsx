@@ -9,7 +9,11 @@ export default function OfferLink({href, className, children, onClick, tabIndex,
     const el=document.getElementById('formular')||document.getElementById('cerere-oferta');
     if(!el)return;
     e.preventDefault();
-    el.scrollIntoView({behavior:'smooth',block:'start'});
+    const target=()=>{const h=document.querySelector('.hs-header') as HTMLElement|null;const off=(h?h.getBoundingClientRect().height:70)+12;return Math.max(0,Math.round(el.getBoundingClientRect().top+window.scrollY-off));};
+    window.scrollTo({top:target(),behavior:'smooth'});
+    // corecție după animație (iOS / imagini încărcate între timp)
+    let tries=0,stop=false;const cancel=()=>{stop=true};window.addEventListener('touchstart',cancel,{once:true,passive:true});window.addEventListener('wheel',cancel,{once:true,passive:true});const fix=()=>{if(stop)return;const t=target();if(Math.abs(window.scrollY-t)>30){window.scrollTo({top:t,behavior:tries<2?'smooth':'auto'});}if(++tries<4)setTimeout(fix,450);};
+    setTimeout(fix,650);
     if(service){const r=el.querySelector<HTMLInputElement>(`input[name="serviciu"][value="${CSS.escape(service)}"]`);if(r)r.checked=true;}
     if(history.replaceState)history.replaceState(null,'','#formular');
   };

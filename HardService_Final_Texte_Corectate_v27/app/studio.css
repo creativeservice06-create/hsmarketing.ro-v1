@@ -681,12 +681,10 @@ main:has(.st-contact) ~ .hs-footer .hs-footer-cta{display:none}
   .st-ft .container{gap:8px}
   .st-ft-row1,.st-ft-row2{grid-template-columns:1fr;gap:8px}
   .st-ft-card{padding:20px;border-radius:16px;gap:16px}
-  .st-ft-cta{background:var(--st-accent)}
-  .st-ft-cta-main{color:#fff}
   .st-ft-cta-title{font-size:32px}
-  .st-ft-cta-main .st-ft-arr{width:42px;height:42px;background:rgba(255,255,255,.18);color:#fff}
   .st-ft-pills{flex-direction:column;gap:8px}
-  .st-ft-pills a{width:100%;justify-content:space-between;border:0;height:44px}
+  .st-ft-pills a{width:100%;justify-content:space-between;height:44px}
+  .st-ft-cta-main .st-ft-arr{width:42px;height:42px}
   .st-ft-wa p{font-size:16px}
   .st-ft-brand{flex-direction:column;gap:18px}
   .st-ft-brand-side{align-items:flex-start}
