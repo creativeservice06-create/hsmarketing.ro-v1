@@ -22,7 +22,7 @@ export default function Header({locale='ro'}:{locale?:Locale}){
   useEffect(()=>{
     const root=document.documentElement;
     if(!menuOpen){root.classList.remove('hs-menu-lock');return;}
-    const h=document.getElementById('site-header');if(h)setTop(Math.round(h.getBoundingClientRect().bottom));
+    const h=document.getElementById('site-header');const hh=h?Math.round(h.getBoundingClientRect().height):68;setTop(hh);root.style.setProperty('--hs-hh',hh+'px');
     root.classList.add('hs-menu-lock');
     const onKey=(e:KeyboardEvent)=>{if(e.key==='Escape')close()};window.addEventListener('keydown',onKey);
     return ()=>{root.classList.remove('hs-menu-lock');window.removeEventListener('keydown',onKey)};

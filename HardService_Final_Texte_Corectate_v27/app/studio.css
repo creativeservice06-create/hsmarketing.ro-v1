@@ -715,8 +715,9 @@ main:has(.st-contact) ~ .hs-footer .hs-footer-cta{display:none}
 /* ===== Meniu mobil pe tot ecranul (stil listă mare) ===== */
 .hs-nav-extra{display:none}
 @media(max-width:990px){
-  html.hs-menu-lock,html.hs-menu-lock body{overflow:hidden}
-  .hs-header.is-menu-open{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#fff!important}
+  html.hs-menu-lock{overflow:hidden}
+  html.hs-menu-lock body{padding-top:var(--hs-hh,68px)}
+  .hs-header.is-menu-open{position:fixed!important;top:0!important;left:0;right:0;z-index:70!important;transform:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#fff!important}
   .hs-header .hs-nav{position:fixed!important;top:var(--hs-menu-top,68px)!important;left:0!important;right:0!important;bottom:0!important;height:auto!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;padding:6px 24px calc(28px + env(safe-area-inset-bottom))!important;margin:0!important;background:#fff!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow-y:auto;overscroll-behavior:contain;z-index:60;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s}
   .hs-header .hs-nav.hs-nav-open{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .2s ease}
   .hs-header .hs-nav>a,.hs-header .hs-nav-drop>button{display:flex!important;align-items:center;justify-content:space-between;width:100%;padding:20px 0!important;margin:0!important;border:0!important;border-bottom:1.5px solid #e9ebef!important;border-radius:0!important;background:none!important;font-family:var(--st-display);font-size:27px!important;font-weight:700!important;letter-spacing:-.02em;line-height:1.1;color:var(--st-ink)!important;text-align:left;white-space:normal}
