@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {ArrowUpRight, ChevronDown, Mail, Phone} from 'lucide-react';
+import {ArrowUpRight, ChevronDown, Phone} from 'lucide-react';
 import {getStudioText} from '@/lib/ui/studio';
 import {serviceList} from '@/lib/serviceNames';
 import PartnerBadges from '@/components/PartnerBadges';
@@ -26,13 +26,12 @@ export default function Footer({locale='ro'}:{locale?:Locale}){
       <div className="st-ft-row1">
         <div className="st-ft-card st-ft-cta">
           <OfferLink href={offer} className="st-ft-cta-main"><span className="st-ft-cta-title">{ft.cta}</span><Arr size={18}/></OfferLink>
-          <ul className="st-ft-pills">{pills.map(p=><li key={p.slug}><Link href={servicePath(locale,p.slug)}>{p.slug==='facebook-instagram-ads'?p.name.replace(/\s+Ads$/,''):p.name}<Arr size={13}/></Link></li>)}</ul>
+          <ul className="st-ft-pills">{pills.map(p=><li key={p.slug}><OfferLink href={offer} service={p.name}>{p.slug==='facebook-instagram-ads'?p.name.replace(/\s+Ads$/,''):p.name}<Arr size={13}/></OfferLink></li>)}</ul>
         </div>
         <div className="st-ft-card st-ft-call">
           <span className="st-ft-label"><Phone size={15}/>{ft.call}</span>
           <div className="st-ft-rows">
             <a href={SITE.phoneHref} className="st-ft-line"><strong>{ft.phone}</strong><span>{t.common.phoneDisplay}</span></a>
-            <a href={`mailto:${SITE.email}`} className="st-ft-line"><strong>{ft.email}</strong><span>{SITE.email}</span></a>
           </div>
           <span className="st-ft-dot">{f.availability}</span>
         </div>

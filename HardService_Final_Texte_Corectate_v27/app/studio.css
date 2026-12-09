@@ -704,3 +704,8 @@ main:has(.st-contact) ~ .hs-footer .hs-footer-cta{display:none}
   .st-ft-copy{grid-row:2}
   .st-ft-top{grid-row:2}
 }
+.st-ft-brand .hs-partners{flex-direction:row!important;flex-wrap:nowrap}
+.st-ft-call .st-ft-rows{margin-top:auto}
+.st-ft-call .st-ft-dot{margin-top:0}
+.st-ft-call .st-ft-line{padding:15px 18px}
+.st-ft-call .st-ft-line span{font-size:17px;color:var(--st-ink);font-weight:700}

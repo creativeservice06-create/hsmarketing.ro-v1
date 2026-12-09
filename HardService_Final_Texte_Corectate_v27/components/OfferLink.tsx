@@ -2,7 +2,7 @@
 import type {ReactNode, MouseEvent} from 'react';
 
 /** Duce la formularul din pagina curentă; dacă pagina nu are formular, deschide pagina de contact. */
-export default function OfferLink({href, className, children, onClick, tabIndex, ariaLabel}:{href:string;className?:string;children:ReactNode;onClick?:()=>void;tabIndex?:number;ariaLabel?:string}){
+export default function OfferLink({href, className, children, onClick, tabIndex, ariaLabel, service}:{href:string;className?:string;children:ReactNode;onClick?:()=>void;tabIndex?:number;ariaLabel?:string;service?:string}){
   const go=(e:MouseEvent<HTMLAnchorElement>)=>{
     onClick?.();
     if(e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0)return;
@@ -10,6 +10,7 @@ export default function OfferLink({href, className, children, onClick, tabIndex,
     if(!el)return;
     e.preventDefault();
     el.scrollIntoView({behavior:'smooth',block:'start'});
+    if(service){const r=el.querySelector<HTMLInputElement>(`input[name="serviciu"][value="${CSS.escape(service)}"]`);if(r)r.checked=true;}
     if(history.replaceState)history.replaceState(null,'','#formular');
   };
   return <a href={href} className={className} onClick={go} tabIndex={tabIndex} aria-label={ariaLabel}>{children}</a>;
