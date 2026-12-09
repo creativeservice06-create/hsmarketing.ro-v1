@@ -566,3 +566,44 @@ main:has(.st-contact) ~ .hs-footer .hs-footer-cta{display:none}
   .st-cases-v2 .st-case-who em{margin-top:4px}
 }
 .st-case-logo{padding:6px}.st-case-logo img{width:100%;height:100%}
+
+/* ===== Runda 4 ===== */
+/* portofoliu: ultimul rând centrat */
+.st-portfolio .portfolio-wall-v10{display:flex!important;flex-wrap:wrap;justify-content:center;gap:10px!important;margin-top:0!important}
+.st-portfolio .portfolio-wall-v10>a{flex:0 0 calc((100% - 30px)/4)}
+@media(max-width:990px){.st-portfolio .portfolio-wall-v10>a{flex-basis:calc((100% - 20px)/3)}}
+@media(max-width:530px){.st-portfolio .portfolio-wall-v10{gap:8px!important}.st-portfolio .portfolio-wall-v10>a{flex-basis:calc((100% - 8px)/2)}}
+/* cele 3 pătrățele numerotate: 1 spre stânga, 2 drept, 3 spre dreapta */
+.st-sv-cards article:nth-child(1) .st-sv-icon{transform:rotate(-10deg)!important}
+.st-sv-cards article:nth-child(2) .st-sv-icon{transform:none!important}
+.st-sv-cards article:nth-child(3) .st-sv-icon{transform:rotate(10deg)!important}
+
+/* ----- Footer simplu ----- */
+.st-footer{background:#fff!important;padding:20px 0 24px;border:0!important;color:#c9d3e3}
+.st-footer-card{background:var(--st-dark);border-radius:32px;padding:46px 46px 22px}
+.st-footer-top{display:grid;grid-template-columns:1.2fr 1fr .9fr;gap:44px;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.1)}
+.st-footer-brand p{color:#93a3ba;font-size:14.5px;line-height:1.65;margin:16px 0 18px;max-width:380px}
+.st-footer .hs-wordmark-footer>span{color:#fff}
+.st-footer-label{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;color:#6fa1ff;text-transform:uppercase;margin-bottom:12px}
+.st-footer-links{display:flex;flex-direction:column;gap:9px}
+.st-footer-links a{color:#dbe3ef;font-size:15px;text-decoration:none;width:max-content;max-width:100%}
+.st-footer-links a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.st-footer-contact{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.st-footer-pill{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 20px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:16px;text-decoration:none;transition:background-color .18s}
+.st-footer-pill:hover{background:rgba(255,255,255,.14);color:#fff}
+.st-footer-pill.is-wa{background:#22c35e;border-color:#22c35e}
+.st-footer-pill.is-wa:hover{background:#1aa94f}
+.st-footer-company{display:flex;flex-direction:column;gap:4px;margin-top:10px;font-size:13.5px;color:#93a3ba}
+.st-footer-company strong{color:#fff;font-size:14.5px}
+.st-footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:20px;font-size:13px;color:#7d8ca3}
+.st-footer-bottom>div{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.st-footer-bottom a,.st-footer-bottom button{color:#a9b4c6;font-size:13px;background:none;border:0;padding:0;cursor:pointer;text-decoration:none}
+.st-footer-bottom a:hover,.st-footer-bottom button:hover{color:#fff}
+@media(max-width:990px){.st-footer-top{grid-template-columns:1fr 1fr}.st-footer-brand{grid-column:1/-1}}
+@media(max-width:730px){
+  .st-footer{padding:12px 0 96px}
+  .st-footer-card{padding:30px 22px 18px;border-radius:24px}
+  .st-footer-top{grid-template-columns:1fr;gap:28px}
+  .st-footer-contact .st-footer-pill{width:100%;justify-content:center}
+  .st-footer-bottom{flex-direction:column;align-items:flex-start}
+}
