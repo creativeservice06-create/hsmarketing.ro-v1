@@ -92,7 +92,6 @@ export default function HomePage({locale}:{locale:Locale}){
   <section className="st-section" id="mod-de-lucru"><div className="container">
     <Head over={h.processOverline} title={st.sh.process} text={h.processIntro}/>
     <div className="st-steps">{process.map(p=><article key={p.n}><span>{p.n}</span><h3>{p.title}</h3><p>{p.text}</p></article>)}</div>
-    <div className="st-talk"><div><strong>{st.talkTitle}</strong><span>{st.talkText}</span></div><div className="st-talk-actions"><a href={wa} target="_blank" rel="noopener" className="st-btn st-btn-wa"><WhatsAppIcon size={18}/> WhatsApp <Arrow/></a><a href={SITE.phoneHref} className="st-btn st-btn-light">{st.talkCall}: {t.common.phoneDisplay} <Arrow/></a></div></div>
   </div></section>
 
   <section className="st-section" id="preturi"><div className="container">
