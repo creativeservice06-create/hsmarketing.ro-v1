@@ -66,7 +66,7 @@ export default function Footer({locale='ro'}:{locale?:Locale}){
       </div>
       <div className="st-ft-bottom">
         <span className="st-ft-copy">© {new Date().getFullYear()} {SITE.legalName}</span>
-        <div className="st-ft-legal"><Link href={pagePath(locale,'privacy')}>{f.privacy}</Link><Link href={pagePath(locale,'cookies')}>{f.cookies}</Link><CookiePreferencesButton label={t.cookie.settingsButton} /></div>
+        <div className="st-ft-legal"><Link href={pagePath(locale,'privacy')}>{f.privacy}</Link><Link href={pagePath(locale,'cookies')}>{f.cookies}</Link><CookiePreferencesButton label={t.cookie.settingsButton} /><Link href="/termeni-si-conditii/" hrefLang="ro">{ft.terms}</Link><a href="https://anpc.ro/" target="_blank" rel="noopener">ANPC</a><a href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener">SAL</a></div>
         <BackToTop label={ft.top} className="st-ft-top"/>
       </div>
     </div>

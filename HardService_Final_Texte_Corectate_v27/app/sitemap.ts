@@ -11,7 +11,7 @@ const refs:RouteRef[]=[
 ];
 
 export default function sitemap():MetadataRoute.Sitemap{
-  const extra:MetadataRoute.Sitemap=[{url:`${SITE.url}/magazin-online-la-cheie/`,changeFrequency:'monthly',priority:0.9}];
+  const extra:MetadataRoute.Sitemap=[{url:`${SITE.url}/magazin-online-la-cheie/`,changeFrequency:'monthly',priority:0.9},{url:`${SITE.url}/termeni-si-conditii/`,changeFrequency:'yearly',priority:0.3}];
   return [...extra,...refs.flatMap(ref=>{
     const isHome=ref.kind==='page'&&ref.key==='home';
     const languages=languageAlternates(ref);
