@@ -630,3 +630,19 @@ main:has(.st-contact) ~ .hs-footer .hs-footer-cta{display:none}
 .st-cases-more a:hover .st-arr-big{transform:translateY(4px)}
 @media(max-width:990px){.st-more-dots{display:none}.st-more-text strong{font-size:18px}.st-arr-big{width:48px!important;height:48px!important}}
 .st-case-logo img{font-size:0;color:transparent}
+
+/* Formular mai compact și echilibrat */
+.st-contact{align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;padding:44px 48px}
+.st-contact-copy{max-width:470px}
+.st-form{padding:26px 26px 20px}
+.st-form h3{font-size:23px;margin:4px 0 4px}
+.st-form>p{margin-bottom:14px}
+.st-cform{gap:8px}
+.st-cform input:not([type=checkbox]):not([type=radio]){min-height:46px;padding:11px 14px!important;font-size:14.5px}
+.st-cform textarea{min-height:84px!important;height:84px;padding:11px 14px!important;font-size:14.5px;resize:vertical}
+.st-chips{gap:6px;margin:4px 0 0}
+.st-chips legend{font-size:14px;margin-bottom:8px}
+.st-chip span{padding:7px 12px;font-size:12.5px}
+.st-submit{min-height:52px}
+@media(max-width:990px){.st-contact{grid-template-columns:1fr;padding:30px}.st-contact-copy{max-width:none}}
+@media(max-width:730px){.st-contact{padding:24px 16px;gap:24px}.st-form{padding:20px 16px 16px}}
