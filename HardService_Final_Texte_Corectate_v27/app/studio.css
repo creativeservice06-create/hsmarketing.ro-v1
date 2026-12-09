@@ -545,3 +545,24 @@ main:has(.st-contact) ~ .hs-footer .hs-footer-cta{display:none}
 .st-hero>*,.st-sv .st-sv-hero>*,.hs-service-hero>*,.legal-page>*,.notfound>*{position:relative;z-index:1}
 @media(max-width:730px){.st-hero:before,.st-sv .st-sv-hero:before,.hs-service-hero:before,.legal-page:before,.notfound:before{background-size:22px 22px}}
 .st-main .st-case2 h3{color:inherit}
+
+/* ===== Rezultate pe nișă v2: rânduri simple cu logo ===== */
+.st-cases-v2 a{grid-template-columns:44px 64px 190px minmax(0,1fr) auto!important;gap:20px!important;padding:24px 8px!important;border-radius:16px}
+.st-case-logo{width:64px;height:64px;border-radius:16px;background:#fff;border:1px solid var(--st-line);display:grid;place-items:center;overflow:hidden;padding:8px}
+.st-case-logo img{max-width:100%;max-height:100%;object-fit:contain}
+.st-case-logo b{font-family:var(--st-display);font-weight:900;font-size:20px;color:#fff;background:var(--st-accent);width:100%;height:100%;border-radius:10px;display:grid;place-items:center;letter-spacing:-.02em}
+.st-cases-v2 .st-case-big b{font-size:clamp(36px,4.2vw,60px)}
+.st-cases-v2 li:nth-child(odd) .st-case-big b{color:var(--st-ink)}
+.st-cases-v2 li:first-child .st-case-big b{color:var(--st-accent)}
+@media(max-width:990px){
+  .st-cases-v2 a{grid-template-columns:56px minmax(0,1fr) auto!important;gap:4px 14px!important;padding:20px 4px!important}
+  .st-cases-v2 .st-num{display:none}
+  .st-cases-v2 .st-case-logo{grid-row:1/3;width:56px;height:56px;border-radius:14px}
+  .st-cases-v2 .st-case-who{grid-column:2}
+  .st-cases-v2 .st-case-title{grid-column:2/4;grid-row:2;font-size:14px;line-height:1.4}
+  .st-cases-v2 .st-case-big{grid-column:3;grid-row:1}
+  .st-cases-v2 .st-case-big b{font-size:30px}
+  .st-cases-v2 .st-case-big small{font-size:11px;margin-top:2px}
+  .st-cases-v2 .st-case-who em{margin-top:4px}
+}
+.st-case-logo{padding:6px}.st-case-logo img{width:100%;height:100%}
