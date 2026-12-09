@@ -28,7 +28,7 @@ const T: Record<Locale, StudioText> = {
   ro: {
     topbar: ['Google Premier Partner', 'Meta Business Partner', '50+ conturi de reclame administrate'],
     heroL1: 'Reclame care', heroL2: 'aduc clienți', heroL3: 'nu doar click-uri',
-    heroSub: 'Google Ads, Meta Ads și TikTok Ads, plus site-ul și tracking-ul care le fac să funcționeze.',
+    heroSub: 'Facem reclame pe Google, Facebook, Instagram și TikTok și site-uri care îi fac pe oameni să te sune.',
     proofProjects: 'proiecte livrate', proofAccounts: 'conturi administrate',
     resultsOverline: 'CE URMĂRIM', resultsTitle: 'Cifre care contează pentru afacerea ta', resultsText: 'Nu raportăm click-uri de dragul lor. Urmărim apeluri, cereri de ofertă și vânzări, apoi optimizăm după ele.',
     resultsKpi: 'Cereri și apeluri pe lună', resultsPeriod: 'ultimele 6 luni', resultsCost: 'Cost / rezultat', resultsCostValue: '13,40 lei', resultsRoas: 'ROAS', resultsConv: 'Conversie', resultsNote: 'Reprezentare orientativă',
