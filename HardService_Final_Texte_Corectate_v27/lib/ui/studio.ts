@@ -14,6 +14,10 @@ export type StudioText = {
   whyCards: {kicker: string; value: string; text: string}[];
   talkTitle: string; talkText: string; talkCall: string;
   servicesBar: string;
+  sh: {services: string; why: string; problems: string; process: string; pricing: string; faq: string; contact: string; results: string};
+  resultsIntro: string;
+  cases: {niche: string; tag: string; title: string; big: string; sub: string; id: string}[];
+  formFree: string; formServicesLabel: string;
 };
 
 const T: Record<Locale, StudioText> = {
@@ -36,6 +40,10 @@ const T: Record<Locale, StudioText> = {
     ],
     talkTitle: 'Vorbește direct cu noi', talkText: 'Răspundem în aceeași zi lucrătoare.', talkCall: 'Sună',
     servicesBar: 'Servicii',
+    sh: {"services": "Serviciile noastre", "why": "De ce să lucrezi cu noi", "problems": "Când click-urile nu aduc clienți", "process": "Cum lucrăm, pas cu pas", "pricing": "Prețuri transparente", "faq": "Întrebări frecvente", "contact": "Hai să discutăm despre afacerea ta", "results": "Rezultate pe nișa ta"},
+    resultsIntro: "Câteva proiecte din domenii diferite. Alege-l pe cel mai apropiat de afacerea ta.",
+    cases: [{"niche": "Transport persoane", "tag": "Servicii", "title": "Campanie Meta Ads pentru apeluri directe", "big": "778", "sub": "apeluri într-o lună", "id": "facebook-instagram-ads"}, {"niche": "Vila Rândunica", "tag": "Turism · Cazare", "title": "Site nou cu rezervări online, direct de la proprietar", "big": "Rezervări", "sub": "directe, fără platforme", "id": "creare-site"}, {"niche": "chimag.ro", "tag": "eCommerce", "title": "Magazin online cu comenzi, AWB și facturi automate", "big": "100%", "sub": "automatizat", "id": "magazin-online"}, {"niche": "Servicii locale", "tag": "Lead generation", "title": "Cost per apel ținut sub control, lună de lună", "big": "16,81 lei", "sub": "cost per apel", "id": "google-ads"}],
+    formFree: "Gratuit și fără obligații.", formServicesLabel: "Ce te interesează?",
   },
   en: {
     topbar: ['Google Premier Partner', 'Meta Business Partner', '50+ ad accounts managed'],
@@ -56,6 +64,10 @@ const T: Record<Locale, StudioText> = {
     ],
     talkTitle: 'Talk to us directly', talkText: 'We reply the same business day.', talkCall: 'Call',
     servicesBar: 'Services',
+    sh: {"services": "Our services", "why": "Why work with us", "problems": "When clicks bring no customers", "process": "How we work, step by step", "pricing": "Transparent pricing", "faq": "Frequently asked questions", "contact": "Let’s talk about your business", "results": "Results in your niche"},
+    resultsIntro: "A few projects from different industries. Pick the one closest to your business.",
+    cases: [{"niche": "Passenger transport", "tag": "Services", "title": "Meta Ads campaign for direct calls", "big": "778", "sub": "calls in one month", "id": "facebook-instagram-ads"}, {"niche": "Vila Rândunica", "tag": "Tourism · Lodging", "title": "New website with online bookings, straight from the owner", "big": "Bookings", "sub": "direct, no platforms", "id": "creare-site"}, {"niche": "chimag.ro", "tag": "eCommerce", "title": "Online store with automatic orders, shipping labels and invoices", "big": "100%", "sub": "automated", "id": "magazin-online"}, {"niche": "Local services", "tag": "Lead generation", "title": "Cost per call kept under control, month after month", "big": "£3", "sub": "cost per call", "id": "google-ads"}],
+    formFree: "Free and with no obligation.", formServicesLabel: "What are you interested in?",
   },
   es: {
     topbar: ['Google Premier Partner', 'Meta Business Partner', '50+ cuentas publicitarias gestionadas'],
@@ -76,6 +88,10 @@ const T: Record<Locale, StudioText> = {
     ],
     talkTitle: 'Habla directamente con nosotros', talkText: 'Respondemos el mismo día laborable.', talkCall: 'Llamar',
     servicesBar: 'Servicios',
+    sh: {"services": "Nuestros servicios", "why": "Por qué trabajar con nosotros", "problems": "Cuando los clics no traen clientes", "process": "Cómo trabajamos, paso a paso", "pricing": "Precios transparentes", "faq": "Preguntas frecuentes", "contact": "Hablemos de tu negocio", "results": "Resultados en tu sector"},
+    resultsIntro: "Algunos proyectos de distintos sectores. Elige el más parecido a tu negocio.",
+    cases: [{"niche": "Transporte de pasajeros", "tag": "Servicios", "title": "Campaña de Meta Ads para llamadas directas", "big": "778", "sub": "llamadas en un mes", "id": "facebook-instagram-ads"}, {"niche": "Vila Rândunica", "tag": "Turismo · Alojamiento", "title": "Web nueva con reservas online, directas con el propietario", "big": "Reservas", "sub": "directas, sin plataformas", "id": "creare-site"}, {"niche": "chimag.ro", "tag": "eCommerce", "title": "Tienda online con pedidos, envíos y facturas automáticos", "big": "100%", "sub": "automatizada", "id": "magazin-online"}, {"niche": "Servicios locales", "tag": "Captación de leads", "title": "Coste por llamada bajo control, mes a mes", "big": "3,40 €", "sub": "coste por llamada", "id": "google-ads"}],
+    formFree: "Gratis y sin compromiso.", formServicesLabel: "¿Qué te interesa?",
   },
   it: {
     topbar: ['Google Premier Partner', 'Meta Business Partner', '50+ account pubblicitari gestiti'],
@@ -96,10 +112,14 @@ const T: Record<Locale, StudioText> = {
     ],
     talkTitle: 'Parla direttamente con noi', talkText: 'Rispondiamo nello stesso giorno lavorativo.', talkCall: 'Chiama',
     servicesBar: 'Servizi',
+    sh: {"services": "I nostri servizi", "why": "Perché lavorare con noi", "problems": "Quando i clic non portano clienti", "process": "Come lavoriamo, passo dopo passo", "pricing": "Prezzi trasparenti", "faq": "Domande frequenti", "contact": "Parliamo della tua attività", "results": "Risultati nel tuo settore"},
+    resultsIntro: "Alcuni progetti di settori diversi. Scegli quello più vicino alla tua attività.",
+    cases: [{"niche": "Trasporto passeggeri", "tag": "Servizi", "title": "Campagna Meta Ads per chiamate dirette", "big": "778", "sub": "chiamate in un mese", "id": "facebook-instagram-ads"}, {"niche": "Vila Rândunica", "tag": "Turismo · Alloggio", "title": "Nuovo sito con prenotazioni online, direttamente dal proprietario", "big": "Prenotazioni", "sub": "dirette, senza portali", "id": "creare-site"}, {"niche": "chimag.ro", "tag": "eCommerce", "title": "Negozio online con ordini, spedizioni e fatture automatici", "big": "100%", "sub": "automatizzato", "id": "magazin-online"}, {"niche": "Servizi locali", "tag": "Lead generation", "title": "Costo per chiamata sotto controllo, mese dopo mese", "big": "3,40 €", "sub": "costo per chiamata", "id": "google-ads"}],
+    formFree: "Gratis e senza impegno.", formServicesLabel: "Cosa ti interessa?",
   },
   ru: {
     topbar: ['Google Premier Partner', 'Meta Business Partner', '50+ рекламных аккаунтов в управлении'],
-    heroL1: 'Реклама,', heroL2: 'которая приводит клиентов', heroL3: 'а не только клики',
+    heroL1: 'Реклама,', heroL2: 'которая продаёт', heroL3: 'а не только клики',
     heroSub: 'Google Ads, Meta Ads и TikTok Ads, а также сайт и аналитика, благодаря которым всё работает.',
     proofProjects: 'реализованных проектов', proofAccounts: 'аккаунтов в управлении',
     resultsOverline: 'ЧТО МЫ ОТСЛЕЖИВАЕМ', resultsTitle: 'Цифры, важные для вашего бизнеса', resultsText: 'Мы не отчитываемся кликами ради кликов. Отслеживаем звонки, заявки и продажи и оптимизируем по ним.',
@@ -116,6 +136,10 @@ const T: Record<Locale, StudioText> = {
     ],
     talkTitle: 'Свяжитесь с нами напрямую', talkText: 'Отвечаем в тот же рабочий день.', talkCall: 'Позвонить',
     servicesBar: 'Услуги',
+    sh: {"services": "Наши услуги", "why": "Почему с нами", "problems": "Когда клики не приводят клиентов", "process": "Как мы работаем", "pricing": "Прозрачные цены", "faq": "Частые вопросы", "contact": "Давайте обсудим ваш бизнес", "results": "Результаты в вашей нише"},
+    resultsIntro: "Несколько проектов из разных сфер. Выберите самый близкий к вашему бизнесу.",
+    cases: [{"niche": "Пассажирские перевозки", "tag": "Услуги", "title": "Кампания Meta Ads на прямые звонки", "big": "778", "sub": "звонков за месяц", "id": "facebook-instagram-ads"}, {"niche": "Vila Rândunica", "tag": "Туризм · Жильё", "title": "Новый сайт с онлайн-бронированием напрямую у владельца", "big": "Брони", "sub": "напрямую, без площадок", "id": "creare-site"}, {"niche": "chimag.ro", "tag": "eCommerce", "title": "Интернет-магазин с автоматическими заказами, накладными и счетами", "big": "100%", "sub": "автоматизация", "id": "magazin-online"}, {"niche": "Локальные услуги", "tag": "Лидогенерация", "title": "Цена звонка под контролем, месяц за месяцем", "big": "330 ₽", "sub": "цена звонка", "id": "google-ads"}],
+    formFree: "Бесплатно и без обязательств.", formServicesLabel: "Что вас интересует?",
   },
 };
 

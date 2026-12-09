@@ -55,19 +55,15 @@ export default function HomePage({locale}:{locale:Locale}){
   </div></section>
   <ProjectLogoStrip locale={locale}/>
 
-  <section className="st-section"><div className="container"><div className="st-dark">
-    <div className="st-dark-copy"><span className="st-over st-over-light">{st.resultsOverline}</span><h2>{st.resultsTitle}</h2><p>{st.resultsText}</p>
-      <ul className="st-dark-rows">{st.resultsRows.map(([a,b])=><li key={a}><span>{a}</span><small>{b}</small></li>)}</ul>
-      <Link href={`${contact}#formular`} className="st-btn st-btn-primary">{h.heroCta} <Arrow/></Link>
-    </div>
-    <figure className="st-chart" aria-label={st.resultsNote}>
-      <div className="st-chart-top"><span>{st.resultsKpi}</span><small>{st.resultsPeriod}</small></div>
-      <div className="st-chart-big"><b>1.773</b><em>+46%</em></div>
-      <svg viewBox="0 0 460 150" preserveAspectRatio="none" aria-hidden="true"><path className="st-chart-area" d="M0 128 C60 124 90 114 140 108 S230 92 280 76 380 42 460 26 L460 150 L0 150Z"/><path className="st-chart-line" d="M0 128 C60 124 90 114 140 108 S230 92 280 76 380 42 460 26"/></svg>
-      <div className="st-chart-kpis"><div><small>{st.resultsCost}</small><b>{st.resultsCostValue}</b></div><div><small>{st.resultsRoas}</small><b>5,8x</b></div><div><small>{st.resultsConv}</small><b>8,8%</b></div></div>
-      <figcaption>{st.resultsNote}</figcaption>
-    </figure>
-  </div></div></section>
+  <section className="st-section" id="rezultate"><div className="container">
+    <Head over={st.resultsOverline} title={st.sh.results} text={st.resultsIntro}/>
+    <ol className="st-cases">{st.cases.map((cs,i)=><li key={cs.title}><Link href={locale==='ro'&&cs.id==='magazin-online'?'/magazin-online-la-cheie/':servicePath(locale,cs.id)}>
+      <span className="st-num">{String(i+1).padStart(2,'0')}</span>
+      <span className="st-case-who"><strong>{cs.niche}</strong><em>{cs.tag}</em></span>
+      <span className="st-case-title">{cs.title}</span>
+      <span className="st-case-big"><b>{cs.big}</b><small>{cs.sub}</small></span>
+    </Link></li>)}</ol>
+  </div></section>
 
   <section className="st-section" id="proiecte"><div className="container"><div className="st-panel st-portfolio">
     <div className="st-portfolio-card"><span className="st-mark st-mark-light" aria-hidden="true"/><h2>{st.portfolioCard}</h2><p>{h.portfolioIntro}</p></div>
@@ -75,7 +71,7 @@ export default function HomePage({locale}:{locale:Locale}){
   </div></div></section>
 
   <section id="servicii" className="st-section"><div className="container">
-    <Head over={h.servicesOverline} title={h.servicesTitle} text={h.servicesIntro}/>
+    <Head over={h.servicesOverline} title={st.sh.services} text={h.servicesIntro}/>
     <div className="st-services">
       <ol className="st-service-list">{c.services.map((sv,i)=><li key={sv.slug}><Link href={servicePath(locale,sv.slug)}><span className="st-num">{String(i+1).padStart(2,'0')}</span><strong>{sv.name}</strong><small>{sv.short}</small><Arrow/></Link></li>)}</ol>
       <Link href={shopHref} className="st-side-card"><span className="st-side-label">{st.servicesSideLabel}</span><strong>{st.servicesSideTitle}</strong><img src="/chimag/mobil-produs.webp" width={660} height={1354} alt="chimag.ro" loading="lazy" decoding="async"/><span className="st-side-cta">{st.servicesSideCta} <Arrow/></span></Link>
@@ -83,23 +79,23 @@ export default function HomePage({locale}:{locale:Locale}){
   </div></section>
 
   <section className="st-section"><div className="container">
-    <Head over={st.whyOverline} title={st.whyTitle} text={st.whyText}/>
+    <Head over={st.whyOverline} title={st.sh.why} text={st.whyText}/>
     <div className="st-panel st-bento">{st.whyCards.map((w,i)=><article key={w.kicker} className={`st-bento-card ${i===0?'is-accent':''}`}><small>{w.kicker}</small><b>{w.value}</b><p>{w.text}</p></article>)}</div>
   </div></section>
 
   <section id="probleme" className="st-section"><div className="container">
-    <Head over={h.problemsOverline} title={h.problemsTitle} text={h.problemsIntro}/>
+    <Head over={h.problemsOverline} title={st.sh.problems} text={h.problemsIntro}/>
     <div className="st-problems">{problems.map((item,i)=>{const Icon=item.icon;return <Link className="st-problem" href={servicePath(locale,item.link)} key={item.title}><span className="st-problem-icon"><Icon size={22} strokeWidth={1.9}/></span><h3>{item.title}</h3><p>{item.text}</p><span className="st-link">{h.howWeHelp} <ArrowUpRight size={16}/></span></Link>})}</div>
   </div></section>
 
   <section className="st-section" id="mod-de-lucru"><div className="container">
-    <Head over={h.processOverline} title={h.processTitle} text={h.processIntro}/>
+    <Head over={h.processOverline} title={st.sh.process} text={h.processIntro}/>
     <div className="st-steps">{process.map(p=><article key={p.n}><span>{p.n}</span><h3>{p.title}</h3><p>{p.text}</p></article>)}</div>
     <div className="st-talk"><div><strong>{st.talkTitle}</strong><span>{st.talkText}</span></div><div className="st-talk-actions"><a href={wa} target="_blank" rel="noopener" className="st-btn st-btn-wa"><WhatsAppIcon size={18}/> WhatsApp <Arrow/></a><a href={SITE.phoneHref} className="st-btn st-btn-light">{st.talkCall}: {t.common.phoneDisplay} <Arrow/></a></div></div>
   </div></section>
 
   <section className="st-section" id="preturi"><div className="container">
-    <Head over={h.pricingOverline} title={h.pricingTitle} text={h.pricingIntro}/>
+    <Head over={h.pricingOverline} title={st.sh.pricing} text={h.pricingIntro}/>
     <div className="st-prices">{c.packages.map(pkg=><article className={`st-price ${pkg.featured?'is-featured':''}`} key={pkg.name}>
       <div className="st-price-head"><h3>{pkg.name}</h3>{pkg.featured&&<span>{h.recommended}</span>}</div>
       <div className="st-price-cost"><b>{t.common.currencyBefore?<>{t.common.currency}{pkg.price}</>:<>{pkg.price} <small>{t.common.currency}</small></>}</b><small>{t.common.perWeek}</small></div>
@@ -111,10 +107,10 @@ export default function HomePage({locale}:{locale:Locale}){
     <p className="st-note">{h.pricingNote}</p>
   </div></section>
 
-  <section className="st-section" id="faq"><div className="container st-faq"><div><span className="st-mark" aria-hidden="true"/><span className="st-over">{h.faqOverline}</span><h2>{h.faqTitle}</h2><p>{h.faqIntro}</p><Link href={contact} className="st-btn st-btn-ghost">{h.faqLink} <Arrow/></Link></div><div className="st-faq-items">{c.faq.map((item,i)=><details key={item.question}><summary><span>{String(i+1).padStart(2,'0')}</span>{item.question}<i aria-hidden="true">+</i></summary><p>{item.answer}</p></details>)}</div></div></section>
+  <section className="st-section" id="faq"><div className="container st-faq"><div><span className="st-mark" aria-hidden="true"/><span className="st-over">{h.faqOverline}</span><h2>{st.sh.faq}</h2><p>{h.faqIntro}</p><Link href={contact} className="st-btn st-btn-ghost">{h.faqLink} <Arrow/></Link></div><div className="st-faq-items">{c.faq.map((item,i)=><details key={item.question}><summary><span>{String(i+1).padStart(2,'0')}</span>{item.question}<i aria-hidden="true">+</i></summary><p>{item.answer}</p></details>)}</div></div></section>
 
   <section className="st-section st-section-last" id="contact"><div className="container"><div className="st-contact">
-    <div className="st-contact-copy"><span className="st-mark st-mark-light" aria-hidden="true"/><h2>{h.contactTitle}</h2><p>{h.contactText}</p>
+    <div className="st-contact-copy"><span className="st-mark st-mark-light" aria-hidden="true"/><h2>{st.sh.contact}</h2><p>{h.contactText}</p>
       <ul>{h.contactPoints.map(point=><li key={point}><CheckCircle2 size={18}/> {point}</li>)}</ul>
       <div className="st-contact-actions"><a href={wa} target="_blank" rel="noopener" className="st-btn st-btn-wa"><WhatsAppIcon size={18}/> WhatsApp <Arrow/></a><a href={SITE.phoneHref} className="st-btn st-btn-light"><Phone size={17}/> {t.common.phoneDisplay}</a></div>
     </div>

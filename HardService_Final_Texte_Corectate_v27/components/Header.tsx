@@ -16,8 +16,7 @@ export default function Header({locale='ro'}:{locale?:Locale}){
   const services=serviceList(locale);
   const st=getStudioText(locale);
   const close=()=>{setMenuOpen(false);setServicesOpen(false)};
-  return <><div className="st-topbar"><div className="container">{st.topbar.map((x,i)=><span key={x} className={i===2?'st-topbar-strong':''}>{i<2?<i aria-hidden="true">✓</i>:null}{x}</span>)}</div></div>
-  <header className="hs-header" id="site-header">
+  return <>  <header className="hs-header" id="site-header">
     <div className="container hs-header-inner">
       <Link href={homePath(locale)} className="hs-wordmark" aria-label={t.header.homeAria} onClick={close}>
         <span>HARD <span>SERVICE</span></span><small>{t.header.tagline}</small>
