@@ -31,7 +31,6 @@ const cardMeta=[
 
 export default function HomePage({locale}:{locale:Locale}){
   const t=getUI(locale),h=t.home,c=getContent(locale);
-  const contact=pagePath(locale,'contact');
   const problems=h.problems.map((p,i)=>({...p,...problemMeta[i]}));
   const cards=h.cards.map((card,i)=>({...card,...cardMeta[i]}));
   const process=h.process.map((p,i)=>({...p,n:String(i+1).padStart(2,'0')}));
@@ -45,7 +44,7 @@ export default function HomePage({locale}:{locale:Locale}){
   <section className="st-hero" aria-labelledby="hero-title"><div className="container">
     <h1 id="hero-title" className="st-hero-title"><span>{st.heroL1}</span> <span className="st-accent">{st.heroL2}</span> <em>{st.heroL3}</em></h1>
     <p className="st-hero-sub">{st.heroSub}</p>
-    <div className="st-hero-cta"><Link href={`${contact}#formular`} className="st-btn st-btn-primary">{h.heroCta} <Arrow/></Link><Link href={homePath(locale,'#proiecte')} className="st-btn st-btn-ghost">{h.heroPortfolio} <Arrow/></Link></div>
+    <div className="st-hero-cta"><a href="#formular" className="st-btn st-btn-primary">{h.heroCta} <Arrow/></a><Link href={homePath(locale,'#proiecte')} className="st-btn st-btn-ghost">{h.heroPortfolio} <Arrow/></Link></div>
     <div className="st-proof">
       <div><img src="/badges/google-premier-partner-2026.png" width="138" height="74" alt="Google Premier Partner 2026"/><span>Google Premier Partner</span></div>
       <div><img src="/badges/meta-business-partner.png" width="160" height="74" alt="Meta Business Partner"/><span>Meta Business Partner</span></div>
@@ -103,13 +102,13 @@ export default function HomePage({locale}:{locale:Locale}){
       <div className="st-price-cost"><b>{t.common.currencyBefore?<>{t.common.currency}{pkg.price}</>:<>{pkg.price} <small>{t.common.currency}</small></>}</b><small>{t.common.perWeek}</small></div>
       <p>{pkg.intro}</p>
       <ul>{pkg.items.map(item=><li key={item}><CheckCircle2 size={17}/><span>{item}</span></li>)}</ul>
-      <Link href={contact} className={`st-btn ${pkg.featured?'st-btn-primary':'st-btn-ghost'}`}>{h.requestOffer} <Arrow/></Link>
+      <a href="#formular" className={`st-btn ${pkg.featured?'st-btn-primary':'st-btn-ghost'}`}>{h.requestOffer} <Arrow/></a>
     </article>)}</div>
-    <article className="st-custom"><div><span className="st-over st-over-light">{h.customEyebrow}</span><h3>{h.customTitleLine1} {h.customTitleLine2}</h3><p>{h.customText}</p></div><div><strong>{h.customPrice}</strong><ul>{h.customItems.map(item=><li key={item}><CheckCircle2 size={17}/> {item}</li>)}</ul><Link href={contact} className="st-btn st-btn-light">{h.customCta} <Arrow/></Link></div></article>
+    <article className="st-custom"><div><span className="st-over st-over-light">{h.customEyebrow}</span><h3>{h.customTitleLine1} {h.customTitleLine2}</h3><p>{h.customText}</p></div><div><strong>{h.customPrice}</strong><ul>{h.customItems.map(item=><li key={item}><CheckCircle2 size={17}/> {item}</li>)}</ul><a href="#formular" className="st-btn st-btn-light">{h.customCta} <Arrow/></a></div></article>
     <p className="st-note">{h.pricingNote}</p>
   </div></section>
 
-  <section className="st-section" id="faq"><div className="container st-faq"><div><span className="st-mark" aria-hidden="true"/><span className="st-over">{h.faqOverline}</span><h2>{st.sh.faq}</h2><p>{h.faqIntro}</p><Link href={contact} className="st-btn st-btn-ghost">{h.faqLink} <Arrow/></Link></div><div className="st-faq-items">{c.faq.map((item,i)=><details key={item.question}><summary><span>{String(i+1).padStart(2,'0')}</span>{item.question}<i aria-hidden="true">+</i></summary><p>{item.answer}</p></details>)}</div></div></section>
+  <section className="st-section" id="faq"><div className="container st-faq"><div><span className="st-mark" aria-hidden="true"/><span className="st-over">{h.faqOverline}</span><h2>{st.sh.faq}</h2><p>{h.faqIntro}</p><a href="#formular" className="st-btn st-btn-ghost">{h.faqLink} <Arrow/></a></div><div className="st-faq-items">{c.faq.map((item,i)=><details key={item.question}><summary><span>{String(i+1).padStart(2,'0')}</span>{item.question}<i aria-hidden="true">+</i></summary><p>{item.answer}</p></details>)}</div></div></section>
 
   <section className="st-section st-section-last" id="contact"><div className="container"><div className="st-contact">
     <div className="st-contact-copy"><span className="st-mark st-mark-light" aria-hidden="true"/><h2>{st.sh.contact}</h2><p>{h.contactText}</p>

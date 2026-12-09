@@ -167,7 +167,7 @@ export default function TurnkeyStorePage() {
       <div className="hs-contact-lead"><span className="hs-overline">CERE OFERTĂ</span><h2>Spune-ne ce vrei să vinzi.</h2><p>Scrie-ne pe scurt ce produse ai, câte sunt și cum livrezi acum. Revenim cu o ofertă exactă și un termen.</p>
         <div className="hs-contact-points"><span><Box size={19}/> Câte produse ai</span><span><Truck size={19}/> Cum livrezi</span><span><BarChart3 size={19}/> Unde vinzi acum</span></div>
         <a className="hs-contact-phone" href={SITE.phoneHref}><Phone size={19}/>{SITE.phone}</a></div>
-      <div className="hs-contact-form-wrap"><div className="hs-form-heading"><span>FORMULAR DE OFERTĂ</span><h3>Magazin online la cheie</h3><p>Completează datele și o scurtă descriere.</p></div><ContactForm initialService="Magazine online"/></div>
+      <div className="hs-contact-form-wrap" id="formular"><div className="hs-form-heading"><span>FORMULAR DE OFERTĂ</span><h3>Magazin online la cheie</h3><p>Completează datele și o scurtă descriere.</p></div><ContactForm initialService="Magazine online"/></div>
     </div></section>
   </main><Footer/></>;
 }

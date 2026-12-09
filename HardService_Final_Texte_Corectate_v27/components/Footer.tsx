@@ -1,29 +1,75 @@
 import Link from 'next/link';
-import {Phone} from 'lucide-react';
+import {ArrowUpRight, ChevronDown, Mail, Phone} from 'lucide-react';
 import {getStudioText} from '@/lib/ui/studio';
 import {serviceList} from '@/lib/serviceNames';
 import PartnerBadges from '@/components/PartnerBadges';
 import {WhatsAppIcon, whatsappHref} from '@/components/WhatsApp';
+import OfferLink, {BackToTop} from '@/components/OfferLink';
 import {SITE} from '@/lib/site';
 import { CookiePreferencesButton } from '@/components/CookieConsent';
 import {getUI} from '@/lib/ui';
 import {homePath, pagePath, servicePath, type Locale} from '@/lib/i18n';
 
-export default function Footer({locale='ro'}:{locale?:Locale}){const t=getUI(locale),f=t.footer;const wa=whatsappHref(t.dock.whatsappMessage);const st=getStudioText(locale);const services=serviceList(locale);return <footer className="hs-footer st-footer">
-  <div className="container"><div className="st-footer-card">
-    <div className="st-footer-top">
-      <div className="st-footer-brand">
-        <Link href={homePath(locale)} className="hs-wordmark hs-wordmark-footer" aria-label={f.homeAria}><span>HARD <span>SERVICE</span></span><small>{t.header.tagline}</small></Link>
-        <p>{f.about}</p>
-        <PartnerBadges small locale={locale}/>
+const Arr = ({size=15}:{size?:number}) => <span className="st-ft-arr" aria-hidden="true"><ArrowUpRight size={size}/></span>;
+
+export default function Footer({locale='ro'}:{locale?:Locale}){
+  const t=getUI(locale),f=t.footer,st=getStudioText(locale),ft=st.ft;
+  const wa=whatsappHref(t.dock.whatsappMessage);
+  const services=serviceList(locale);
+  const pills=services.filter(s=>['google-ads','facebook-instagram-ads','tiktok-ads','creare-site'].includes(s.slug));
+  const offer=pagePath(locale,'contact','#formular');
+  const serviceLinks=<>{services.map(sv=><Link key={sv.slug} href={servicePath(locale,sv.slug)}>{sv.name}</Link>)}{locale==='ro'&&<Link href="/magazin-online-la-cheie/">Magazin online la cheie</Link>}</>;
+  const companyLinks=<><Link href={homePath(locale,'#rezultate')}>{ft.results}</Link><Link href={homePath(locale,'#proiecte')}>{ft.portfolio}</Link><Link href={homePath(locale,'#preturi')}>{ft.pricing}</Link><Link href={homePath(locale,'#faq')}>{ft.faq}</Link><Link href={pagePath(locale,'contact')}>{ft.contact}</Link></>;
+
+  return <footer className="hs-footer st-ft">
+    <div className="container">
+      <div className="st-ft-row1">
+        <div className="st-ft-card st-ft-cta">
+          <OfferLink href={offer} className="st-ft-cta-main"><span className="st-ft-cta-title">{ft.cta}</span><Arr size={18}/></OfferLink>
+          <ul className="st-ft-pills">{pills.map(p=><li key={p.slug}><Link href={servicePath(locale,p.slug)}>{p.slug==='facebook-instagram-ads'?p.name.replace(/\s+Ads$/,''):p.name}<Arr size={13}/></Link></li>)}</ul>
+        </div>
+        <div className="st-ft-card st-ft-call">
+          <span className="st-ft-label"><Phone size={15}/>{ft.call}</span>
+          <div className="st-ft-rows">
+            <a href={SITE.phoneHref} className="st-ft-line"><strong>{ft.phone}</strong><span>{t.common.phoneDisplay}</span></a>
+            <a href={`mailto:${SITE.email}`} className="st-ft-line"><strong>{ft.email}</strong><span>{SITE.email}</span></a>
+          </div>
+          <span className="st-ft-dot">{f.availability}</span>
+        </div>
+        <div className="st-ft-card st-ft-wa">
+          <span className="st-ft-label"><WhatsAppIcon size={15}/>WhatsApp</span>
+          <p>{ft.waText}</p>
+          <a href={wa} target="_blank" rel="noopener" className="st-ft-wabtn"><WhatsAppIcon size={18}/><span>{ft.waBtn}</span><Arr size={14}/></a>
+        </div>
       </div>
-      <nav className="st-footer-links" aria-label={st.servicesBar}><span className="st-footer-label">{st.servicesBar}</span>{services.map(sv=><Link key={sv.slug} href={servicePath(locale,sv.slug)}>{sv.name}</Link>)}{locale==='ro'&&<Link href="/magazin-online-la-cheie/">Magazin online la cheie</Link>}</nav>
-      <div className="st-footer-contact">
-        <a href={SITE.phoneHref} className="st-footer-pill"><Phone size={18}/>{t.common.phoneDisplay}</a>
-        <a href={wa} target="_blank" rel="noopener" className="st-footer-pill is-wa"><WhatsAppIcon size={18}/>WhatsApp</a>
-        <div className="st-footer-company"><strong>{SITE.legalName}</strong><span>{locale==='ro'?'CUI':t.contact.companyId} {SITE.cui}</span><span>{f.availability}</span></div>
+      <div className="st-ft-row2">
+        <div className="st-ft-card st-ft-brand">
+          <div>
+            <Link href={homePath(locale)} className="hs-wordmark hs-wordmark-footer" aria-label={f.homeAria}><span>HARD <span>SERVICE</span></span><small>{t.header.tagline}</small></Link>
+            <p>{f.about}</p>
+            <span className="st-ft-company"><strong>{SITE.legalName}</strong> · {locale==='ro'?'CUI':t.contact.companyId}&nbsp;{SITE.cui}</span>
+          </div>
+          <div className="st-ft-brand-side">
+            <PartnerBadges small locale={locale}/>
+          </div>
+        </div>
+        <nav className="st-ft-card st-ft-nav" aria-label={ft.services}>
+          <div className="st-ft-cols">
+            <div><span className="st-ft-label">{ft.services}</span><div className="st-ft-links st-ft-links-2">{serviceLinks}</div></div>
+            <div><span className="st-ft-label">{ft.company}</span><div className="st-ft-links">{companyLinks}</div></div>
+          </div>
+          <details className="st-ft-acc"><summary>{ft.services}<ChevronDown size={18}/></summary><div className="st-ft-links">{serviceLinks}</div></details>
+          <details className="st-ft-acc"><summary>{ft.company}<ChevronDown size={18}/></summary><div className="st-ft-links">{companyLinks}</div></details>
+        </nav>
+      </div>
+      <div className="st-ft-big" aria-hidden="true">
+        <svg viewBox="0 0 1000 132" preserveAspectRatio="xMidYMid meet"><text x="0" y="118" textLength="1000" lengthAdjust="spacingAndGlyphs">HARD <tspan className="st-ft-big-b">SERVICE</tspan></text></svg>
+      </div>
+      <div className="st-ft-bottom">
+        <span className="st-ft-copy">© {new Date().getFullYear()} {SITE.legalName}</span>
+        <div className="st-ft-legal"><Link href={pagePath(locale,'privacy')}>{f.privacy}</Link><Link href={pagePath(locale,'cookies')}>{f.cookies}</Link><CookiePreferencesButton label={t.cookie.settingsButton} /></div>
+        <BackToTop label={ft.top} className="st-ft-top"/>
       </div>
     </div>
-    <div className="st-footer-bottom"><span>© {new Date().getFullYear()} {SITE.legalName}. {f.rights}</span><div><Link href={pagePath(locale,'privacy')}>{f.privacy}</Link><Link href={pagePath(locale,'cookies')}>{f.cookies}</Link><CookiePreferencesButton label={t.cookie.settingsButton} /></div></div>
-  </div></div>
-</footer>}
+  </footer>
+}

@@ -8,6 +8,7 @@ import {getUI} from '@/lib/ui';
 import {homePath, pagePath, servicePath, type Locale} from '@/lib/i18n';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import {getStudioText} from '@/lib/ui/studio';
+import OfferLink from '@/components/OfferLink';
 
 export default function Header({locale='ro'}:{locale?:Locale}){
   const [menuOpen,setMenuOpen]=useState(false);
@@ -38,7 +39,7 @@ export default function Header({locale='ro'}:{locale?:Locale}){
       <div className="hs-header-actions">
         <LanguageSwitcher locale={locale} label={t.header.languageAria}/>
         <a href={SITE.phoneHref} className="hs-header-call" aria-label={`${t.header.callAria} ${t.common.phoneDisplay}`}><Phone size={17}/><span>{t.common.phoneDisplay}</span></a>
-        <Link href={pagePath(locale,'contact')} className="st-btn st-btn-primary st-btn-sm" onClick={close}>{t.header.offer} <span className="st-arr" aria-hidden="true"><ArrowUpRight size={15}/></span></Link>
+        <OfferLink href={pagePath(locale,'contact','#formular')} className="st-btn st-btn-primary st-btn-sm" onClick={close}>{t.header.offer} <span className="st-arr" aria-hidden="true"><ArrowUpRight size={15}/></span></OfferLink>
       </div>
       <button type="button" className="hs-nav-toggle" aria-label={menuOpen?t.header.menuClose:t.header.menuOpen} aria-expanded={menuOpen} aria-controls="hs-main-menu" onClick={()=>setMenuOpen(!menuOpen)}>{menuOpen?<X size={23}/>:<Menu size={23}/>}</button>
     </div>

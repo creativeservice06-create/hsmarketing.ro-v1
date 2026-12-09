@@ -1,0 +1,20 @@
+'use client';
+import type {ReactNode, MouseEvent} from 'react';
+
+/** Duce la formularul din pagina curentă; dacă pagina nu are formular, deschide pagina de contact. */
+export default function OfferLink({href, className, children, onClick, tabIndex, ariaLabel}:{href:string;className?:string;children:ReactNode;onClick?:()=>void;tabIndex?:number;ariaLabel?:string}){
+  const go=(e:MouseEvent<HTMLAnchorElement>)=>{
+    onClick?.();
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0)return;
+    const el=document.getElementById('formular')||document.getElementById('cerere-oferta');
+    if(!el)return;
+    e.preventDefault();
+    el.scrollIntoView({behavior:'smooth',block:'start'});
+    if(history.replaceState)history.replaceState(null,'','#formular');
+  };
+  return <a href={href} className={className} onClick={go} tabIndex={tabIndex} aria-label={ariaLabel}>{children}</a>;
+}
+
+export function BackToTop({label,className}:{label:string;className?:string}){
+  return <button type="button" className={className} onClick={()=>{window.scrollTo({top:0,behavior:'smooth'});if(location.hash&&history.replaceState)history.replaceState(null,'',location.pathname+location.search)}}>{label}<span className="st-ft-up" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="m18 15-6-6-6 6"/></svg></span></button>;
+}
