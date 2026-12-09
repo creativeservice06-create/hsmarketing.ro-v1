@@ -47,7 +47,7 @@ export default function ServicePageView({locale,slug}:{locale:Locale;slug:string
     <section className="st-sv-hero"><div className="container">
       <nav className="st-crumbs" aria-label={u.breadcrumbAria}><Link href={homePath(locale)}>{u.home}</Link><ChevronRight size={14}/><Link href={homePath(locale,'#servicii')}>{u.services}</Link><ChevronRight size={14}/><span>{s.name}</span></nav>
       <span className="st-over">{s.eyebrow}</span>
-      <h1 className={`st-sv-title ${s.name.length>16?"is-long":""}`}><span className="st-sv-title-a">{u.services}</span> <span className="st-sv-title-b">{s.name}</span></h1>
+      <h1 className={`st-sv-title ${s.name.length>16?"is-long":""}`}>{(()=>{if(!s.name.includes(" ")&&s.name.includes("-")){const i=s.name.indexOf("-")+1;return <><span className="st-sv-title-a">{s.name.slice(0,i)}</span><span className="st-sv-title-b">{s.name.slice(i)}</span></>}const w=s.name.split(" ");let k=w.length>=4?2:1;if(["și","and","&","y","e","и"].includes(w[w.length-k]))k++;return <><span className="st-sv-title-a">{w.slice(0,w.length-k).join(" ")}</span> <span className="st-sv-title-b">{w.slice(w.length-k).join(" ")}</span></>})()}</h1>
       <p className="st-sv-lead"><strong>{s.title}.</strong> {s.description}</p>
       <div className="st-hero-cta"><Link href="#cerere-oferta" className="st-btn st-btn-primary">{u.requestOffer} <Arrow/></Link><Link href="#ce-include" className="st-btn st-btn-ghost">{u.whatIncluded} <Arrow/></Link></div>
       <div className="st-sv-visual st-reveal" aria-hidden="true"><ServiceVisual locale={locale} id={id}/></div>
