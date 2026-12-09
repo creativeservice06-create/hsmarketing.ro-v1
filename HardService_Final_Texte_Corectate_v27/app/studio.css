@@ -607,3 +607,12 @@ main:has(.st-contact) ~ .hs-footer .hs-footer-cta{display:none}
   .st-footer-contact .st-footer-pill{width:100%;justify-content:center}
   .st-footer-bottom{flex-direction:column;align-items:flex-start}
 }
+
+/* ===== Runda 5: footer pe toată lățimea; titlu servicii în două culori ===== */
+.st-footer{background:var(--st-dark)!important;padding:0!important}
+.st-footer-card{background:transparent;border-radius:0;padding:60px 0 24px}
+@media(max-width:730px){.st-footer{padding-bottom:84px!important}.st-footer-card{padding:40px 0 18px}}
+.st-sv-title span{display:block}
+.st-sv-title-a{color:var(--st-ink)}
+.st-sv-title-b{color:var(--st-accent)}
+.st-sv-title.is-long{font-size:clamp(34px,5.6vw,84px)}@media(max-width:730px){.st-sv-title.is-long{font-size:clamp(28px,8.4vw,44px)}}
