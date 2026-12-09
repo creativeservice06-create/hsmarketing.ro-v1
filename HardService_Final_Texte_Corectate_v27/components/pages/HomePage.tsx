@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type {ReactNode} from 'react';
-import {ArrowRight,ArrowUpRight,BarChart3,CheckCircle2,ClipboardList,Globe2,MousePointer2,Phone,SearchCheck,Settings2,ShieldCheck,UsersRound,Wallet} from 'lucide-react';
+import {ArrowDown,ArrowRight,ArrowUpRight,BarChart3,CheckCircle2,ClipboardList,Globe2,MousePointer2,Phone,SearchCheck,Settings2,ShieldCheck,UsersRound,Wallet} from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ContactForm from '@/components/ContactForm';
@@ -63,7 +63,8 @@ export default function HomePage({locale}:{locale:Locale}){
       <span className="st-case-who"><strong>{cs.niche}</strong><em>{cs.tag}</em></span>
       <span className="st-case-title">{cs.title}</span>
       <span className="st-case-big"><b>{cs.big}</b><small>{cs.sub}</small></span>
-    </Link></li>)}</ol>
+    </Link></li>)}
+      <li className="st-cases-more st-reveal"><Link href={homePath(locale,'#proiecte')}><span className="st-more-dots" aria-hidden="true"><i/><i/><i/></span><span className="st-more-text"><strong>{st.casesMore}</strong><small>{st.casesMoreText}</small></span><span className="st-arr st-arr-big" aria-hidden="true"><ArrowDown size={22}/></span></Link></li></ol>
   </div></section>
 
   <section className="st-section" id="proiecte"><div className="container"><div className="st-panel st-portfolio">

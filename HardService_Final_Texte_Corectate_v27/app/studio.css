@@ -618,3 +618,15 @@ main:has(.st-contact) ~ .hs-footer .hs-footer-cta{display:none}
 .st-sv-title.is-long{font-size:clamp(34px,5.6vw,84px)}@media(max-width:730px){.st-sv-title.is-long{font-size:clamp(28px,8.4vw,44px)}}
 .st-sv-title span{display:inline}
 .st-sv-title.is-long{font-size:clamp(36px,6vw,92px)}
+/* rândul final: continuare spre portofoliu */
+.st-cases-more a{display:flex!important;align-items:center;gap:18px;padding:22px 8px!important;color:var(--st-ink);text-decoration:none}
+.st-more-dots{display:flex;flex-direction:column;gap:5px;width:44px;align-items:center}
+.st-more-dots i{width:6px;height:6px;border-radius:50%;background:var(--st-accent);opacity:.35}
+.st-more-dots i:nth-child(2){opacity:.6}.st-more-dots i:nth-child(3){opacity:1}
+.st-more-text{flex:1}
+.st-more-text strong{display:block;font-family:var(--st-display);font-size:22px;font-weight:800;letter-spacing:-.02em}
+.st-more-text small{display:block;font-size:14px;color:var(--st-text);margin-top:3px}
+.st-arr-big{width:56px!important;height:56px!important;background:var(--st-accent)!important;color:#fff}
+.st-cases-more a:hover .st-arr-big{transform:translateY(4px)}
+@media(max-width:990px){.st-more-dots{display:none}.st-more-text strong{font-size:18px}.st-arr-big{width:48px!important;height:48px!important}}
+.st-case-logo img{font-size:0;color:transparent}
