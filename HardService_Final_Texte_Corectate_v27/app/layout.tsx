@@ -42,20 +42,20 @@ export const metadata: Metadata = {
     url: SITE.url,
     title: 'Promovare Google Ads, Meta Ads și TikTok Ads | Hard Service',
     description:
-      'Administrare campanii PPC și Meta Ads, creare site-uri și optimizare conversii pentru firme.',
+      'Reclame pe Google, Facebook, Instagram și TikTok și site-uri care îți aduc clienți. Cere ofertă gratuită.',
     images: [
       {
-        url: '/og-hard-service-v3.jpg',
+        url: '/og-hard-service-v4.jpg',
         width: 1200,
         height: 630,
-        alt: 'Hard Service — Google Ads, Meta Ads, TikTok Ads și Website',
+        alt: 'Hard Service — reclame care aduc clienți, nu doar click-uri',
       },
     ],
   },
 
   twitter: {
     card: 'summary_large_image',
-    images: ['/og-hard-service-v3.jpg'],
+    images: ['/og-hard-service-v4.jpg'],
   },
 
   robots:

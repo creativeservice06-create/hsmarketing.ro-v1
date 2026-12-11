@@ -15,8 +15,8 @@ export const metadata: Metadata = {
   title: {absolute: TITLE},
   description: DESCRIPTION,
   alternates: {canonical: URL},
-  openGraph: {title: TITLE, description: DESCRIPTION, url: `${SITE.url}${URL}`, images: [{url: '/og-hard-service.png', width: 1200, height: 630, alt: 'Magazin online la cheie – Hard Service'}]},
-  twitter: {card: 'summary_large_image', images: ['/og-hard-service.png']},
+  openGraph: {title: TITLE, description: DESCRIPTION, url: `${SITE.url}${URL}`, images: [{url: '/og-hard-service-v4.jpg', width: 1200, height: 630, alt: 'Magazin online la cheie – Hard Service'}]},
+  twitter: {card: 'summary_large_image', images: ['/og-hard-service-v4.jpg']},
 };
 
 const FLOW = [

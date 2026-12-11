@@ -161,7 +161,7 @@ export function localizedMetadata({
   ref,
   title,
   description,
-  image = '/og-hard-service-v3.jpg',
+  image = '/og-hard-service-v4.jpg',
   imageAlt,
 }: {
   locale: Locale;
