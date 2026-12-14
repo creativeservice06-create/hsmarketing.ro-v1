@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
+import {ARTICLES} from '@/lib/articles';
 import {notFound} from 'next/navigation';
 import {ArrowRight,ArrowUpRight,CheckCircle2,ChevronRight,Phone,ShieldCheck,Store} from 'lucide-react';
 import Header from '@/components/Header';
@@ -88,6 +89,7 @@ export default function ServicePageView({locale,slug}:{locale:Locale;slug:string
 
     {extra&&<section className="st-section"><div className="container">
       <div className="st-head"><div><span className="st-mark" aria-hidden="true"/><span className="st-over">{u.relatedOverline}</span><h2>{st.sh.services}</h2></div></div>
+      {locale==='ro'&&(()=>{const g=ARTICLES.find(x=>x.service===id);return g?<Link href={`/ghiduri/${g.slug}/`} className="st-guide-card st-sv-guide st-reveal"><span className="st-guide-tag">Ghid gratuit</span><h3>{g.title}</h3><p>{g.excerpt}</p><span className="st-guide-meta">{g.readMin} min de citit <Arrow/></span></Link>:null})()}
       <div className="st-sv-related">{extra.related.map(link=>{const v=content.services.find(p=>p.slug===link);return v?<Link key={v.slug} href={servicePath(locale,v.slug)} className="st-reveal"><BrandMark kind={v.brand} size={v.brand==='google'?44:40}/><div><strong>{v.name}</strong><small>{v.short}</small></div><Arrow/></Link>:null})}</div>
     </div></section>}
 

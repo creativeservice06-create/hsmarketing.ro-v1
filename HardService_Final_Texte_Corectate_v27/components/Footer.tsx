@@ -19,7 +19,7 @@ export default function Footer({locale='ro'}:{locale?:Locale}){
   const pills=services.filter(s=>['google-ads','facebook-instagram-ads','tiktok-ads','creare-site'].includes(s.slug));
   const offer=pagePath(locale,'contact','#formular');
   const serviceLinks=<>{services.map(sv=><Link key={sv.slug} href={servicePath(locale,sv.slug)}>{sv.name}</Link>)}{locale==='ro'&&<Link href="/magazin-online-la-cheie/">Magazin online la cheie</Link>}</>;
-  const companyLinks=<><Link href={homePath(locale,'#rezultate')}>{ft.results}</Link><Link href={homePath(locale,'#proiecte')}>{ft.portfolio}</Link><Link href={homePath(locale,'#preturi')}>{ft.pricing}</Link><Link href={homePath(locale,'#faq')}>{ft.faq}</Link><Link href={pagePath(locale,'contact')}>{ft.contact}</Link></>;
+  const companyLinks=<><Link href={homePath(locale,'#rezultate')}>{ft.results}</Link><Link href={homePath(locale,'#proiecte')}>{ft.portfolio}</Link><Link href={homePath(locale,'#preturi')}>{ft.pricing}</Link><Link href={homePath(locale,'#faq')}>{ft.faq}</Link>{locale==='ro'&&<Link href="/ghiduri/">Ghiduri</Link>}<Link href={pagePath(locale,'contact')}>{ft.contact}</Link></>;
 
   return <footer className="hs-footer st-ft">
     <div className="container">
