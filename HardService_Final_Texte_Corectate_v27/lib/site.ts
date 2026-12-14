@@ -1,7 +1,8 @@
 export const SITE = {
   name: 'Hard Service Marketing',
   legalName: 'HARD SERVICE SRL',
-  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.hsmarketing.ro').replace(/\/$/, ''),
+  // adresa principală este cu www (domeniul fără www redirecționează aici); canonical, hreflang și sitemap trebuie să o folosească
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.hsmarketing.ro').replace(/\/$/, '').replace('://hsmarketing.ro', '://www.hsmarketing.ro'),
   phone: '0740 231 358',
   phoneHref: 'tel:+40740231358',
   whatsapp: '40740231358',

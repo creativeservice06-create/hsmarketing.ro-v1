@@ -24,12 +24,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
 
   title: {
-    default: 'Promovare Google Ads, Meta Ads și TikTok Ads | Hard Service',
+    default: 'Agenție marketing online: Google Ads, Facebook și TikTok Ads | Hard Service',
     template: '%s | Hard Service',
   },
 
   description:
-    'Administrare Google Ads, Meta Ads și TikTok Ads, creare site-uri și magazine online, SEO tehnic și tracking conversii pentru firme.',
+    'Agenție de marketing online pentru firme: reclame Google Ads, promovare pe Facebook, Instagram și TikTok, creare site-uri și magazine online. Cere ofertă gratuită.',
 
   alternates: {
     canonical: '/',

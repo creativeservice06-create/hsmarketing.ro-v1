@@ -1,10 +1,10 @@
 /** Titlurile și descrierile SEO ale paginilor de servicii (română). */
 export const SERVICE_SEO:Record<string,{title:string;description:string}>= {
-  'google-ads':{title:'Administrare Google Ads și campanii PPC',description:'Administrare Google Ads pentru firme: campanii Search, cuvinte-cheie, măsurarea conversiilor, optimizarea bugetului și raportare. Cere o ofertă Hard Service.'},
-  'facebook-instagram-ads':{title:'Promovare Facebook și Instagram Ads',description:'Administrare Meta Ads: reclame pe Facebook și Instagram, Lead Ads, testare creativă, Pixel, remarketing și raportare pentru firme.'},
-  'tiktok-ads':{title:'Administrare TikTok Ads pentru firme',description:'Promovare TikTok Ads prin reclame video, configurarea campaniilor, TikTok Pixel, testare de materiale și optimizare în funcție de rezultate.'},
-  'creare-site':{title:'Creare site de prezentare și landing page',description:'Creare site-uri profesionale responsive, pagini de servicii, landing page-uri, SEO tehnic de bază, formulare și tracking conversii.'},
-  'magazin-online':{title:'Creare magazin online și e-commerce',description:'Creare magazine online: categorii, pagini de produs, coș, checkout, integrări, SEO tehnic și urmărirea comenzilor prin analytics.'},
-  'tracking-conversii':{title:'Configurare GA4, GTM și tracking conversii',description:'Tracking conversii cu Google Analytics 4 și Tag Manager: formulare, click-uri pe numărul de telefon, evenimente e-commerce, testare și raportare.'},
-  'seo-tehnic':{title:'Servicii SEO tehnic: audit și indexare',description:'Audit SEO tehnic: sitemap, indexare Google, canonical, link-uri interne, titluri SEO, structură semantică și performanță pe mobil.'},
+  'google-ads':{title:'Servicii Google Ads pentru firme: administrare și consultanță',description:'Servicii Google Ads pentru firme: apari în Google exact când clienții te caută. Administrare și consultanță Google Ads, reclame care aduc apeluri și cereri. Cere ofertă.'},
+  'facebook-instagram-ads':{title:'Promovare Facebook și Instagram Ads pentru firme',description:'Promovare pe Facebook și Instagram pentru firme: reclame Meta Ads care aduc apeluri, mesaje și comenzi. Administrare de la 200 lei pe săptămână. Cere ofertă gratuită.'},
+  'tiktok-ads':{title:'Promovare TikTok Ads: administrare campanii TikTok',description:'Publicitate pe TikTok pentru firme: idei de clipuri, administrarea campaniilor TikTok Ads și măsurarea comenzilor venite din reclame. Cere ofertă gratuită.'},
+  'creare-site':{title:'Creare site de prezentare pentru firme',description:'Creare site web de prezentare pentru firme: clar, rapid, arată bine pe telefon și e pregătit pentru Google și reclame. Ofertă personalizată, fără costuri ascunse.'},
+  'magazin-online':{title:'Realizare magazin online pentru firme',description:'Realizare magazin online: comenzi ușor de plasat, plată cu cardul și ramburs, AWB și facturi automate, gata pentru reclame. Magazin la cheie de la 2.000 lei.'},
+  'tracking-conversii':{title:'Configurare GA4, Tag Manager și tracking conversii',description:'Afli exact câte apeluri, formulare și comenzi aduce fiecare reclamă: configurare Google Analytics 4, Tag Manager și tracking conversii, testate.'},
+  'seo-tehnic':{title:'Servicii SEO tehnic: audit și optimizare site',description:'Servicii SEO tehnic: audit, indexare în Google, viteză pe mobil și erori reparate, ca site-ul tău să apară în căutări fără reclame. Cere ofertă.'},
 };
