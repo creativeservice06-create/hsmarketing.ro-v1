@@ -865,3 +865,11 @@ main:has(.st-contact) ~ .hs-footer .hs-footer-cta{display:none}
   .st-hero .st-hero-cta{max-width:380px;margin:22px auto 0}
   .st-hero-chips{margin-top:14px}
 }
+
+/* telefon: portofoliu pe 3 coloane, ultimul rând incomplet centrat */
+@media(max-width:730px){
+  .st-portfolio .portfolio-wall-v10{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important}
+  .st-portfolio .portfolio-wall-v10>a{grid-column:span 2}
+  .st-portfolio .portfolio-wall-v10>a:nth-last-child(2):nth-child(3n+1){grid-column:2/span 2}
+  .st-portfolio .portfolio-wall-v10>a:last-child:nth-child(3n+1){grid-column:3/span 2}
+}
