@@ -873,3 +873,5 @@ main:has(.st-contact) ~ .hs-footer .hs-footer-cta{display:none}
   .st-portfolio .portfolio-wall-v10>a:nth-last-child(2):nth-child(3n+1){grid-column:2/span 2}
   .st-portfolio .portfolio-wall-v10>a:last-child:nth-child(3n+1){grid-column:3/span 2}
 }
+
+.st-hero-sub strong{color:var(--st-ink);font-weight:700}

@@ -43,7 +43,7 @@ export default function HomePage({locale}:{locale:Locale}){
   return <><Header locale={locale}/><main id="top" className="st-main">
   <section className="st-hero" aria-labelledby="hero-title"><div className="container">
     <h1 id="hero-title" className="st-hero-title"><span>{st.heroL1}</span> <span className="st-accent">{st.heroL2}</span> <em>{st.heroL3}</em></h1>
-    <p className="st-hero-sub">{st.heroSub}</p>
+    <p className="st-hero-sub">{(()=>{const i=st.heroSub.indexOf(': ');return i>0&&i<40?<><strong>{st.heroSub.slice(0,i+1)}</strong>{st.heroSub.slice(i+1)}</>:st.heroSub})()}</p>
     <div className="st-hero-cta"><a href="#formular" className="st-btn st-btn-primary">{h.heroCta} <Arrow/></a><Link href={homePath(locale,'#proiecte')} className="st-btn st-btn-ghost">{h.heroPortfolio} <Arrow/></Link></div>
     <nav className="st-hero-chips" aria-label={st.sh.services}>{c.services.filter(sv=>['google-ads','facebook-instagram-ads','tiktok-ads','creare-site','magazin-online'].includes(sv.slug)).map(sv=><Link key={sv.slug} href={locale==='ro'&&sv.slug==='magazin-online'?'/magazin-online-la-cheie/':servicePath(locale,sv.slug)}>{sv.name}</Link>)}</nav>
     <div className="st-proof">
