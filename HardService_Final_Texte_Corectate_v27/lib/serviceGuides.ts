@@ -48,6 +48,9 @@ export const SERVICE_GUIDES:Record<string,ServiceGuide> = {
     caveatTitle:'Costul per formular nu este același lucru cu un client nou',
     caveat:'Numărul de formulare poate crește fără o creștere proporțională a vânzărilor. Calitatea ofertei, timpul de răspuns și întrebările din formular influențează rezultatul. Nu promitem un număr fix de clienți; îmbunătățim mesajele și setările pornind de la ce putem verifica.',
     questions:[
+      {question:'Ce face concret o agenție de Facebook Ads?',answer:'Stabilim cu tine ce vrei să primești, alegem publicul, scriem textele, pregătim reclamele, le publicăm și le urmărim în fiecare săptămână. Oprim ce nu merge, păstrăm ce aduce clienți și îți explicăm pe înțeles rezultatele.'},
+      {question:'Cât costă publicitatea pe Instagram și Facebook?',answer:'Sunt două costuri separate: bugetul de reclame, pe care îl plătești direct către Meta și îl alegi tu, și administrarea noastră, care pornește de la 200 lei pe săptămână. Îți recomandăm un buget de pornire potrivit domeniului tău, pe care să-l poți ține câteva săptămâni.'},
+      {question:'În cât timp vin primii clienți din reclame?',answer:'Reclamele pornesc de obicei în 1–2 zile de la aprobare, iar primele apeluri sau mesaje pot apărea chiar din prima săptămână. Rezultatele stabile vin după 3–4 săptămâni, când știm ce reclame și ce public funcționează cel mai bine.'},
       {question:'Reclamele apar și pe Facebook, și pe Instagram?',answer:'Da, aceeași reclamă poate apărea pe amândouă. Ne uităm unde merge mai bine și punem mai mult buget acolo.'},
       {question:'Pot face reclame doar pe Instagram?',answer:'Da, se poate. Îți spunem sincer dacă are sens pentru afacerea ta sau dacă ai pierde clienți care stau mai mult pe Facebook.'},
       {question:'Cât de des schimbăm reclamele?',answer:'Când oamenii se plictisesc de ele sau rezultatele scad. Urmărim asta constant și pregătim variante noi la timp.'},

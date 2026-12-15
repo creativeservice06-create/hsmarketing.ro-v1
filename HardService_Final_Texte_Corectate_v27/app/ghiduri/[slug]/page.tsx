@@ -53,7 +53,7 @@ export default async function ArticlePage({params}: {params: Promise<{slug: stri
       </div>)}
       {svc && <aside className="st-article-cta">
         <div><span className="st-over st-over-light">VREI SĂ NE OCUPĂM NOI?</span><strong>{svc.short}</strong><p>{svc.priceNote}</p></div>
-        <div className="st-article-cta-actions"><Link href={`/${svc.slug}/`} className="st-btn st-btn-light">Vezi serviciul <Arrow/></Link><a href="#formular" className="st-btn st-btn-ghost-light">Cere ofertă <Arrow/></a></div>
+        <div className="st-article-cta-actions"><Link href={`/${svc.slug}/`} className="st-btn st-btn-light">Servicii {svc.name} <Arrow/></Link><a href="#formular" className="st-btn st-btn-ghost-light">Cere ofertă <Arrow/></a></div>
       </aside>}
       <div className="st-article-block"><h2>Întrebări frecvente</h2>
         <div className="st-faq-items">{a.faq.map((f, i) => <details key={f.q}><summary><span>{String(i + 1).padStart(2, '0')}</span>{f.q}<i aria-hidden="true">+</i></summary><p>{f.a}</p></details>)}</div>

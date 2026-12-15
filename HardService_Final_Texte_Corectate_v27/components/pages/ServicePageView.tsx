@@ -30,7 +30,7 @@ export default function ServicePageView({locale,slug}:{locale:Locale;slug:string
   const content=getContent(locale),t=getUI(locale),u=t.service;
   const s=id?content.services.find(v=>v.slug===id):undefined;if(!id||!s)notFound();
   const extra=content.details[id],guide=content.guides[id],playbook=content.playbook[id];
-  const questions=[...s.faq,...(guide?.questions||[])].slice(0,7);
+  const questions=[...s.faq,...(guide?.questions||[])].slice(0,8);
   const url=`${SITE.url}${servicePath(locale,id)}`;
   const inLanguage=LOCALE_META[locale].schema;
   const schemas=[

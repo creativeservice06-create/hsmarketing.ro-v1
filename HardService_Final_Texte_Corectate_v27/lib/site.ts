@@ -46,7 +46,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: 'facebook-instagram-ads', name: 'Facebook & Instagram Ads', eyebrow: 'RECLAME PE FACEBOOK ȘI INSTAGRAM',
-    title: 'Reclame pe Facebook și Instagram pentru firme și magazine',
+    title: 'Servicii Facebook Ads și publicitate pe Instagram pentru firme și magazine',
     short: 'Reclamele tale apar în telefonul oamenilor din zona și publicul potrivit.',
     description: 'Arătăm oferta ta oamenilor care pot deveni clienți, cu imagini și texte care se înțeleg din prima. Tu primești apeluri, mesaje sau comenzi.',
     points: ['Reclame care aduc apeluri, mesaje sau comenzi', 'Texte și imagini care explică simplu oferta', 'Arătăm reclama din nou celor care ți-au vizitat site-ul', 'Numărăm cererile primite din reclame'],

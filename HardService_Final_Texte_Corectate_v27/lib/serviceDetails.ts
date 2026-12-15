@@ -28,7 +28,7 @@ export const SERVICE_DETAILS:Record<string,Detail>={
   },
   'facebook-instagram-ads':{
     proposition:'Oferta ta, în telefonul oamenilor care pot deveni clienți.',
-    intro:'Oamenii stau zilnic pe Facebook și Instagram. Cu reclamele noastre, oferta ta apare în timp ce ei derulează, la persoanele potrivite: din zona ta, cu vârsta și interesele clienților tăi. Pregătim texte și imagini care se înțeleg din prima, încercăm mai multe variante și păstrăm doar ce aduce clienți. Tu alegi ce vrei să primești: apeluri, mesaje, formulare completate sau comenzi pe site.',
+    intro:'Oamenii stau zilnic pe Facebook și Instagram. Ca agenție de Facebook Ads, ne ocupăm ca oferta ta să apară în timp ce ei derulează, la persoanele potrivite: din zona ta, cu vârsta și interesele clienților tăi. Pregătim texte și imagini care se înțeleg din prima, încercăm mai multe variante și păstrăm doar ce aduce clienți. Tu alegi ce vrei să primești: apeluri, mesaje, formulare completate sau comenzi pe site.',
     outcomes:[
       {title:'Cereri direct din Facebook',text:'Clientul își lasă numele și telefonul fără să iasă din Facebook, iar tu îl suni. Simplu și rapid.'},
       {title:'Reclame care se înțeleg',text:'Texte scurte și imagini clare, care spun din prima ce oferi și de ce să te aleagă pe tine.'},
