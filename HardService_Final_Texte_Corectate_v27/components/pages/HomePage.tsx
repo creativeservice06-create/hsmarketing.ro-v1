@@ -44,6 +44,7 @@ export default function HomePage({locale}:{locale:Locale}){
   <section className="st-hero" aria-labelledby="hero-title"><div className="container">
     <h1 id="hero-title" className="st-hero-title"><span>{st.heroL1}</span> <span className="st-accent">{st.heroL2}</span> <em>{st.heroL3}</em></h1>
     <p className="st-hero-sub">{st.heroSub}</p>
+    <nav className="st-hero-chips" aria-label={st.sh.services}>{c.services.filter(sv=>['google-ads','facebook-instagram-ads','tiktok-ads','creare-site','magazin-online'].includes(sv.slug)).map(sv=><Link key={sv.slug} href={locale==='ro'&&sv.slug==='magazin-online'?'/magazin-online-la-cheie/':servicePath(locale,sv.slug)}>{sv.name}</Link>)}</nav>
     <div className="st-hero-cta"><a href="#formular" className="st-btn st-btn-primary">{h.heroCta} <Arrow/></a><Link href={homePath(locale,'#proiecte')} className="st-btn st-btn-ghost">{h.heroPortfolio} <Arrow/></Link></div>
     <div className="st-proof">
       <div><img src="/badges/google-premier-partner-2026.png" width="138" height="74" alt="Google Premier Partner 2026"/><span>Google Premier Partner</span></div>
@@ -53,6 +54,14 @@ export default function HomePage({locale}:{locale:Locale}){
     </div>
   </div></section>
   <ProjectLogoStrip locale={locale}/>
+
+  <section id="servicii" className="st-section"><div className="container">
+    <Head over={h.servicesOverline} title={st.sh.services} text={h.servicesIntro}/>
+    <div className="st-services">
+      <ol className="st-service-list">{c.services.map((sv,i)=><li key={sv.slug}><Link href={servicePath(locale,sv.slug)}><span className="st-num">{String(i+1).padStart(2,'0')}</span><strong>{sv.name}</strong><small>{sv.short}</small><Arrow/></Link></li>)}</ol>
+      <Link href={shopHref} className="st-side-card"><span className="st-side-label">{st.servicesSideLabel}</span><strong>{st.servicesSideTitle}</strong><img src="/chimag/mobil-produs.webp" width={660} height={1354} alt="chimag.ro" loading="lazy" decoding="async"/><span className="st-side-cta">{st.servicesSideCta} <Arrow/></span></Link>
+    </div>
+  </div></section>
 
   <section className="st-section" id="rezultate"><div className="container">
     <Head over={st.resultsOverline} title={st.sh.results} text={st.resultsIntro}/>
@@ -71,13 +80,6 @@ export default function HomePage({locale}:{locale:Locale}){
     <ProjectLogoGrid locale={locale}/>
   </div></div></section>
 
-  <section id="servicii" className="st-section"><div className="container">
-    <Head over={h.servicesOverline} title={st.sh.services} text={h.servicesIntro}/>
-    <div className="st-services">
-      <ol className="st-service-list">{c.services.map((sv,i)=><li key={sv.slug}><Link href={servicePath(locale,sv.slug)}><span className="st-num">{String(i+1).padStart(2,'0')}</span><strong>{sv.name}</strong><small>{sv.short}</small><Arrow/></Link></li>)}</ol>
-      <Link href={shopHref} className="st-side-card"><span className="st-side-label">{st.servicesSideLabel}</span><strong>{st.servicesSideTitle}</strong><img src="/chimag/mobil-produs.webp" width={660} height={1354} alt="chimag.ro" loading="lazy" decoding="async"/><span className="st-side-cta">{st.servicesSideCta} <Arrow/></span></Link>
-    </div>
-  </div></section>
 
   <section className="st-section"><div className="container">
     <Head over={st.whyOverline} title={st.sh.why} text={st.whyText}/>

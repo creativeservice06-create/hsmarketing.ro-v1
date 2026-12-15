@@ -842,3 +842,18 @@ main:has(.st-contact) ~ .hs-footer .hs-footer-cta{display:none}
   .st-article-cta{flex-direction:column;align-items:stretch;padding:24px 22px}
 }
 .st-sv-guide{margin-bottom:14px;max-width:none}.st-sv-guide h3{font-size:22px}
+
+/* dec 2026: pachetul recomandat – nume vizibil pe fundal închis */
+.st-price.is-featured .st-price-head h3{color:#fff}
+/* servicii rapide în hero – doar pe telefon */
+.st-hero-chips{display:none}
+@media(max-width:730px){
+  .st-hero-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px auto 4px;max-width:380px}
+  .st-hero-chips a{display:inline-flex;align-items:center;padding:9px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--st-line);font-size:14px;font-weight:700;color:var(--st-ink);text-decoration:none}
+  .st-hero-chips a:active{background:var(--st-accent);border-color:var(--st-accent);color:#fff}
+  /* grila de logo-uri mai compactă: 3 pe rând */
+  .st-portfolio .portfolio-wall-v10{gap:6px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .st-portfolio .portfolio-wall-v10>a{flex-basis:calc((100% - 12px)/3)!important}
+  .st-portfolio .portfolio-logo-v10{min-height:74px!important;padding:10px 8px!important}
+  .st-portfolio .portfolio-logo-v10 img{max-width:100%!important;max-height:44px!important}
+}
