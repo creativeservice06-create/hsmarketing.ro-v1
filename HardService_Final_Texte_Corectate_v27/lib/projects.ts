@@ -7,7 +7,7 @@ export const PROJECTS:Project[] = [
  {name:'Carnet Barcă',domain:'carnetbarca.ro',url:'https://carnetbarca.ro/',category:'Cursuri navigație',description:'Site de prezentare a cursurilor și ofertelor de navigație.'},
  {name:'Servicii NonStop',domain:'serviciinonstop.ro',url:'https://serviciinonstop.ro/',category:'Servicii profesionale',description:'Website cu servicii, categorii și pagini dedicate.'},
  {name:'MedDev',domain:'meddev.md',url:'https://meddev.md/',category:'Echipamente medicale',description:'Site de prezentare pentru zona medicală.',logo:'/portfolio/meddev-original.svg',logoClass:'is-wide'},
- {name:'Hard Service',domain:'hardservicesrl.ro',url:'https://hardservicesrl.ro/',category:'Marketing digital',description:'Website de marketing digital și servicii online.'},
+ {name:'HARDGRID',domain:'hardgrid.ro',url:'https://hardgrid.ro/',category:'Proiectare tehnică',description:'Site de prezentare pentru un studio de proiectare tehnică din Brașov.',logo:'/portfolio/hardgrid.svg'},
  {name:'Instalatori NonStop',domain:'instalatori-nonstop.ro',url:'https://instalatori-nonstop.ro/',category:'Servicii locale',description:'Pagină de prezentare pentru servicii de instalații.'},
  {name:'And Hot Hot',domain:'andhothot.com',url:'https://andhothot.com/',category:'Produse',description:'Prezentare online de produse.'},
  {name:'Andra Coletărie',domain:'andracoletarie.ro',url:'https://andracoletarie.ro/',category:'Logistică',description:'Website pentru servicii de coletărie.'},
