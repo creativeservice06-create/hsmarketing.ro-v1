@@ -9,7 +9,7 @@ import {SITE} from '@/lib/site';
 import {WhatsAppIcon, whatsappHref} from '@/components/WhatsApp';
 
 const URL = '/magazin-online-la-cheie/';
-const TITLE = 'Magazin online la cheie, automatizat – de la 2.000 lei | Hard Service';
+const TITLE = 'Magazin online la cheie, de la 2.000 lei | Hard Service';
 const DESCRIPTION = 'Magazin online complet, gata de vânzare: comenzi, plăți ramburs și card, AWB automat, integrare cu depozitul, facturi automate și pixeli pentru reclame. Exemplu real: chimag.ro.';
 
 export const metadata: Metadata = {

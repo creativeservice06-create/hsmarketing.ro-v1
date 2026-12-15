@@ -2,6 +2,7 @@ export type Project = {name:string;domain:string;url:string;category:string;desc
 export const PROJECTS:Project[] = [
  {name:'Chimag',domain:'chimag.ro',url:'https://chimag.ro/',category:'Magazin online',description:'Magazin online cu comenzi, plăți cu cardul și livrare prin curier.',logo:'/portfolio/chimag-logo.png',logoClass:'is-wide'},
  {name:'Vila Rândunica',domain:'vilabusteni.ro',url:'https://vilabusteni.ro/',category:'Turism și cazare',description:'Website de rezervări online pentru o vilă din Bușteni.',logo:'/portfolio/vila-randunica.png'},
+ {name:'HARDGRID',domain:'hardgrid.ro',url:'https://hardgrid.ro/',category:'Proiectare tehnică',description:'Site de prezentare pentru un studio de proiectare tehnică din Brașov.'},
  {name:'Șomag',domain:'somag.ro',url:'https://somag.ro/',category:'Platformă web',description:'Platformă web și prezentarea informațiilor digitale.'},
  {name:'Permis Moto',domain:'permismoto.ro',url:'https://permismoto.ro/',category:'Educație moto',description:'Website pentru prezentarea cursurilor moto și înscrieri.'},
  {name:'Carnet Barcă',domain:'carnetbarca.ro',url:'https://carnetbarca.ro/',category:'Cursuri navigație',description:'Site de prezentare a cursurilor și ofertelor de navigație.'},

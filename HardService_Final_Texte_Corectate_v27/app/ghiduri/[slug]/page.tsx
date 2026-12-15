@@ -15,7 +15,7 @@ export const dynamicParams = false;
 export async function generateMetadata({params}: {params: Promise<{slug: string}>}): Promise<Metadata> {
   const {slug} = await params; const a = articleBySlug(slug); if (!a) return {};
   const url = `/ghiduri/${a.slug}/`;
-  return {title: {absolute: `${a.seoTitle} | Hard Service`}, description: a.description, alternates: {canonical: url},
+  return {title: {absolute: a.seoTitle.length > 48 ? a.seoTitle : `${a.seoTitle} | Hard Service`}, description: a.description, alternates: {canonical: url},
     openGraph: {type: 'article', title: a.seoTitle, description: a.description, url: `${SITE.url}${url}`, images: [{url: '/og-hard-service-v4.jpg', width: 1200, height: 630}]}};
 }
 

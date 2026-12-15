@@ -8,6 +8,10 @@ export const SITE = {
   whatsapp: '40740231358',
   email: 'chirilasadrian@yahoo.com',
   cui: '5451133',
+  social: {
+    facebook: 'https://www.facebook.com/profile.php?id=61572304261138',
+    tiktok: 'https://www.tiktok.com/@hardservicesrl',
+  },
 };
 
 export type Service = {

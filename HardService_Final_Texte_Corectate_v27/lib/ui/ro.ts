@@ -127,7 +127,7 @@ export const RO_UI = {
     stripTitle: 'vezi portofoliul',
   },
   home: {
-    metaTitle: 'Agenție promovare online: Google Ads, Facebook, TikTok | Hard Service',
+    metaTitle: 'Agenție promovare online Google, Facebook, TikTok | Hard Service',
     metaDescription: 'Promovare online pentru firme: reclame Google Ads, promovare pe Facebook, Instagram și TikTok, creare site-uri și magazine online. Partener Google și Meta. Cere ofertă gratuită.',
     eyebrow: 'AGENȚIE DE PROMOVARE ONLINE · ROMÂNIA',
     heroTitle: 'Atragem clienții potriviți pentru afacerea ta.',

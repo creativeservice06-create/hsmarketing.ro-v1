@@ -76,10 +76,17 @@ const org = {
   legalName: SITE.legalName,
   url: SITE.url,
   telephone: '+40740231358',
+  logo: `${SITE.url}/og-hard-service-v4.jpg`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'București',
+    addressCountry: 'RO',
+  },
   areaServed: {
     '@type': 'Country',
     name: 'România',
   },
+  sameAs: [SITE.social.facebook, SITE.social.tiktok],
   contactPoint: {
     '@type': 'ContactPoint',
     telephone: '+40740231358',
