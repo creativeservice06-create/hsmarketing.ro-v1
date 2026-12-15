@@ -857,3 +857,11 @@ main:has(.st-contact) ~ .hs-footer .hs-footer-cta{display:none}
   .st-portfolio .portfolio-logo-v10{min-height:74px!important;padding:10px 8px!important}
   .st-portfolio .portfolio-logo-v10 img{max-width:100%!important;max-height:44px!important}
 }
+
+/* telefon: în hero, butonul „Cere ofertă” deasupra serviciilor (ca pe paginile de servicii) */
+@media(max-width:730px){
+  .st-hero .st-hero-cta{display:flex}
+  .st-hero .st-hero-cta .st-btn-ghost{display:none}
+  .st-hero .st-hero-cta{max-width:380px;margin:22px auto 0}
+  .st-hero-chips{margin-top:14px}
+}

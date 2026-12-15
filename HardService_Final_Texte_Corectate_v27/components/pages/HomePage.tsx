@@ -44,8 +44,8 @@ export default function HomePage({locale}:{locale:Locale}){
   <section className="st-hero" aria-labelledby="hero-title"><div className="container">
     <h1 id="hero-title" className="st-hero-title"><span>{st.heroL1}</span> <span className="st-accent">{st.heroL2}</span> <em>{st.heroL3}</em></h1>
     <p className="st-hero-sub">{st.heroSub}</p>
-    <nav className="st-hero-chips" aria-label={st.sh.services}>{c.services.filter(sv=>['google-ads','facebook-instagram-ads','tiktok-ads','creare-site','magazin-online'].includes(sv.slug)).map(sv=><Link key={sv.slug} href={locale==='ro'&&sv.slug==='magazin-online'?'/magazin-online-la-cheie/':servicePath(locale,sv.slug)}>{sv.name}</Link>)}</nav>
     <div className="st-hero-cta"><a href="#formular" className="st-btn st-btn-primary">{h.heroCta} <Arrow/></a><Link href={homePath(locale,'#proiecte')} className="st-btn st-btn-ghost">{h.heroPortfolio} <Arrow/></Link></div>
+    <nav className="st-hero-chips" aria-label={st.sh.services}>{c.services.filter(sv=>['google-ads','facebook-instagram-ads','tiktok-ads','creare-site','magazin-online'].includes(sv.slug)).map(sv=><Link key={sv.slug} href={locale==='ro'&&sv.slug==='magazin-online'?'/magazin-online-la-cheie/':servicePath(locale,sv.slug)}>{sv.name}</Link>)}</nav>
     <div className="st-proof">
       <div><img src="/badges/google-premier-partner-2026.png" width="138" height="74" alt="Google Premier Partner 2026"/><span>Google Premier Partner</span></div>
       <div><img src="/badges/meta-business-partner.png" width="160" height="74" alt="Meta Business Partner"/><span>Meta Business Partner</span></div>
